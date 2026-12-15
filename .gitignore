@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+*.ttf
+*.woff2
+*.otf
+*.woff
+!fonts/OneUISansFlex-VF.ttf
+!fonts/OneUISansFlex-VF.woff2
+src/**/changed.json
+src/**/metadata.json
+src/**/active.txt
+src/**/test.txt
+src/**/cases.txt
+src/**/ids.txt
+src/work/

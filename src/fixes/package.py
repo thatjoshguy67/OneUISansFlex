@@ -1,0 +1,21 @@
+"""Embed current and reference fonts, glyph maps and review notes for offline use."""
+from notes import *
+from base64 import b64encode
+root=Path(__file__).resolve().parents[2]
+current=json.load(open(p/'metadata.json'))
+review={j:[cases[j],notes[j]] for j in ids}
+with (root/'review/review.csv').open('w',newline='') as h:
+    out=csv.writer(h,lineterminator='\n')
+    out.writerow(['ID','Glyph','Unicode','Action','Weight','Width','Grade','Italic','Roundness','Optical size','Review'])
+    for j in ids:
+        row=current[j]
+        out.writerow([j,row[0],('U+%04X'%ord(row[1]) if row[1] else ''),'Revised' if row[3] else 'Kept',*cases[j],notes[j]])
+html=(root/'src/playground.template.html').read_text()
+for token,values in [('__META__',current),('__CASES__',review)]:
+    html=html.replace(token,json.dumps(values).replace('<','\\u003c'))
+for token,font in [('__FONT__',root/'fonts/OneUISansFlex-VF.woff2'),
+                   ('__OLD__',a/'OneUISansLab-VF.woff2'),
+                   ('__ATLAS__',p/'atlas-only.woff2'),
+                   ('__PREVIOUS_ATLAS__',a/'atlas-only.woff2')]:
+    html=html.replace(token,b64encode(font.read_bytes()).decode())
+(root/'One UI Sans Flex.html').write_text(html)

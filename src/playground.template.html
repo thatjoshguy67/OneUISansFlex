@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One UI Sans Flex</title>
+<style>
+@font-face{font-family:'One UI Sans Flex';font-weight:100 900;font-stretch:80% 125%;font-display:block;src:url(data:font/woff2;base64,__FONT__) format('woff2')}
+*{box-sizing:border-box}
+@font-face{font-family:'Earlier Flex';font-weight:100 900;font-stretch:80% 125%;font-display:block;src:url(data:font/woff2;base64,__OLD__) format('woff2')}
+:root{--ink:#15161b;--sub:#696c78;--line:#e2e4eb;--soft:#f3f4f7;--paper:#fff;--blue:#304ff2;--tint:#eef1ff;--track:#e3e6ed;--knob:#fff;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;color-scheme:light}
+:root.dark{--ink:#f1f2f6;--sub:#acafbc;--line:#373942;--soft:#282a31;--paper:#18191e;--blue:#99aeff;--tint:#282f49;--track:#424550;--knob:#17181c;color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.4 'One UI Sans Flex',sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+main{width:min(1240px,92%);margin:auto;padding:24px 0 30px}
+button,input,select{color:inherit;font:inherit;background:none;border:none;outline-offset:4px}
+button,select,input[type=range]{cursor:pointer}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0 14px;min-height:38px;border-radius:12px;font-weight:550;white-space:nowrap;transition:background .15s,color .15s}
+button:hover,select:hover{background:var(--soft)}
+button:active{transform:scale(.98)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row,header,.brand,.actions,.top,.bottom,.palette,.samples,.layout,.section,.axisTitle,.presets,.choice,.size,.align{display:flex;align-items:center}
+header,.top,.bottom,.section,.axisTitle{justify-content:space-between}
+header{margin-bottom:24px}
+.brand{gap:12px}
+.logo{width:35px;height:32px;fill:var(--blue);stroke:none}
+h1,h2,p{margin:0}
+h1{font-size:23px;font-weight:740;letter-spacing:-.85px}
+h1 span{font-weight:410;color:var(--sub)}
+.actions{gap:8px;font-size:14px}
+.primary{background:var(--ink);color:var(--paper);padding:0 18px;border-radius:24px;min-height:42px}
+.primary:hover{background:var(--blue)}
+.plain{padding:0;width:38px;border-radius:50%}
+#save{padding:0 12px}
+#theme{margin-right:4px}
+#theme .sun,.dark #theme .moon{display:none}
+.dark #theme .sun{display:block}
+.stage{--ground:#eef1ff;--color:#2447eb;--ui:#394675;--wash:#2646b611;--edge:#304ec52b;position:relative;border-radius:26px;background:var(--ground);color:var(--ui);padding:20px 24px 18px;display:flex;flex-direction:column;transition:background .16s;isolation:isolate}
+.stage[data-color="ink"]{--ground:#f3f4f6;--color:#121316;--ui:#42444b;--wash:#1111110c;--edge:#11111124}
+.stage[data-color="night"]{--ground:#171923;--color:#f7f8ff;--ui:#c0c3d0;--wash:#ffffff12;--edge:#ffffff30}
+.stage[data-color="peach"]{--ground:#ffeadf;--color:#b13516;--ui:#803822;--wash:#87200a0c;--edge:#87200a2b}
+.stage button{font-size:14px;min-height:34px}
+.stage button:hover,.stage button[aria-pressed=true]{background:var(--wash);color:var(--color)}
+.stage button:focus-visible{outline-color:var(--color)}
+.top{gap:10px}
+#edit{padding:0 8px;font-weight:480}
+#edit svg{width:17px;height:17px}
+.palette{gap:11px;padding-right:7px}
+.palette button{width:23px;min-height:23px;border-radius:50%;padding:0;background:var(--swatch);border:1px solid #0001}
+.palette button:hover,.palette button[aria-pressed=true]{background:var(--swatch);outline:1.5px solid currentColor;outline-offset:3px}
+.palette button[aria-pressed=true]{outline-width:2px}
+.types{flex:1;display:grid;align-content:center;gap:24px;min-height:clamp(255px,23vw,326px);padding:34px 0;--size:152px;--tracking:0em;--align:center}
+.text{font-kerning:normal;padding:0 .12em;font-size:var(--size);line-height:1.14;letter-spacing:var(--tracking);text-align:var(--align);font-variation-settings:var(--settings);font-optical-sizing:none;color:var(--color);white-space:pre-wrap;overflow-wrap:anywhere;outline:none;min-width:0;min-height:1.14em;caret-color:var(--color)}
+.text::selection{background:var(--edge)}
+#specimen:empty:before{content:'Type here';opacity:.36;pointer-events:none}
+#reference.old{font-family:'Earlier Flex';font-variation-settings:var(--settings)}
+.reference .switch{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.switch button{font-size:13px;min-height:30px}
+#auto{min-height:25px;padding:0 7px;font-size:12px;border-radius:8px;color:var(--sub);background:var(--soft)}
+#auto[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+#reference{font-variation-settings:'wght' var(--weight)}
+.caption{font:11px var(--mono);letter-spacing:.07em;text-transform:uppercase;text-align:center;display:none;margin-bottom:5px}
+.reference{display:none;border-bottom:1px solid var(--edge);padding-bottom:22px;min-width:0}
+.compare .reference,.compare .caption{display:block}
+.live{min-width:0}
+.bottom{font-size:13px;gap:12px}
+.samples{gap:4px}
+.samples .plain{width:30px}
+#counter{font:12px var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.01em;min-width:45px;text-align:center}
+.layout{gap:14px}
+.align{gap:2px}
+.align button,.size button{width:32px;border-radius:9px;padding:0}
+.size{gap:1px}
+.size span,.tracking{display:flex;align-items:center;font-size:13px;gap:3px}
+input[type=number]{appearance:textfield;-moz-appearance:textfield;text-align:right;min-width:0;font-variant-numeric:tabular-nums;padding:0}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.size input{width:3ch;font-weight:550}
+.tracking input{width:4ch;font-weight:550}
+.tracking{gap:5px}
+.rule{width:1px;height:18px;background:var(--edge)}
+#compare{padding:0 10px}
+.section{margin:30px 0 19px;gap:10px}
+h2{font-size:21px;letter-spacing:-.55px;font-weight:690}
+#reset{color:var(--sub);font-size:14px;min-height:32px;gap:6px;padding:0 8px}
+#reset svg{width:16px}
+#axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 5%}
+.axisTitle{margin-bottom:12px;gap:7px}
+.axisTitle label{font-size:16px;font-weight:580}
+.axisTitle code{font:12px var(--mono);color:var(--sub);margin-right:auto}
+.axisTitle input{border-radius:9px;background:var(--soft);font-size:14px;padding:6px 7px;width:62px;text-align:center;font-weight:570}
+input[type=range]{display:block;width:100%;height:26px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;padding:0;--fill:linear-gradient(to right,var(--blue) 0 var(--pct),var(--track) var(--pct) 100%)}
+input[type=range]::-webkit-slider-runnable-track{background:var(--fill);height:5px;border-radius:8px}
+input[type=range]::-moz-range-track{background:var(--fill);height:5px;border-radius:8px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;margin-top:-6.5px;border:3px solid var(--blue);background:var(--knob);box-shadow:0 1px 3px #16267a21}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;border:3px solid var(--blue);background:var(--knob)}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--tint)}
+.ends{justify-content:space-between;color:var(--sub);font-size:13px;margin-top:3px;letter-spacing:.05px}
+.presets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.choice{flex-direction:column;gap:9px;padding:13px 5px 10px;border-radius:16px;border:1px solid var(--line);font-size:13px;font-weight:480;letter-spacing:.05px}
+.choice b{font-size:42px;line-height:1.15;font-weight:400;letter-spacing:-1px}
+.choice[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--tint)}
+#shuffle{font-size:14px;color:var(--blue);padding:0 8px;min-height:32px;gap:6px}
+#shuffle svg{width:16px}
+footer{margin-top:30px;padding:18px 0 0;border-top:1px solid var(--line);color:var(--sub);font-size:13px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+footer a{color:inherit;text-underline-offset:3px}
+#status{position:fixed;bottom:22px;left:50%;z-index:5;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:24px;box-shadow:0 5px 22px #0001;font-size:14px;text-align:center;pointer-events:none}
+#status:empty{display:none}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(480px,94%);padding:24px}
+dialog::backdrop{background:#15161b66}
+textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);color:inherit;border:0;background:var(--soft);padding:12px;border-radius:12px}
+@media(min-width:961px) and (max-width:1140px){.axisTitle{gap:4px}.axisTitle label{font-size:14px}.axisTitle code{font-size:10px}.axisTitle input{width:48px}}
+@media(max-width:960px){
+
+ #axes{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 7%}
+ .presets{grid-template-columns:repeat(4,minmax(0,1fr))}.choice{flex-direction:row;gap:8px;padding:14px 6px}.choice b{font-size:30px}
+ .stage{padding:16px}.types{min-height:225px}.layout{gap:7px}
+}
+@media(max-width:710px){
+ main{width:93%;padding:15px 0 22px}header{margin-bottom:15px}h1{font-size:19px}.brand{gap:7px}.logo{width:26px}.actions{gap:2px}
+ #save span,#copy span{display:none}#theme{margin:0}.actions button,#save{padding:0;width:36px;height:36px;min-height:36px}.primary{border-radius:50%}
+ .stage{padding:13px 10px 10px;border-radius:19px}.palette{gap:10px}.palette button{width:19px;min-height:19px}
+ .types{min-height:185px;padding:28px 0;gap:18px}.bottom{flex-wrap:wrap;gap:6px}.samples{order:1}.layout{order:3;width:100%;justify-content:space-evenly;border-top:1px solid var(--edge);padding-top:7px}.bottom #compare{order:2}
+ .stage button{font-size:13px}.stage .layout button{width:29px}
+ .section{margin:23px 0 13px}h2{font-size:18px}.axisTitle{gap:4px;margin-bottom:6px}.axisTitle label{font-size:14px}.axisTitle input{width:48px;font-size:13px;padding:6px 1px}.axisTitle code{font-size:10px}.ends{font-size:12px}
+ #axes{gap:16px 6%}.presets{gap:8px}.choice{flex-direction:column;padding:12px 0;gap:6px;font-size:12px}.choice b{font-size:32px}
+ footer{margin-top:20px;font-size:12px}
+}
+@media(max-width:520px){.axis:last-child code{display:none}.axis:last-child .axisTitle label{margin-right:auto}.axis:last-child .axisTitle{gap:2px}#auto{padding:0 4px;font-size:11px}}
+@media(max-width:440px){.choice{font-size:11px}.presets{gap:5px}}
+@media(max-width:390px){.axis:last-child .axisTitle label{font-size:12px} .axis:last-child .axisTitle input{width:35px}}
+@media(max-width:380px){.axisTitle code{display:none}.layout{gap:2px}.brand h1{font-size:17px}.palette{gap:8px}.palette button{width:16px;min-height:16px}}
+@font-face{font-family:ProofAtlas;src:url(data:font/woff2;base64,__ATLAS__) format("woff2");font-weight:100 900;font-stretch:80% 125%}
+#atlas .section{margin-bottom:6px}.overview,#numResults,#pageLabel,#zoomInfo{color:var(--sub);font-size:14px}
+.filters,.paging,.zoomTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filters{margin:18px 0}.filters>*{background:var(--soft);min-height:42px;border-radius:12px;padding:8px 12px;max-width:100%;flex:auto}
+#findGlyph{min-width:0;flex:2 1 260px}.paging{justify-content:center;margin:14px 0}.paging button,.zoomTop button{background:var(--soft);padding:9px 16px}.paging button:disabled{opacity:.38}
+#atlasGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(128px,40vw),1fr));gap:8px}
+#atlasGrid button{border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column;gap:5px;align-items:stretch;min-width:0;padding:8px 10px}
+#atlasGrid button:hover{background:var(--tint);border-color:var(--blue)}
+#atlasGrid b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550}
+#atlasGrid small{font:10px var(--mono);color:var(--sub);text-align:left}
+#atlasGrid .revised small{color:var(--blue)}
+#atlas svg{width:100%;height:100px;stroke:none;fill:currentColor;display:block}
+#atlas svg text{font:1000px ProofAtlas;font-variation-settings:var(--proof);font-optical-sizing:none}
+#zoomGlyph{width:min(92vw,550px);border:0;color:var(--ink);background:var(--paper);border-radius:22px;padding:20px}
+#zoomGlyph svg{height:min(44vh,340px)}.zoomTop{justify-content:space-between}#zoomInfo{text-align:center;overflow-wrap:anywhere}
+@font-face{font-family:PreviousAtlas;src:url(data:font/woff2;base64,__PREVIOUS_ATLAS__) format("woff2");font-weight:100 900;font-stretch:80% 125%}#zoomGlyph{width:min(94vw,750px);max-height:92dvh}
+#zoomArt{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;margin:12px 0 18px}
+#zoomArt>div{min-width:0}
+#zoomArt>div:first-child svg text{font-family:PreviousAtlas}
+#zoomArt svg{height:min(32vh,40vw,300px)}
+#zoomArt small{font-size:13px;color:var(--sub)}
+#zoomArt>div+div small{color:var(--blue);font-weight:600}
+#zoomTitle{overflow-wrap:anywhere}
+#note{font-size:15px;line-height:1.5;text-align:center;max-width:52ch;margin:0 auto}
+#zoomInfo{font-size:13px;line-height:1.6}
+#replay[hidden]{display:none}
+@media(max-width:530px){#zoomGlyph{padding:15px 11px}#zoomGlyph .paging{gap:6px}#zoomGlyph .paging button{font-size:12px;padding:9px}}
+/* Clear stacked capitals and their accents at either end of opsz. */
+.types .text{line-height:1.36;padding-top:.18em}
+.types .caption{margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 32" class="logo" aria-hidden="true"><path d="M7 3H10L3 29H0ZM14 3H20L13 29H7ZM24 3H35L28 29H17Z"/></svg><h1>One UI Sans <span>Flex</span></h1></div>
+ <div class="actions">
+  <button id="theme" class="plain" title="Change theme" aria-label="Change theme"><svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  <button id="save" title="Save a new HTML with your text and settings" aria-label="Save HTML"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Save HTML</span></button>
+  <button id="copy" class="primary" title="Copy CSS" aria-label="Copy CSS"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg><span>Copy CSS</span></button>
+ </div>
+</header>
+<section class="stage" data-color="blue" aria-label="Live specimen">
+ <div class="top">
+  <button id="edit"><svg viewBox="0 0 24 24"><path d="M3 21l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16Zm12-16 4 4"/></svg>Edit text</button>
+  <div class="palette" role="group" aria-label="Specimen colors">
+   <button data-value="blue" title="Cobalt on mist" aria-label="Cobalt on mist" style="--swatch:#2e50f2"></button>
+   <button data-value="ink" title="Ink on paper" aria-label="Ink on paper" style="--swatch:#161820"></button>
+   <button data-value="peach" title="Vermilion on peach" aria-label="Vermilion on peach" style="--swatch:#ee6a44"></button>
+   <button data-value="night" title="White on midnight" aria-label="White on midnight" style="--swatch:#fff"></button>
+  </div>
+ </div>
+ <div class="types">
+  <div class="reference"><div class="switch" role="group" aria-label="Compare against"><button data-value="old" title="Version 1.106 before the full glyph review">Previous · 1.106</button><button data-value="original" title="Original One UI Sans proportions at the current weight">Original proportions</button></div><div id="reference" class="text" dir="auto"></div></div>
+  <div class="live"><p class="caption">Revised · 1.107</p><div class="text" id="specimen" dir="auto" role="textbox" aria-multiline="true" aria-label="Editable specimen text" contenteditable="plaintext-only" spellcheck="false" autocorrect="off">œ Ẵ Ἧ ⱺ</div></div>
+ </div>
+ <div class="bottom">
+  <div class="samples"><button class="plain" id="prev" aria-label="Previous sample" title="Previous sample"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><span id="counter"></span><button class="plain" id="next" aria-label="Next sample" title="Next sample"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <div class="layout">
+   <div class="align" role="group" aria-label="Text alignment">
+    <button data-value="left" aria-label="Align left" title="Align left"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h11M3 19h15"/></svg></button>
+    <button data-value="center" aria-label="Center" title="Center"><svg viewBox="0 0 24 24"><path d="M3 5h18M6.5 12h11M4.5 19h15"/></svg></button>
+    <button data-value="right" aria-label="Align right" title="Align right"><svg viewBox="0 0 24 24"><path d="M3 5h18M10 12h11M6 19h15"/></svg></button>
+   </div>
+   <i class="rule"></i>
+   <div class="size"><button id="smaller" aria-label="Smaller text"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span><input id="size" type="number" min="10" max="320" step="1" aria-label="Font size in pixels">px</span><button id="larger" aria-label="Larger text"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+   <i class="rule"></i>
+   <label class="tracking" title="Letter spacing"><svg viewBox="0 0 24 24"><path d="M2 5v14M22 5v14M5 12h14m-3-3 3 3-3 3M8 9l-3 3 3 3"/></svg><input id="tracking" type="number" min="-12" max="40" step="1" aria-label="Letter spacing in percent of an em">%</label>
+  </div>
+  <button id="compare" aria-pressed="false" title="Compare with the previous build or the original proportions"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 2v20M6 10v4m3-6v8"/></svg>Compare</button>
+ </div>
+</section>
+<section>
+ <div class="section"><h2>Variation axes</h2><button id="reset" title="Restore original regular settings"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 .6 8"/></svg>Reset axes</button></div>
+ <div id="axes"></div>
+</section>
+<section>
+ <div class="section"><h2>Presets</h2><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button></div>
+ <div class="presets"></div>
+</section>
+<section id="atlas">
+ <div class="section"><h2>Glyph review</h2><span id="numResults"></span></div>
+ <p class="overview">We reviewed all 186 flagged glyphs. 155 changed and 31 kept their earlier shapes. Shared components carry the changes into 34 more glyphs.</p>
+ <div class="filters">
+ <input type="search" id="findGlyph" aria-label="Find glyphs" placeholder="Letter, name, U+ code or glyph ID">
+ <select id="group" aria-label="Glyph filter"><option value="all">All glyphs</option><option value="changed">Revised in 1.107</option><option value="unencoded">No Unicode mapping</option><option value="composite">Composites</option><option value="watch">All 186 reviewed</option><option value="fixed">Revised from review (155)</option><option value="kept">Kept after review (31)</option></select>
+ <select id="axesView" aria-label="Glyph settings"><option value="current">Use sliders above</option><option value="base">Original proportions</option><option value="black">Black condensed italic</option><option value="dense">Small, heavy text</option><option value="thin">Wide hairline</option><option value="wide">Wide black</option><option value="mid">Wide text</option><option value="tight">Tight display</option><option value="narrow">Light condensed</option></select>
+ </div>
+ <p class="overview" id="explain">Each tile shows a glyph from the review build. Click to inspect it at a larger size.</p>
+ <div id="atlasGrid"></div>
+ <div class="paging"><button id="backPage">Previous</button><span id="pageLabel"></span><button id="nextPage">Next</button></div>
+ <dialog id="zoomGlyph"><div class="zoomTop"><b id="zoomTitle"></b><button id="closeZoom">Close</button></div><div id="zoomArt"></div><p id="note"></p><p id="zoomInfo"></p><div class="paging"><button id="prevZoom">Previous</button><button id="replay" hidden>Show flagged setting</button><button id="nextZoom">Next</button></div></dialog>
+</section>
+<footer><p>One UI Sans Flex 1.107 · Unofficial type study based on Samsung’s One UI Sans by Dalton Maag.</p><a id="download" download="OneUISansFlex-VF.woff2">Save variable font (.woff2)</a></footer>
+</main>
+<div id="status" role="status"></div>
+<dialog id="cssDialog"><h2>Specimen CSS</h2><textarea readonly aria-label="CSS"></textarea><button class="primary" id="close">Done</button></dialog>
+<script id="saved" type="application/json">{}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const defaults=[400,100,0,0,0,18];
+const axes=[
+ ['Weight','wght',100,900,1,'Hairline','Black','Adjust the weight of each stroke and the spacing.'],
+ ['Width','wdth',80,125,1,'Condensed','Expanded','Narrow or widen the letters with stroke compensation.'],
+ ['Grade','GRAD',-75,75,.5,'Lighter','Darker','Adjust stroke thickness without changing advance widths.'],
+ ['Italic','ital',0,1,.01,'Upright','Italic','Lean up to 11° with straight ends on f, i and l.'],
+ ['Roundness','ROND',0,100,1,'Original','Rounded','Round the stroke ends and adjust the kerning as the corners soften.'],
+ ['Optical size','opsz',8,144,1,'8 pt','144 pt','Adjust spacing, stroke contrast, openings and lowercase height. Auto follows the text size.']
+];
+const presets=[['Original',defaults],['Caption',[420,100,0,0,0,8]],['Condensed',[420,80,0,0,0,18]],['Italic',[600,100,0,1,0,18]],['Narrow italic',[420,80,0,1,0,18]],['Display',[550,100,0,0,0,144]],['Rounded',[650,100,0,0,100,18]],['Soft italic',[490,104,0,1,68,32]],['Fine',[220,108,-12,0,0,18]],['Expanded',[540,125,0,0,0,18]],['Heavy',[870,103,30,0,0,18]],['Poster',[830,80,0,1,0,96]],['Round italic',[900,80,0,1,100,18]],['Wide black',[900,125,75,0,100,144]],['Dense',[900,80,75,1,100,8]],['Light narrow',[250,85,-50,.25,75,10]],['Wide fine',[100,125,-75,1,100,144]],['Wide italic',[700,125,37.5,1,75,32]]];
+const samples=[['œ Ẵ Ἧ ⱺ',1.05],['ⱺ ʋ ᶃ',1.3],['ἆ Ἧ ῗ ἶ',1.18],['Ẵ ẵ Ṏ Ǻ',1.08],['ﬃ ﬀ ď ľ',1.1],['₧ ⱥ ꞩ',1.2],['Ԭ ꚛ ꝍ',1.15],['⅜ ⅝ ḯ',1.2],['going',1.35],['go',2.0],['fill offline',1],['lazy sky.',1],['One UI Sans',1],['bdpq OQ0',1],['In full flow.',1],['09:41',1.22],['Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz\n0123456789 & @ # % ! ? + =',.29],['The quick brown fox jumps over the lazy dog. Five bright stars fill the evening sky.',.36],['Café déjà vu · Αθήνα · Привет',.36]];
+const stage=$('.stage'),types=$('.types'),editor=$('#specimen'),ref=$('#reference');
+const state={values:[900,125,75,1,100,8],auto:false,against:"old",sample:0,texts:samples.map(x=>x[0]),scale:null,tracking:0,align:'center',color:'night',dark:false,compare:true,...JSON.parse($('#saved').textContent)};
+const pristine='<!doctype html>\n'+document.documentElement.outerHTML;
+const variation=values=>axes.map((a,i)=>"'"+a[1]+"' "+values[i]).join(', ');
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+function size(){return state.scale??clamp(Math.floor((stage.clientWidth-(innerWidth<=710?20:48))*.14*samples[state.sample][1]),16,250)}
+function number(input,callback){
+ input.onchange=()=>{if(input.value===''){render();return}callback(clamp(Math.round(+input.value/+input.step)*+input.step,+input.min,+input.max));render()};
+ input.onkeydown=e=>{if(e.key==='Enter')input.blur();if(e.key==='Escape'){render();input.blur()}};
+}
+function set(index,value){if(index===5)state.auto=false;state.values[index]=+value.toFixed(2);render()}
+axes.forEach(([label,tag,min,max,step,left,right,hint],i)=>{
+ const el=document.createElement('div');el.className='axis';el.title=hint;
+ el.innerHTML='<div class="axisTitle"><label for="'+tag+'">'+label+'</label><code>'+tag+'</code><input type="number" aria-label="'+label+' value"></div><input type="range" id="'+tag+'"><div class="row ends"><span>'+left+'</span><span>'+right+'</span></div>';
+ if(tag==='opsz'){
+   const auto=document.createElement('button');auto.id='auto';auto.textContent='Auto';auto.title='Follow the specimen size, converted from CSS pixels to points';auto.setAttribute('aria-label','Automatic optical sizing');
+   auto.onclick=()=>{state.auto=!state.auto;render()};
+   el.querySelector('input').before(auto);
+ }
+ $('#axes').append(el);
+ const [num,slider]=el.querySelectorAll('input');
+ for(const c of [num,slider])Object.assign(c,{min,max,step});
+ slider.oninput=()=>set(i,+slider.value);
+ slider.ondblclick=()=>set(i,defaults[i]);
+ number(num,v=>set(i,v));
+});
+presets.forEach(([label,values])=>{
+ const b=document.createElement('button');b.className='choice';b.innerHTML='<b aria-hidden="true">Aa</b>'+label;
+ b.firstChild.style.fontVariationSettings=variation(values);b.onclick=()=>{state.auto=false;state.values=[...values];render()};$('.presets').append(b);
+});
+function group(sel,key){all(sel+' button').forEach(b=>b.onclick=()=>{state[key]=b.dataset.value;render()})}
+group('.switch','against');group('.palette','color');group('.align','align');
+function render(){
+ if(state.auto)state.values[5]=clamp(Math.round(size()*.75),8,144);
+ $('#auto').setAttribute('aria-pressed',state.auto);
+ ref.classList.toggle('old',state.against==='old');
+ all('.switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===state.against));
+ document.documentElement.classList.toggle('dark',state.dark);
+ stage.dataset.color=state.color;stage.classList.toggle('compare',state.compare);
+ $('#compare').setAttribute('aria-pressed',state.compare);
+ for(const [key,sel] of [['align','.align'],['color','.palette']])all(sel+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===state[key]));
+ for(const [name,value] of Object.entries({size:size()+'px',settings:variation(state.values),weight:state.values[0],align:state.align,tracking:state.tracking/100+'em'}))types.style.setProperty('--'+name,value);
+ $('#size').value=size();$('#tracking').value=state.tracking;
+ $('#counter').textContent=(state.sample+1)+' / '+samples.length;
+ all('.axis').forEach((el,i)=>{
+   const [num,slider]=el.querySelectorAll('input'),v=state.values[i];
+   slider.value=v;num.value=i===3?v.toFixed(2):v;slider.style.setProperty('--pct',(v-slider.min)/(slider.max-slider.min)*100+'%');
+ });
+ all('.choice').forEach((b,i)=>b.setAttribute('aria-pressed',state.values.every((v,j)=>v===presets[i][1][j])));
+}
+function showText(){ref.textContent=editor.textContent=state.texts[state.sample];render()}
+editor.oninput=()=>{ref.textContent=state.texts[state.sample]=editor.innerText};
+$('#edit').onclick=()=>{editor.focus();const r=document.createRange();r.selectNodeContents(editor);const s=getSelection();s.removeAllRanges();s.addRange(r)};
+for(const [id,d] of [['prev',-1],['next',1]])$('#'+id).onclick=()=>{state.sample=(state.sample+d+samples.length)%samples.length;state.scale=null;showText()};
+$('#compare').onclick=()=>{state.compare=!state.compare;render()};
+$('#theme').onclick=()=>{state.dark=!state.dark;render()};
+$('#reset').onclick=()=>{state.auto=false;state.values=[...defaults];render()};
+$('#shuffle').onclick=()=>{state.auto=false;state.values=axes.map(([,tag,lo,hi,step])=>+(lo+Math.round(Math.random()*(hi-lo)/step)*step).toFixed(2));render()};
+number($('#size'),v=>state.scale=v);number($('#tracking'),v=>state.tracking=v);
+$('#size').ondblclick=()=>{state.scale=null;render()};
+for(const [id,d] of [['smaller',-1],['larger',1]])$('#'+id).onclick=()=>{state.scale=clamp(size()+d*(size()<50?2:6),10,320);render()};
+let timer;
+function notify(s){$('#status').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',2200)}
+$('#copy').onclick=async()=>{
+ const cssAxes=state.auto?variation(state.values).split(', ').slice(0,5).join(', '):variation(state.values);
+ const css="font-family: 'One UI Sans Flex', sans-serif;\nfont-size: "+size()+"px;\nfont-weight: "+state.values[0]+";\nfont-kerning: normal;\nfont-optical-sizing: "+(state.auto?"auto":"none")+";\nfont-variation-settings: "+cssAxes+";\nletter-spacing: "+state.tracking/100+"em;\nline-height: 1.14;\ntext-align: "+state.align+";";
+ try{await navigator.clipboard.writeText(css);notify('CSS copied')}
+ catch{const t=$('textarea');t.value=css;$('#cssDialog').showModal();t.select()}
+};
+$('#close').onclick=()=>$('#cssDialog').close();
+$('#save').onclick=()=>{
+ const data=JSON.stringify(state).replaceAll('<','\\u003c');
+ const html=pristine.replace(/(<script id="saved" type="application\/json">).*?(<\/script>)/s,(_,a,b)=>a+data+b);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download='My One UI Sans Flex.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+$('#download').href=document.querySelector('style').textContent.match(/data:font\/woff2;base64,[a-zA-Z0-9+/=]+/)[0];
+window.addEventListener('resize',render);
+showText();
+;(()=>{
+ const data=__META__, cases=__CASES__, step=48;
+ const code=c=>c?'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'):'Unencoded';
+ const svgNS='http://www.w3.org/2000/svg';
+ const grid=$('#atlasGrid'),box=$('#zoomGlyph'),filter=$('#group'),find=$('#findGlyph'),view=$('#axesView');
+ let page=0,ids=[],selection=0;
+ function draw(j){
+  const svg=document.createElementNS(svgNS,'svg');
+  svg.setAttribute('aria-hidden','true');
+  const item=document.createElementNS(svgNS,j?'text':'path');
+  if(j)item.textContent=String.fromCodePoint(0xf0000+j);
+  else {item.setAttribute('d','M50 745Q50 745 50.0 745.0Q50 745 50 745H450Q450 745 450.0 745.0Q450 745 450 745V0Q450 0 450.0 0.0Q450 0 450 0H50Q50 0 50.0 0.0Q50 0 50 0ZM400 735Q400 735 400.0 735.0Q400 735 400 735L425 695Q425 695 425.0 695.0Q425 695 425 695H75Q75 695 75.0 695.0Q75 695 75 695L100 735Q100 735 100.0 735.0Q100 735 100 735V10Q100 10 100.0 10.0Q100 10 100 10L75 50Q75 50 75.0 50.0Q75 50 75 50H425Q425 50 425.0 50.0Q425 50 425 50L400 10Q400 10 400.0 10.0Q400 10 400 10Z');item.setAttribute('transform','scale(1,-1)')}
+  svg.append(item);
+  return svg;
+ }
+ function center(){
+   const pair=all('#zoomArt svg');
+   const spanPair=Math.max(220,...pair.map(svg=>{const b=svg.getBBox();return Math.max(b.width*1.18,b.height*1.16)}));
+   for(const svg of all('#atlas svg')){
+    const {x,y,width:w,height:h}=svg.getBBox();
+    const span=svg.closest("#zoomArt")?spanPair:Math.max(830,w*1.25,h*1.18);
+    svg.setAttribute('viewBox',[x+(w-span)/2,y+(h-span)/2,span,span].join(' '));
+   }
+ }
+ function change(){
+  const settings=({base:defaults,black:[900,80,0,1,100,18],dense:[900,80,75,1,100,8],thin:[100,125,-75,1,100,144],wide:[900,125,75,1,100,8],mid:[650,112,37.5,.5,50,32],tight:[100,80,-75,1,100,144],narrow:[250,85,-50,.25,75,10]})[view.value]||state.values;
+  $('#atlas').style.setProperty('--proof',variation(settings));requestAnimationFrame(center)
+ }
+ function zoom(n){
+  selection=(n+ids.length)%ids.length;
+  const j=ids[selection], [name,c,unicode,revised]=data[j];
+  $('#zoomTitle').textContent=name+' · '+j;
+  const art=$('#zoomArt'),replay=$('#replay');
+  art.replaceChildren();
+  for(const label of ['Previous · 1.106','Revised · 1.107']){
+   const cell=document.createElement('div'),title=document.createElement('small');
+   title.textContent=label;cell.append(draw(j),title);art.append(cell);
+  }
+  replay.hidden=!cases[j];
+  $('#note').textContent=cases[j]? (revised?'Revised. ':'Kept. ')+cases[j][1]:'';
+  let useCase=!!cases[j]&&['watch','fixed','kept'].includes(filter.value);
+  function setZoom(){
+   if(useCase)art.style.setProperty('--proof',variation(cases[j][0]));
+   else art.style.removeProperty('--proof');
+   replay.textContent=useCase?'Use grid settings':'Show review setting';
+   $('#zoomInfo').textContent=useCase?axes.map(([label],i)=>label+' '+cases[j][0][i]).join(' · '):code(c)+(unicode?' · '+unicode:'');
+   requestAnimationFrame(center);
+  }
+  replay.onclick=()=>{useCase=!useCase;setZoom()};
+  if(!box.open)box.showModal();setZoom();
+  document.fonts.load('400 32px PreviousAtlas').then(center);
+ }
+ function show(){
+  grid.replaceChildren();
+  const count=Math.ceil(ids.length/step);
+  $('#numResults').textContent=ids.length.toLocaleString()+(ids.length===1?' match':' matches');
+  $('#pageLabel').textContent=count?(page+1)+' / '+count:'No matching glyphs';
+  $('#backPage').disabled=!page;$('#nextPage').disabled=page+1>=count;
+  ids.slice(page*step,(page+1)*step).forEach((j,index)=>{
+   const [name,c,unicode,revised]=data[j],tile=document.createElement('button'),title=document.createElement('b'),small=document.createElement('small');
+   small.textContent='#'+j+(revised?' · Revised':cases[j]?' · Kept':'');title.textContent=c?code(c):name;
+   tile.title=unicode||name;tile.setAttribute('aria-label',tile.title+' '+j);tile.classList.toggle('revised',!!revised);
+   tile.append(small,draw(j),title);tile.onclick=()=>zoom(page*step+index);grid.append(tile)
+  });
+  change();
+ }
+ function refresh(){
+  const q=find.value.trim(),v=filter.value;
+  ids=data.flatMap(([name,c,unicode,revised,composite],j)=>{
+   if((v==='kept'&&(!cases[j]||revised))||(v==='fixed'&&(!cases[j]||!revised))||(v==='changed'&&!revised)||(v==='unencoded'&&c)||(v==='composite'&&!composite)||(v==='watch'&&!cases[j]))return [];
+   if(!q||q===c||q==='#'+j||q===String(j)||([...q].length>1&&(name+' '+unicode+' '+code(c)).toLowerCase().includes(q.toLowerCase())))return [j];
+   return [];
+  });
+  $('#explain').textContent=['watch','fixed','kept'].includes(v)?'Open a glyph to compare both builds at the setting that triggered its original flag.':'Click a tile to inspect the glyph. Spaces and invisible controls can have blank previews.';
+  page=0;show();
+ }
+ $('#closeZoom').onclick=()=>box.close();$('#prevZoom').onclick=()=>zoom(selection-1);$('#nextZoom').onclick=()=>zoom(selection+1);
+ box.onkeydown=e=>{if(e.key==='ArrowRight')zoom(selection+1);if(e.key==='ArrowLeft')zoom(selection-1)};
+ $('#backPage').onclick=()=>{page--;show()};$('#nextPage').onclick=()=>{page++;show()};
+ filter.onchange=refresh;find.oninput=refresh;view.onchange=change;
+ new MutationObserver(change).observe(types,{attributes:true,attributeFilter:['style']});
+ refresh();document.fonts.load('400 32px ProofAtlas').then(center);
+})();
+
+document.fonts.load('400 24px "One UI Sans Flex"').catch(()=>{$('#status').textContent='The embedded font could not load.'});
+</script>
+</body></html>
