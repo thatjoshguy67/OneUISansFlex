@@ -14,7 +14,7 @@ html=(root/'src/playground.template.html').read_text()
 for token,values in [('__META__',current),('__CASES__',review)]:
     html=html.replace(token,json.dumps(values).replace('<','\\u003c'))
 for token,font in [('__FONT__',root/'fonts/OneUISansFlex-VF.woff2'),
-                   ('__OLD__',a/'OneUISansLab-VF.woff2'),
+                   ('__OLD__',p/'previous.woff2'),
                    ('__ATLAS__',p/'atlas-only.woff2'),
                    ('__PREVIOUS_ATLAS__',a/'atlas-only.woff2')]:
     html=html.replace(token,b64encode(font.read_bytes()).decode())

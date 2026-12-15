@@ -1,6 +1,6 @@
 # One UI Sans Flex
 
-An unofficial six-axis variation of One UI Sans APP VF. Version **1.107** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+An unofficial six-axis variation of One UI Sans APP VF. Version **1.108** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
@@ -9,6 +9,8 @@ Download [One UI Sans Flex.html](One%20UI%20Sans%20Flex.html) and open the file 
 - [Variable TTF](fonts/OneUISansFlex-VF.ttf) for desktop use
 - [Variable WOFF2](fonts/OneUISansFlex-VF.woff2) for the web
 - [Glyph review](review/review.csv) with the original test settings and decisions for all 186 flagged glyphs
+
+The opening sample compares the rounded tips of 6 and 9 with version 1.107. Set Roundness to zero to see the original cut. Both alternate digits inherit the same curves.
 
 Choose **All 186 reviewed** in the playground to inspect any of those glyphs alongside version 1.106. The review changed 155 of them and kept 31. Shared components carried corrections into another 34 glyphs.
 

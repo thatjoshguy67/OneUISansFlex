@@ -1,5 +1,6 @@
 """Targeted changes to the 1.106 variable outlines. Run in project root."""
 from cases import *
+from terminals import TAILS, apply_terminals
 import sys,math
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 sys.path.insert(0,str(Path.cwd()))
@@ -67,6 +68,16 @@ for j in [204,225,534,569,839,857,904,905,907,910,911,944,946,947,950,951,953,95
     curves(j)
 # TUNING
 exec(compile((p/'adjust.py').read_text(),'fixes/adjust.py','exec'))
+# Save the reviewed outlines for the playground's 1.107 comparison.
+for key,txt in [(3,'1.107;LAB;OneUISansLab-Regular'),(5,'Version 1.107; Glyph corrections')]:
+    base['name'].setName(txt,key,3,1,0x409)
+base['head'].fontRevision=1.107
+base.flavor='woff2'
+base.save(p/'previous.woff2')
+base.flavor=None
+
+apply_terminals(base,build)
+touched.update(names.index(name) for name in TAILS)
 changed=[names[j] for j in sorted(touched)]
 (p/'changed.json').write_text(json.dumps(changed,indent=1))
 def affected(j):return j in touched or any(affected(c) for c in subs(j))
@@ -78,8 +89,8 @@ print(len(changed),'direct changes',len(active),'total',flush=True)
 (p/'metadata.json').write_text(json.dumps(meta))
 (p/'active.txt').write_text(' '.join(map(str,active)))
 (p/'test.txt').write_text(' '.join(map(str,sorted(set(active)|set(ids)))))
-for key,txt in [(3,'1.107;LAB;OneUISansLab-Regular'),(5,'Version 1.107; Glyph corrections')]:
+for key,txt in [(3,'1.108;LAB;OneUISansLab-Regular'),(5,'Version 1.108; Rounded numerals')]:
     base['name'].setName(txt,key,3,1,0x409)
-base['head'].fontRevision=1.107
+base['head'].fontRevision=1.108
 base.save(p/'temp.ttf')
 (p/'temp.ttf').replace(p/file)

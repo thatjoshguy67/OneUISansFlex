@@ -182,8 +182,8 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
   </div>
  </div>
  <div class="types">
-  <div class="reference"><div class="switch" role="group" aria-label="Compare against"><button data-value="old" title="Version 1.106 before the full glyph review">Previous · 1.106</button><button data-value="original" title="Original One UI Sans proportions at the current weight">Original proportions</button></div><div id="reference" class="text" dir="auto"></div></div>
-  <div class="live"><p class="caption">Revised · 1.107</p><div class="text" id="specimen" dir="auto" role="textbox" aria-multiline="true" aria-label="Editable specimen text" contenteditable="plaintext-only" spellcheck="false" autocorrect="off">œ Ẵ Ἧ ⱺ</div></div>
+  <div class="reference"><div class="switch" role="group" aria-label="Compare against"><button data-value="old" title="Version 1.107 before rounding the tips of 6 and 9">Previous · 1.107</button><button data-value="original" title="Original One UI Sans proportions at the current weight">Original proportions</button></div><div id="reference" class="text" dir="auto"></div></div>
+  <div class="live"><p class="caption">Revised · 1.108</p><div class="text" id="specimen" dir="auto" role="textbox" aria-multiline="true" aria-label="Editable specimen text" contenteditable="plaintext-only" spellcheck="false" autocorrect="off">6969</div></div>
  </div>
  <div class="bottom">
   <div class="samples"><button class="plain" id="prev" aria-label="Previous sample" title="Previous sample"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><span id="counter"></span><button class="plain" id="next" aria-label="Next sample" title="Next sample"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
@@ -211,10 +211,10 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
 </section>
 <section id="atlas">
  <div class="section"><h2>Glyph review</h2><span id="numResults"></span></div>
- <p class="overview">We reviewed all 186 flagged glyphs. 155 changed and 31 kept their earlier shapes. Shared components carry the changes into 34 more glyphs.</p>
+ <p class="overview">The atlas compares 1.108 with 1.106. The original review changed 155 of 186 flagged glyphs and 34 related forms. This update rounds the tips of 6 and 9 and their alternate forms.</p>
  <div class="filters">
  <input type="search" id="findGlyph" aria-label="Find glyphs" placeholder="Letter, name, U+ code or glyph ID">
- <select id="group" aria-label="Glyph filter"><option value="all">All glyphs</option><option value="changed">Revised in 1.107</option><option value="unencoded">No Unicode mapping</option><option value="composite">Composites</option><option value="watch">All 186 reviewed</option><option value="fixed">Revised from review (155)</option><option value="kept">Kept after review (31)</option></select>
+ <select id="group" aria-label="Glyph filter"><option value="all">All glyphs</option><option value="changed">Revised since 1.106</option><option value="unencoded">No Unicode mapping</option><option value="composite">Composites</option><option value="watch">All 186 reviewed</option><option value="fixed">Revised from review (155)</option><option value="kept">Kept after review (31)</option></select>
  <select id="axesView" aria-label="Glyph settings"><option value="current">Use sliders above</option><option value="base">Original proportions</option><option value="black">Black condensed italic</option><option value="dense">Small, heavy text</option><option value="thin">Wide hairline</option><option value="wide">Wide black</option><option value="mid">Wide text</option><option value="tight">Tight display</option><option value="narrow">Light condensed</option></select>
  </div>
  <p class="overview" id="explain">Each tile shows a glyph from the review build. Click to inspect it at a larger size.</p>
@@ -222,7 +222,7 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
  <div class="paging"><button id="backPage">Previous</button><span id="pageLabel"></span><button id="nextPage">Next</button></div>
  <dialog id="zoomGlyph"><div class="zoomTop"><b id="zoomTitle"></b><button id="closeZoom">Close</button></div><div id="zoomArt"></div><p id="note"></p><p id="zoomInfo"></p><div class="paging"><button id="prevZoom">Previous</button><button id="replay" hidden>Show flagged setting</button><button id="nextZoom">Next</button></div></dialog>
 </section>
-<footer><p>One UI Sans Flex 1.107 · Unofficial type study based on Samsung’s One UI Sans by Dalton Maag.</p><a id="download" download="OneUISansFlex-VF.woff2">Save variable font (.woff2)</a></footer>
+<footer><p>One UI Sans Flex 1.108 · Unofficial type study based on Samsung’s One UI Sans by Dalton Maag.</p><a id="download" download="OneUISansFlex-VF.woff2">Save variable font (.woff2)</a></footer>
 </main>
 <div id="status" role="status"></div>
 <dialog id="cssDialog"><h2>Specimen CSS</h2><textarea readonly aria-label="CSS"></textarea><button class="primary" id="close">Done</button></dialog>
@@ -240,13 +240,17 @@ const axes=[
  ['Optical size','opsz',8,144,1,'8 pt','144 pt','Adjust spacing, stroke contrast, openings and lowercase height. Auto follows the text size.']
 ];
 const presets=[['Original',defaults],['Caption',[420,100,0,0,0,8]],['Condensed',[420,80,0,0,0,18]],['Italic',[600,100,0,1,0,18]],['Narrow italic',[420,80,0,1,0,18]],['Display',[550,100,0,0,0,144]],['Rounded',[650,100,0,0,100,18]],['Soft italic',[490,104,0,1,68,32]],['Fine',[220,108,-12,0,0,18]],['Expanded',[540,125,0,0,0,18]],['Heavy',[870,103,30,0,0,18]],['Poster',[830,80,0,1,0,96]],['Round italic',[900,80,0,1,100,18]],['Wide black',[900,125,75,0,100,144]],['Dense',[900,80,75,1,100,8]],['Light narrow',[250,85,-50,.25,75,10]],['Wide fine',[100,125,-75,1,100,144]],['Wide italic',[700,125,37.5,1,75,32]]];
-const samples=[['œ Ẵ Ἧ ⱺ',1.05],['ⱺ ʋ ᶃ',1.3],['ἆ Ἧ ῗ ἶ',1.18],['Ẵ ẵ Ṏ Ǻ',1.08],['ﬃ ﬀ ď ľ',1.1],['₧ ⱥ ꞩ',1.2],['Ԭ ꚛ ꝍ',1.15],['⅜ ⅝ ḯ',1.2],['going',1.35],['go',2.0],['fill offline',1],['lazy sky.',1],['One UI Sans',1],['bdpq OQ0',1],['In full flow.',1],['09:41',1.22],['Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz\n0123456789 & @ # % ! ? + =',.29],['The quick brown fox jumps over the lazy dog. Five bright stars fill the evening sky.',.36],['Café déjà vu · Αθήνα · Привет',.36]];
+const samples=[['6969',1.6],['œ Ẵ Ἧ ⱺ',1.05],['ⱺ ʋ ᶃ',1.3],['ἆ Ἧ ῗ ἶ',1.18],['Ẵ ẵ Ṏ Ǻ',1.08],['ﬃ ﬀ ď ľ',1.1],['₧ ⱥ ꞩ',1.2],['Ԭ ꚛ ꝍ',1.15],['⅜ ⅝ ḯ',1.2],['going',1.35],['go',2.0],['fill offline',1],['lazy sky.',1],['One UI Sans',1],['bdpq OQ0',1],['In full flow.',1],['09:41',1.22],['Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz\n0123456789 & @ # % ! ? + =',.29],['The quick brown fox jumps over the lazy dog. Five bright stars fill the evening sky.',.36],['Café déjà vu · Αθήνα · Привет',.36]];
 const stage=$('.stage'),types=$('.types'),editor=$('#specimen'),ref=$('#reference');
-const state={values:[900,125,75,1,100,8],auto:false,against:"old",sample:0,texts:samples.map(x=>x[0]),scale:null,tracking:0,align:'center',color:'night',dark:false,compare:true,...JSON.parse($('#saved').textContent)};
+const state={values:[900,125,75,0,100,144],auto:false,against:"old",sample:0,texts:samples.map(x=>x[0]),scale:null,tracking:0,align:'center',color:'night',dark:false,compare:true,...JSON.parse($('#saved').textContent)};
 const pristine='<!doctype html>\n'+document.documentElement.outerHTML;
 const variation=values=>axes.map((a,i)=>"'"+a[1]+"' "+values[i]).join(', ');
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
-function size(){return state.scale??clamp(Math.floor((stage.clientWidth-(innerWidth<=710?20:48))*.14*samples[state.sample][1]),16,250)}
+function size(){
+ const available=stage.clientWidth-(innerWidth<=710?20:48);
+ const limit=state.compare&&state.sample===0?clamp(Math.floor((innerHeight-360)/3.1),80,250):250;
+ return state.scale??clamp(Math.floor(available*.14*samples[state.sample][1]),16,limit);
+}
 function number(input,callback){
  input.onchange=()=>{if(input.value===''){render();return}callback(clamp(Math.round(+input.value/+input.step)*+input.step,+input.min,+input.max));render()};
  input.onkeydown=e=>{if(e.key==='Enter')input.blur();if(e.key==='Escape'){render();input.blur()}};
@@ -353,7 +357,7 @@ showText();
   $('#zoomTitle').textContent=name+' · '+j;
   const art=$('#zoomArt'),replay=$('#replay');
   art.replaceChildren();
-  for(const label of ['Previous · 1.106','Revised · 1.107']){
+  for(const label of ['Baseline · 1.106','Revised · 1.108']){
    const cell=document.createElement('div'),title=document.createElement('small');
    title.textContent=label;cell.append(draw(j),title);art.append(cell);
   }
