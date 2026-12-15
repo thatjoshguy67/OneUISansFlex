@@ -3,13 +3,13 @@ from notes import *
 from base64 import b64encode
 root=Path(__file__).resolve().parents[2]
 current=json.load(open(p/'metadata.json'))
-review={j:[cases[j],notes[j]] for j in ids}
+review={j:[cases[j],notes[j],j not in kept] for j in ids}
 with (root/'review/review.csv').open('w',newline='') as h:
     out=csv.writer(h,lineterminator='\n')
     out.writerow(['ID','Glyph','Unicode','Action','Weight','Width','Grade','Italic','Roundness','Optical size','Review'])
     for j in ids:
         row=current[j]
-        out.writerow([j,row[0],('U+%04X'%ord(row[1]) if row[1] else ''),'Revised' if row[3] else 'Kept',*cases[j],notes[j]])
+        out.writerow([j,row[0],('U+%04X'%ord(row[1]) if row[1] else ''),'Kept' if j in kept else 'Revised',*cases[j],notes[j]])
 html=(root/'src/playground.template.html').read_text()
 for token,values in [('__META__',current),('__CASES__',review)]:
     html=html.replace(token,json.dumps(values).replace('<','\\u003c'))

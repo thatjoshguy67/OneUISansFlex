@@ -15,6 +15,11 @@ group('The currency bars deliberately cross the stem. Their fine ends are contin
 group('The numerator, slash and denominator are intact at larger scale. The scan split thin diagonal strokes into separate pixel groups.',3093,3094,3095,3096)
 group('The branches meet the central stem at an angle. The small spaces at the joins vary with weight. The stem stays continuous.',3200)
 group('The symbol contains small detached elements. Its outlines remain legible at the flagged setting.',3437,3438)
+# Preserve the review decisions even when a later change affects a
+# shared component, such as the numerator of a fraction.
+kept = frozenset(notes)
+assert len(kept) == 31
+
 group('Gave adjacent stems and crossbars more clearance in the black condensed ligature.',196,197,198,199,201,202,203,478)
 group('Moved the caron away from the upright in the heaviest condensed cuts.',388,390)
 group('Rebalanced the two sides of the rounded terminal to keep the opening clear.',204,225,534,569,839,857,904,905,907,910,911,944,954,986,1331,1333,1335,1337,1339,1458,1484,1487,1500,1501,1534,1925,1927,2017,3018,3059,3060)

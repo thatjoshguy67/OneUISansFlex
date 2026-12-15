@@ -1,6 +1,6 @@
 """Targeted changes to the 1.106 variable outlines. Run in project root."""
 from cases import *
-from terminals import TAILS, apply_terminals
+from terminals import TAILS, CURVES, STRAIGHT, apply_terminals
 import sys,math
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 sys.path.insert(0,str(Path.cwd()))
@@ -68,16 +68,22 @@ for j in [204,225,534,569,839,857,904,905,907,910,911,944,946,947,950,951,953,95
     curves(j)
 # TUNING
 exec(compile((p/'adjust.py').read_text(),'fixes/adjust.py','exec'))
-# Save the reviewed outlines for the playground's 1.107 comparison.
-for key,txt in [(3,'1.107;LAB;OneUISansLab-Regular'),(5,'Version 1.107; Glyph corrections')]:
+# Keep the 1.108 outlines for the playground's before/after comparison.
+original_tails = {name: list(base['gvar'].variations[name]) for name in TAILS}
+apply_terminals(base,build,TAILS,{},reference=True)
+touched.update(names.index(name) for name in TAILS)
+for key,txt in [(3,'1.108;LAB;OneUISansLab-Regular'),(5,'Version 1.108; Rounded numerals')]:
     base['name'].setName(txt,key,3,1,0x409)
-base['head'].fontRevision=1.107
+base['head'].fontRevision=1.108
 base.flavor='woff2'
 base.save(p/'previous.woff2')
 base.flavor=None
 
-apply_terminals(base,build)
-touched.update(names.index(name) for name in TAILS)
+# Fit the final and intermediate cuts from the original contours.
+for name, original in original_tails.items():
+    base['gvar'].variations[name] = original
+apply_terminals(base,build,{**TAILS, **CURVES},STRAIGHT)
+touched.update(names.index(name) for name in CURVES.keys() | STRAIGHT.keys())
 changed=[names[j] for j in sorted(touched)]
 (p/'changed.json').write_text(json.dumps(changed,indent=1))
 def affected(j):return j in touched or any(affected(c) for c in subs(j))
@@ -89,8 +95,8 @@ print(len(changed),'direct changes',len(active),'total',flush=True)
 (p/'metadata.json').write_text(json.dumps(meta))
 (p/'active.txt').write_text(' '.join(map(str,active)))
 (p/'test.txt').write_text(' '.join(map(str,sorted(set(active)|set(ids)))))
-for key,txt in [(3,'1.108;LAB;OneUISansLab-Regular'),(5,'Version 1.108; Rounded numerals')]:
+for key,txt in [(3,'1.109;LAB;OneUISansLab-Regular'),(5,'Version 1.109; Rounded numerals')]:
     base['name'].setName(txt,key,3,1,0x409)
-base['head'].fontRevision=1.108
+base['head'].fontRevision=1.109
 base.save(p/'temp.ttf')
 (p/'temp.ttf').replace(p/file)
