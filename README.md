@@ -1,6 +1,6 @@
 # One UI Sans Flex
 
-An unofficial six-axis variation of One UI Sans APP VF. Version **1.110** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+An unofficial six-axis variation of One UI Sans APP VF. Version **1.111** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
@@ -11,11 +11,13 @@ Download [One UI Sans Flex.html](One%20UI%20Sans%20Flex.html) and open the file 
 - [Compact offline specimen](Private%20specimen.html) for the optical spacing and light nine presets
 - [Glyph review](review/review.csv) with the original test settings and decisions for all 186 flagged glyphs
 
-The playground opens on **JKL** beside the reviewed 1.109 build. Both include the earlier 20 outline fixes and [optical width and spacing corrections](review/optical-spacing-proof.md). Use the arrows to try lowercase k, ligatures, accented letters, diagonal pairs, symbols and numerals. Try **Black italic** for kerning, **Tight** for counters and **Round joins** for stroke endings.
+The playground opens on **ffï ffì ffî** in condensed black italic beside 1.110. Step through the samples to compare opening quotes, dense symbols, pasted ligatures and uppercase punctuation. Try **Tight** for symbols or **Round joins** for K and k. Both versions include the [optical width and spacing corrections](review/optical-spacing-proof.md).
+
+Version 1.111 adjusts spacing after ff and opening quotes, including before accented i. Pasted ﬁ ﬂ ﬀ ﬃ ﬄ use the same outlines and advances as their typed equivalents. With ligatures enabled they also share kerning. The internal openings of § ₩ # & Æ Œ grow in heavy condensed settings. The desktop font keeps the overlap marker on the first point of each affected outline.
 
 Version 1.110 keeps the diagonals of K and k joined as roundness increases. It adjusts italic kerning and gives fi, fl, ff, ffi and ffl their own outlines. Straight italic ends and rounded letter spacing stay intact. Selected apostrophe and f pairs with accented i also get extra clearance in upright text where the marks could touch. In heavy condensed text, the counters of @, %, a, e, g, s, 8, B and M have more room. Rounded brackets, braces, straight quotes and the letters in ©, ® and ™ have revised tips.
 
-Turn on **Caps punctuation** to center brackets, hyphens, dashes and guillemets alongside capitals or figures. This optional OpenType feature only affects vertical placement. **Copy CSS** includes `font-feature-settings: 'case' 1` when enabled, and **Save HTML** remembers the toggle.
+Turn on **Caps punctuation** to center brackets, hyphens, dashes and guillemets alongside capitals or figures. In italics, the marks follow the slant as they rise. The feature preserves advance widths. **Copy CSS** includes `font-feature-settings: 'case' 1` when enabled, and **Save HTML** remembers the toggle.
 
 Version 1.109 smooths the curved tips of 2, 3 and 5 and closes small gaps where rounded corners meet on 1, 2, 3, 4, 5 and 7. It also updates the smaller digits used in fractions, superscripts and subscripts, including their own drawings of 6 and 9. The full-size 6 and 9 retain their fully rounded 1.108 tips, with a smoother transition at intermediate roundness. The 0 and 8 are unchanged.
 

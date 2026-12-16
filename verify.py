@@ -4,7 +4,8 @@ import csv
 from io import BytesIO
 from itertools import product
 from cmath import phase
-from math import radians, tan
+from math import ceil, radians, tan
+from fontTools.pens.basePen import BasePen
 from pathlib import Path
 from zipfile import ZipFile
 import re
@@ -24,9 +25,13 @@ axes={'wght':(100,400,900),'wdth':(80,100,125),'GRAD':(-75,0,75),
       'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
 for font in (ttf,web):
     assert font['name'].getDebugName(1)=='One UI Sans Flex'
-    assert font['name'].getDebugName(5)=='Version 1.110'
+    assert font['name'].getDebugName(5)=='Version 1.111'
     assert font['name'].getDebugName(6)=='OneUISansFlex-Regular'
     assert len(font.getGlyphOrder())==3442
+    for name in font.getGlyphOrder():
+        gl = font['glyf'][name]
+        if gl.numberOfContours > 0:
+            assert not any(flag & 0x40 for flag in gl.flags[1:]), name
     assert {a.axisTag:(a.minValue,a.defaultValue,a.maxValue) for a in font['fvar'].axes}==axes
 assert ttf.getGlyphOrder()==web.getGlyphOrder()
 assert ttf.getBestCmap()==web.getBestCmap()
@@ -144,10 +149,66 @@ for font in (desktop,browser):
         font.set_variations(dict(wght=900,wdth=80,GRAD=grade,ital=1,ROND=100,opsz=8))
         for text,gid in zip(('fi','fl','ffi','ffl','ff'),range(199,204)):
             assert [v[0] for v in shape(font,text)] == [gid]
-        line = shape(font, 'Kk fi fl ff ffi ffl @% aegs8BM fì fï l’île VA AV')
+        line = shape(font, 'Kk fi fl ff ffi ffl @% aegs8BM fì fï l’île VA AV ffï ffì ffî “île” §₩#&ÆŒ')
         if grade == -75:
             reference = line
         assert line == reference
+
+# Check the shaped outlines at matching heights. Bounding boxes on
+# their own overstate collisions between accents and slanted strokes.
+class Profile(BasePen):
+    def __init__(self):
+        super().__init__(None)
+        self.rows = {}
+
+    def _moveTo(self, point):
+        self.first = self.last = point
+
+    def _closePath(self):
+        self._lineTo(self.first)
+
+    def _lineTo(self, point):
+        (x,y),(u,v) = sorted((self.last, point), key=lambda p:p[1])
+        for row in range(ceil(y), ceil(v)):
+            self.rows.setdefault(row, []).append(x+(u-x)*(row-y)/(v-y))
+        self.last = point
+
+    def _qCurveToOne(self, control, end):
+        start = self.last
+        for i in range(1, 17):
+            t = i/16
+            self._lineTo(tuple((1-t)**2*a+2*t*(1-t)*b+t*t*c
+                               for a,b,c in zip(start,control,end)))
+
+
+def clearance(font, text):
+    (left,advance,dy), (right,_,other) = shape(font,text)
+    assert dy == other == 0
+    a,b = Profile(),Profile()
+    font.draw_glyph_with_pen(left,a)
+    font.draw_glyph_with_pen(right,b)
+    return min(advance + min(b.rows[h]) - max(a.rows[h])
+               for h in a.rows.keys() & b.rows.keys())
+
+
+for values in [(400,100,0,0,0,18),(400,100,0,1,0,18),(850,90,15,0,100,18),
+               (900,80,75,1,100,8),(900,80,75,1,0,144),(400,125,75,1,0,144),
+               (200,80,75,.5,0,144)]:
+    desktop.set_variations(dict(zip(axes, values)))
+    for text in ['ffï','ffì','ffî','ff”','ff)','ff]','ff}', '“î','‘î','"î','“ï','“ì']:
+        assert clearance(desktop,text) > 4, (text,values)
+    for text, char in zip(('fi','fl','ffi','ffl','ff'), 'ﬁﬂﬃﬄﬀ'):
+        assert shape(desktop,text+'ï') == shape(desktop,char+'ï'), (text,values)
+        gid = shape(desktop,text)[0][0]
+        assert outline(desktop,gid) == outline(desktop,desktop.get_nominal_glyph(ord(char)))
+    buf = hb.Buffer()
+    buf.add_str(marks)
+    buf.guess_segment_properties()
+    hb.shape(desktop,buf,{'case':True})
+    for pos in buf.glyph_positions:
+        assert abs(pos.x_offset-pos.y_offset*tan(radians(11))*values[3]) <= 1
+    assert shape(desktop,'10:20')[2][0] == desktop.get_nominal_glyph(0x2236)
+
 
 html=(root/'One UI Sans Flex.html').read_text()
 embedded=re.findall(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)',html)
@@ -157,28 +218,34 @@ proof=(root/'Private specimen.html').read_text()
 reviewed=re.findall(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)',proof)
 assert len(reviewed)==1 and base64.b64decode(reviewed[0])==current
 previous = TTFont(BytesIO(base64.b64decode(embedded[1])))
-assert previous['name'].getDebugName(5).startswith('Version 1.109')
+assert previous['name'].getDebugName(5).startswith('Version 1.110')
 # Keep the condensed relief local to the intended corner. Check each
 # counter independently, including the shared percent ring.
 for wdth in (80,100,125):
     loc = dict(wght=900,wdth=wdth,GRAD=75,ROND=100)
     old,new = [font.getGlyphSet(location=loc) for font in (previous,ttf)]
-    for gid,start,stop in [(139,100,114),(81,0,12),(173,58,74),(43,44,56),(43,56,70)]:
+    for gid,start,stop in [(108,79,93),(221,85,101)]:
         def span(gs):
             x,y = zip(*coords(gs,gid)[start:stop])
             return max(x)-min(x),max(y)-min(y)
         for before,after in zip(span(old),span(new)):
             assert (after > before if wdth == 80 else after == before), (gid,loc)
-for tag in ('HVAR','hmtx'):
-    assert previous.getTableData(tag) == ttf.getTableData(tag)
+assert previous.getTableData('hmtx') == ttf.getTableData('hmtx')
+for name in ttf.getGlyphOrder():
+    if name in ('uniFB00','uniFB01','uniFB02','uniFB03','uniFB04'):
+        continue
+    assert previous['HVAR'].table.AdvWidthMap.mapping[name] == ttf['HVAR'].table.AdvWidthMap.mapping[name]
+for gid in (139,81,173,43,142,153,167,171,185):
+    name = ttf.getGlyphName(gid)
+    assert previous['gvar'].variations[name] == ttf['gvar'].variations[name]
 for name in ('f','i','l','O','o','U','n','nine','uniAB44','glyph02848'):
     assert previous['gvar'].variations[name] == ttf['gvar'].variations[name]
 
-assert 'id="caps"' in html and 'Previous · 1.109' in html
+assert 'id="caps"' in html and 'Previous · 1.110' in html
 assert base64.b64decode(embedded[0]) == current
 assert 'download="OneUISansFlex-VF.woff2"' in html
 with (root/'review/review.csv').open() as handle:
     review=list(csv.DictReader(handle))
 assert len({row['ID'] for row in review})==len(review)==186
 assert sum(row['Action']=='Kept' for row in review)==31
-print('Verified both fonts, all 3,442 glyphs at five settings, six axes, K joins, rounded tips, counters, ligatures, grade, kerning, case, embedded WOFF2 and review records.')
+print('Verified both fonts, all 3,442 glyphs at five settings, six axes, K joins, rounded tips, counters, overlap flags, ligature parity, grade, kerning, case, embedded WOFF2 and review records.')

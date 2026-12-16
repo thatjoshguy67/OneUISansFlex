@@ -235,4 +235,6 @@ if __name__ == '__main__':
     case_feature(font)
     font['head'].fontRevision = 1.110
     font['name'].setName('Version 1.110', 5, 3, 1, 0x409)
-    font.save(p/'OneUISansFlex-VF.ttf')
+    font.save(p/'base110.ttf')
+    font.flavor = 'woff2'
+    font.save(p/'previous.woff2')

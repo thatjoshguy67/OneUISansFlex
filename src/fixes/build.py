@@ -168,7 +168,3 @@ for key,txt in [(3,'1.109;LAB;OneUISansLab-Regular'),(5,'Version 1.109; Rounded 
 base['head'].fontRevision=1.109
 base.save(p/'temp.ttf')
 (p/'temp.ttf').replace(p/file)
-
-# Keep the last release for the editable comparison.
-base.flavor='woff2'
-base.save(p/'previous.woff2')
