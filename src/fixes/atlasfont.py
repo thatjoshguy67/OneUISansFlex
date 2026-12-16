@@ -3,7 +3,7 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 import json,unicodedata
 p=Path(__file__).parent
-t=TTFont(p/'OneUISansLab-VF.ttf',recalcTimestamp=False)
+t=TTFont(p/'OneUISansFlex-VF.ttf',recalcTimestamp=False)
 names=t.getGlyphOrder()
 cm={v:k for k,v in t.getBestCmap().items()}
 rows=[]

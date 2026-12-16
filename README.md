@@ -1,25 +1,21 @@
 # One UI Sans Flex
 
-An unofficial six-axis variation of One UI Sans APP VF. Version **1.109** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+An unofficial six-axis variation of One UI Sans APP VF. Version **1.110** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
-## Current outline review
-
-This private 1.109 build includes the earlier 20 outline fixes, plus [optical width and spacing corrections](review/optical-spacing-proof.md). The default width is unchanged.
-
-- [Current offline specimen](Private%20specimen.html)
-- [Current desktop TTF archive](fonts/OneUISansFlex-VF-desktop.zip)
-- [Current variable WOFF2](fonts/OneUISansFlex-VF.woff2)
-
-The desktop ZIP contains the exact reviewed TTF. The standalone TTF and original historical specimen below preserve the earlier 1.109 reference.
-
-## Earlier 1.109 comparison
+## Try it
 
 Download [One UI Sans Flex.html](One%20UI%20Sans%20Flex.html) and open the file in a browser. The fonts are embedded, so it works offline. Edit the specimen, move the six sliders and use **Save HTML** to keep a copy with your settings.
 
-- [Reference TTF](fonts/OneUISansFlex-VF.ttf) from before the outline review
+- [Desktop TTF](fonts/OneUISansFlex-VF.ttf) or [ZIP archive](fonts/OneUISansFlex-VF-desktop.zip) of the same font
+- [Variable WOFF2](fonts/OneUISansFlex-VF.woff2) for the web
+- [Compact offline specimen](Private%20specimen.html) for the optical spacing and light nine presets
 - [Glyph review](review/review.csv) with the original test settings and decisions for all 186 flagged glyphs
 
-The opening sample compares all ten digits with version 1.108 at 58% roundness. Use the next arrow to inspect the curved tips, straight stroke ends, superscripts and fractions. Set Roundness to zero to see the original cuts.
+The playground opens on **JKL** beside the reviewed 1.109 build. Both include the earlier 20 outline fixes and [optical width and spacing corrections](review/optical-spacing-proof.md). Use the arrows to try lowercase k, ligatures, accented letters, diagonal pairs, symbols and numerals. Try **Black italic** for kerning, **Tight** for counters and **Round joins** for stroke endings.
+
+Version 1.110 keeps the diagonals of K and k joined as roundness increases. It adjusts italic kerning and gives fi, fl, ff, ffi and ffl their own outlines. Straight italic ends and rounded letter spacing stay intact. Selected apostrophe and f pairs with accented i also get extra clearance in upright text where the marks could touch. In heavy condensed text, the counters of @, %, a, e, g, s, 8, B and M have more room. Rounded brackets, braces, straight quotes and the letters in ©, ® and ™ have revised tips.
+
+Turn on **Caps punctuation** to center brackets, hyphens, dashes and guillemets alongside capitals or figures. This optional OpenType feature only affects vertical placement. **Copy CSS** includes `font-feature-settings: 'case' 1` when enabled, and **Save HTML** remembers the toggle.
 
 Version 1.109 smooths the curved tips of 2, 3 and 5 and closes small gaps where rounded corners meet on 1, 2, 3, 4, 5 and 7. It also updates the smaller digits used in fractions, superscripts and subscripts, including their own drawings of 6 and 9. The full-size 6 and 9 retain their fully rounded 1.108 tips, with a smoother transition at intermediate roundness. The 0 and 8 are unchanged.
 
@@ -73,7 +69,7 @@ A rebuild requires a separate copy of the original One UI Sans APP VF 1.000. The
 .venv/bin/python build.py "/path/to/Variable One UI Sans.ttf"
 ```
 
-The build recreates the earlier Lab versions in `src/` as intermediate files. It applies the glyph corrections, exports both Flex fonts, regenerates the offline playground and runs verification. The original input and intermediate fonts are excluded from Git.
+The build recreates the earlier Lab versions in `src/` as intermediate files. It applies the glyph corrections, exports both Flex fonts, packages the desktop ZIP and both offline specimens and runs verification. The original input and intermediate fonts are excluded from Git.
 
 ## Attribution
 

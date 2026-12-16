@@ -68,20 +68,7 @@ for j in [204,225,534,569,839,857,904,905,907,910,911,944,946,947,950,951,953,95
     curves(j)
 # TUNING
 exec(compile((p/'adjust.py').read_text(),'fixes/adjust.py','exec'))
-# Keep the 1.108 outlines for the playground's before/after comparison.
-original_tails = {name: list(base['gvar'].variations[name]) for name in TAILS}
-apply_terminals(base,build,TAILS,{},reference=True)
 touched.update(names.index(name) for name in TAILS)
-for key,txt in [(3,'1.108;LAB;OneUISansLab-Regular'),(5,'Version 1.108; Rounded numerals')]:
-    base['name'].setName(txt,key,3,1,0x409)
-base['head'].fontRevision=1.108
-base.flavor='woff2'
-base.save(p/'previous.woff2')
-base.flavor=None
-
-# Fit the final and intermediate cuts from the original contours.
-for name, original in original_tails.items():
-    base['gvar'].variations[name] = original
 apply_terminals(base,build,{**TAILS, **CURVES},STRAIGHT)
 # Keep the upper-left counter of the full-size nine from pinching at
 # light weights, particularly wide, negative-grade italic instances.
@@ -157,6 +144,14 @@ assert list(g['uniAB44'].endPtsOfContours) == [15, 31, 47, 88]
 delta(names.index('uniAB44'), {52: (3, 0), 53: (11, 0), 54: (-16, 0)},
       wght=1, wdth=-1, ROND=1)
 touched.update(names.index(name) for name in CURVES.keys() | STRAIGHT.keys())
+# Reproduce the reviewed 1.109 optical build before refining the joins.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'review'))
+from optical_width_rhythm import add_optical_width, NARROW, WIDE
+from rhythm_proof import space_adjust, pair_adjust
+add_optical_width(base)
+space_adjust(base)
+pair_adjust(base)
+touched.update(names.index(n) for n in NARROW.keys() | WIDE.keys())
 changed=[names[j] for j in sorted(touched)]
 (p/'changed.json').write_text(json.dumps(changed,indent=1))
 def affected(j):return j in touched or any(affected(c) for c in subs(j))
@@ -173,3 +168,7 @@ for key,txt in [(3,'1.109;LAB;OneUISansLab-Regular'),(5,'Version 1.109; Rounded 
 base['head'].fontRevision=1.109
 base.save(p/'temp.ttf')
 (p/'temp.ttf').replace(p/file)
+
+# Keep the last release for the editable comparison.
+base.flavor='woff2'
+base.save(p/'previous.woff2')

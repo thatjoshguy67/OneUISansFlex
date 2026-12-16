@@ -1,4 +1,4 @@
-"""Fit rounded numeral terminals in upright coordinates at every master."""
+"""Fit rounded stroke ends in upright coordinates at every master."""
 from cmath import phase
 from math import atan2, cos, sin, sqrt, tan
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
@@ -31,7 +31,7 @@ STRAIGHT = {
 }
 
 
-def terminal(coords, indices, shear, amount, align_two=False, reference=False):
+def terminal(coords, indices, shear, amount, align_two=False):
     # Orient the crown above the inner bowl and the cut to its right.
     sy = 1 if coords[indices[0]][1] > coords[indices[-1]][1] else -1
     sx = sy if indices[1] > indices[0] else -sy
@@ -95,20 +95,17 @@ def terminal(coords, indices, shear, amount, align_two=False, reference=False):
         # Turn the shrinking straight face towards the final tangent.
         # Translating each corner with its shoulder keeps the join smooth
         # even in the condensed black, where the two sides taper sharply.
-        if reference:
-            cut_dir = unit(cb - ca)
-        else:
-            t = min(1, amount/.75)
-            cut_dir = unit((1-t)*unit(upright(-4) - upright(-11)) - t*normal)
-            offset = ((cb - ca) - abs(cb - ca)*cut_dir)/2
-            ca += offset
-            cb -= offset
-            a += offset
-            b -= offset
-            for j in (1+extra, 2+extra):
-                curve[j] += offset
-            for j in (9+extra, 10+extra):
-                curve[j] -= offset
+        t = min(1, amount/.75)
+        cut_dir = unit((1-t)*unit(upright(-4) - upright(-11)) - t*normal)
+        offset = ((cb - ca) - abs(cb - ca)*cut_dir)/2
+        ca += offset
+        cb -= offset
+        a += offset
+        b -= offset
+        for j in (1+extra, 2+extra):
+            curve[j] += offset
+        for j in (9+extra, 10+extra):
+            curve[j] -= offset
         pa, pb = ca + 1j*cut_dir*r, cb + 1j*cut_dir*r
         ka = r*tan(abs(phase(cut_dir/ta))/4)
         kb = r*tan(abs(phase(-tb/cut_dir))/4)
@@ -164,7 +161,7 @@ def five_join(coords, shear):
     return {j: (p.real + shear*p.imag, p.imag) for j,p in enumerate(points, 4)}
 
 
-def apply_terminals(font, build, curves, straight_ends, *, reference=False):
+def apply_terminals(font, build, curves, straight_ends, *, extra=None):
     for name in sorted(curves.keys() | straight_ends.keys()):
         glyph = font['glyf'][name]
         spans = curves.get(name, [])
@@ -172,11 +169,19 @@ def apply_terminals(font, build, curves, straight_ends, *, reference=False):
         for span in spans:
             assert [glyph.flags[j] & 1 for j in span] == (
                 [1] + [0]*(len(span)-12) + [1,0,0,1,1,0,0,1,0,0,1])
-        for j in cuts:
-            assert [glyph.flags[(j+k) % len(glyph.flags)] & 1 for k in range(8)] == [1,0,0,1]*2
-        partial = (.25, .5, .75) if spans else ()
-        if spans and not reference:
-            partial = (.25, .5, .625, .75)
+        # A terminal may wrap at the end of an individual contour.
+        sections = []
+        start = 0
+        for end in glyph.endPtsOfContours:
+            stop = end+1
+            for j in cuts:
+                if start <= j < stop:
+                    flags = glyph.flags[start:stop]
+                    assert [flags[(j-start+k) % len(flags)] & 1 for k in range(8)] == [1,0,0,1]*2
+                    sections.append((start, stop, j-start))
+            start = stop
+        assert len(sections) == len(cuts)
+        partial = (.25, .5, .625, .75) if spans else ()
         knots = (0, *partial, 1)
         rows = {r: {} for r in (1, *partial)}
         indices = {}
@@ -194,15 +199,18 @@ def apply_terminals(font, build, curves, straight_ends, *, reference=False):
                 full.update(terminal(source, span, shear, 1, align_two))
             if name in ('five', 'glyph00060'):
                 full.update(five_join(old, shear))
-            for j in cuts:
-                full.update(straight(source, j, shear))
+            for start, stop, j in sections:
+                cap = straight(source[start:stop], j, shear)
+                full.update({start+i: xy for i, xy in cap.items()})
+            if extra:
+                full.update(extra(name, source, shear))
             indices[1] = tuple(full)
             rows[1][loc] = [round(full[j][k]) - round(old[j][k])
                             for j in full for k in (0, 1)]
             for r in partial:
                 target = {}
                 for span in spans:
-                    target.update(terminal(source, span, shear, r, align_two, reference))
+                    target.update(terminal(source, span, shear, r, align_two))
                 indices[r] = tuple(target)
                 rows[r][loc] = [round(target[j][k] - (1-r)*source[j][k] - r*round(full[j][k]))
                                 for j in target for k in (0, 1)]
