@@ -104,6 +104,57 @@ for patch, region in (
                for tag, value in region.items()}
     base['gvar'].variations['nine'].append(TupleVariation(support, vector))
 touched.add(nine)
+# Keep adjacent curves flowing into rounded ends at the weight/width/italic
+# extremes. These are manual control-point indices for the 1.000 topology,
+# tuned on rendered 1.109 outlines. Only off-curve controls are adjusted
+# here, with zero influence on a default-width or upright instance.
+wide_rounded_joins = (
+    ('uni1D94', 33, 11, -3),
+    ('uni025C', 19, 11, -2),
+    ('uni025D', 19, 12, -2),
+    ('uni046F', 26, 14, -1),
+    ('uni0505', 11, 11, -2),
+    ('uni0507', 11, 13, -2),
+    ('uniA685', 19, 14, -2),
+    ('uni2091', 40, -12, 4),
+    ('uni2094', 40, 13, -4),
+)
+narrow_rounded_joins = (
+    ('uni1D94', 33, 10, -1),
+    ('uni025C', 19, 10, -1),
+    ('uni025D', 19, 11, 0),
+    ('uni046F', 26, 12, 1),
+    ('uni0505', 11, 10, 0),
+    ('uni0507', 11, 10, 0),
+    ('uniA685', 19, 12, 3),
+    ('uni2091', 40, -13, 0),
+    ('uni2094', 40, 14, 0),
+    ('uni1D93', 25, 5, 4),
+    ('glyph02845', 4, 2, 9),
+    ('glyph02846', 4, 1, 9),
+    ('glyph02848', 52, -2, -9),
+    ('glyph02849', 97, -1, 3),
+    ('uni2E14', 21, -6, 1),
+    ('uni2E15', 21, 6, -1),
+    ('u1F16A', 88, -5, 2),
+    ('glyph02845', 35, -1, -9),
+    ('glyph02846', 35, -1, -9),
+    ('glyph02848', 83, -1, -9),
+    ('uni1ABC', 11, 0, -2),
+    ('glyph02845', 8, 3, 6),
+    ('glyph02846', 8, 3, 6),
+    ('glyph02848', 8, 1, 7),
+)
+for width, joins in ((1, wide_rounded_joins), (-1, narrow_rounded_joins)):
+    for name, point, dx, dy in joins:
+        assert not (g[name].flags[point] & 1), (name, point)
+        delta(names.index(name), {point: (dx, dy)},
+              wght=1, wdth=width, ital=1, ROND=1)
+# The rounded join on U+AB44 can double back horizontally at heavy
+# condensed settings even without italic. Put the three points in order.
+assert list(g['uniAB44'].endPtsOfContours) == [15, 31, 47, 88]
+delta(names.index('uniAB44'), {52: (3, 0), 53: (11, 0), 54: (-16, 0)},
+      wght=1, wdth=-1, ROND=1)
 touched.update(names.index(name) for name in CURVES.keys() | STRAIGHT.keys())
 changed=[names[j] for j in sorted(touched)]
 (p/'changed.json').write_text(json.dumps(changed,indent=1))
