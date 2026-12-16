@@ -144,6 +144,7 @@ narrow_rounded_joins = (
     ('glyph02845', 8, 3, 6),
     ('glyph02846', 8, 3, 6),
     ('glyph02848', 8, 1, 7),
+    ('glyph02848', 4, 3, 7),
 )
 for width, joins in ((1, wide_rounded_joins), (-1, narrow_rounded_joins)):
     for name, point, dx, dy in joins:
