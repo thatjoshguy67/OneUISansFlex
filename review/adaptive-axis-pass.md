@@ -1,10 +1,6 @@
 # Adaptive-outline review
 
-Baseline 1.109, `89f7951`. This branch is generator source and notes only.
-The separately delivered private TTF/WOFF2 builds were produced from
-the committed 1.109 WOFF2; they are not a full build from the original
-One UI Sans APP VF 1.000, which is not tracked. The committed production
-font and specimen are untouched.
+Baseline 1.109, `89f7951`. The reviewed web font, desktop archive and current offline specimen were produced from the checked-in baseline WOFF2. They are not a full rebuild from the original One UI Sans APP VF 1.000, which is not tracked. The standalone desktop reference and original historical specimen remain unchanged.
 
 ## Changes
 
@@ -41,4 +37,4 @@ ranges are preserved.
   [the nine proof](light-nine-proof.md). Only the upper-left inside
   curve changes, without a width or default-outline change.
 
-No published release, website deployment or main-branch update.
+The existing beta website reads the reviewed WOFF2 from the private font repository. No production website deployment was made.

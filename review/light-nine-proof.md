@@ -10,7 +10,7 @@ are unmodified. All added supports have zero effect at 400 and above.
 
 The separate local TTF/WOFF2 proof used the checked-in WOFF2 as its input
 and exactly these four variation tuples. It is not an upstream rebuild:
-the original APP VF 1.000 source is not in Git, and the branch leaves the
+the original APP VF 1.000 source is not in Git, and the initial proof branch left the
 committed font and playground files at the baseline.
 
 At the affected location, radial thickness measured at 106°–156° at

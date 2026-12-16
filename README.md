@@ -2,12 +2,21 @@
 
 An unofficial six-axis variation of One UI Sans APP VF. Version **1.109** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
-## Try it
+## Current outline review
+
+This private 1.109 build refines 20 outlines at adaptive extremes without changing the default design. See the [adaptive-axis QA notes](review/adaptive-axis-pass.md).
+
+- [Current offline specimen](Private%20specimen.html)
+- [Current desktop TTF archive](fonts/OneUISansFlex-VF-desktop.zip)
+- [Current variable WOFF2](fonts/OneUISansFlex-VF.woff2)
+
+The desktop ZIP contains the exact reviewed TTF. The standalone TTF and original historical specimen below preserve the earlier 1.109 reference.
+
+## Earlier 1.109 comparison
 
 Download [One UI Sans Flex.html](One%20UI%20Sans%20Flex.html) and open the file in a browser. The fonts are embedded, so it works offline. Edit the specimen, move the six sliders and use **Save HTML** to keep a copy with your settings.
 
-- [Variable TTF](fonts/OneUISansFlex-VF.ttf) for desktop use
-- [Variable WOFF2](fonts/OneUISansFlex-VF.woff2) for the web
+- [Reference TTF](fonts/OneUISansFlex-VF.ttf) from before the outline review
 - [Glyph review](review/review.csv) with the original test settings and decisions for all 186 flagged glyphs
 
 The opening sample compares all ten digits with version 1.108 at 58% roundness. Use the next arrow to inspect the curved tips, straight stroke ends, superscripts and fractions. Set Roundness to zero to see the original cuts.

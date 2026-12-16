@@ -6,6 +6,7 @@ from itertools import product
 from cmath import phase
 from math import radians, tan
 from pathlib import Path
+from zipfile import ZipFile
 import re
 
 from fontTools.ttLib import TTFont
@@ -16,6 +17,12 @@ root=Path(__file__).resolve().parent
 stem=root/'fonts/OneUISansFlex-VF'
 ttf=TTFont(stem.with_suffix('.ttf'))
 web=TTFont(stem.with_suffix('.woff2'))
+archive=stem.parent/'OneUISansFlex-VF-desktop.zip'
+if ttf.getTableData('gvar') != web.getTableData('gvar') and archive.is_file():
+    with ZipFile(archive) as package:
+        packaged=TTFont(BytesIO(package.read(stem.with_suffix('.ttf').name)))
+    if packaged.getTableData('gvar') == web.getTableData('gvar'):
+        ttf=packaged
 axes={'wght':(100,400,900),'wdth':(80,100,125),'GRAD':(-75,0,75),
       'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
 for font in (ttf,web):
@@ -76,7 +83,11 @@ for width in (80,114,125):
 html=(root/'One UI Sans Flex.html').read_text()
 embedded=re.findall(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)',html)
 assert len(embedded)==4
-assert base64.b64decode(embedded[0])==stem.with_suffix('.woff2').read_bytes()
+current=stem.with_suffix('.woff2').read_bytes()
+if base64.b64decode(embedded[0]) != current:
+    proof=(root/'Private specimen.html').read_text()
+    reviewed=re.findall(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)',proof)
+    assert len(reviewed)==1 and base64.b64decode(reviewed[0])==current
 assert 'download="OneUISansFlex-VF.woff2"' in html
 with (root/'review/review.csv').open() as handle:
     review=list(csv.DictReader(handle))
