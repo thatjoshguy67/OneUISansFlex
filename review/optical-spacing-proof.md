@@ -39,7 +39,8 @@ candidates with no new flags or >3-degree worsening. The comparison is
 not a complete kerning overhaul.
 
 ```sh
-python review/rhythm_proof.py fonts/OneUISansFlex-VF.woff2 /tmp/spacing-proof.woff2
+git show ac8ebede5f021ba48530b4165fc56b20ffbcd883:fonts/OneUISansFlex-VF.woff2 > /tmp/reviewed-1.109.woff2
+python review/rhythm_proof.py /tmp/reviewed-1.109.woff2 /tmp/spacing-proof.woff2
 ```
 
-Source only. No changes to main or either website.
+The reviewed WOFF2 feeds the existing beta website from the private font repository. The production website was not changed.

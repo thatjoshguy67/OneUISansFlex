@@ -4,7 +4,7 @@ An unofficial six-axis variation of One UI Sans APP VF. Version **1.109** preser
 
 ## Current outline review
 
-This private 1.109 build refines 20 outlines at adaptive extremes without changing the default design. See the [adaptive-axis QA notes](review/adaptive-axis-pass.md).
+This private 1.109 build includes the earlier 20 outline fixes, plus [optical width and spacing corrections](review/optical-spacing-proof.md). The default width is unchanged.
 
 - [Current offline specimen](Private%20specimen.html)
 - [Current desktop TTF archive](fonts/OneUISansFlex-VF-desktop.zip)
