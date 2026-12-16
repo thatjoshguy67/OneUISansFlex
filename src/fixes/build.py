@@ -83,6 +83,27 @@ base.flavor=None
 for name, original in original_tails.items():
     base['gvar'].variations[name] = original
 apply_terminals(base,build,{**TAILS, **CURVES},STRAIGHT)
+# Keep the upper-left counter of the full-size nine from pinching at
+# light weights, particularly wide, negative-grade italic instances.
+# All supports are zero from the regular weight onward. Do not change the
+# outside contour, neighboring points, the numeral's advance, or its tail.
+nine = names.index('nine')
+assert len(g['nine'].coordinates) == 57 and list(g['nine'].endPtsOfContours) == [12, 56]
+for patch, region in (
+    ({4: (9, 0), 5: (0, -6)}, {'wght': -1}),
+    ({4: (5, 0), 5: (0, -3)}, {'wght': -1, 'wdth': 1}),
+    ({4: (2, 0), 5: (0, -3)}, {'wght': -1, 'GRAD': -1}),
+    ({5: (-2, 0)}, {'wght': -1, 'ital': 1}),
+):
+    # Use the measured horizontal shear compensation once rather than
+    # rounding a small independent compensation for each support.
+    vector = [(0, 0)] * (len(g['nine'].coordinates) + 4)
+    for point, movement in patch.items():
+        vector[point] = movement
+    support = {tag: (min(0, value), value, max(0, value))
+               for tag, value in region.items()}
+    base['gvar'].variations['nine'].append(TupleVariation(support, vector))
+touched.add(nine)
 touched.update(names.index(name) for name in CURVES.keys() | STRAIGHT.keys())
 changed=[names[j] for j in sorted(touched)]
 (p/'changed.json').write_text(json.dumps(changed,indent=1))
