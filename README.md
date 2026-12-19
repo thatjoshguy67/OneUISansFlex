@@ -1,6 +1,6 @@
 # One UI Sans Flex
 
-By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.117** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.118** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
@@ -17,6 +17,10 @@ The playground opens on **ffȉ ffǐ ffĭ ffĩ ffī** at regular weight beside 1.
 **Interface preview** shows the same design on a clock, a notification and a settings list. With **Auto** enabled, each element uses the optical size appropriate to its own text size. **Play presets** cycles through the designs. Pause it or move a slider to take over. Transitions respect the system setting for reduced motion.
 
 ## Changes
+
+Version 1.118 restores the wide curves from 1.114. The longer straight sides appear only below width 100. **Classic wide** sets width 125 and weight 400. The wider settings continue those curves to 151.
+
+In the offline playground, go back two samples from the opening screen to **Open a new window ·** and **1234567890**. Switch between **Classic wide** and **Narrow text** to compare the two ends at the same weight. The [wide curve review](review/flex-1.118.md) covers the reference drawings and checks.
 
 Version 1.117 limits width to **60–151**. The default stays at 100 and weight still spans 100–900. Width 60 keeps the proportions of the earlier 60 setting. Existing requests below 60 stop at 60. The narrow end has lighter horizontal strokes, more open counters in heavy text, smoother S curves and a smaller dot on i and j.
 

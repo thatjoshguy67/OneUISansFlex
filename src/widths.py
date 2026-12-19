@@ -86,7 +86,7 @@ def add_knots(gl, variations, nodes):
         v.coordinates = extend(v.coordinates)
 
 
-def turn(gl, nodes, narrow, weight):
+def turn(gl, nodes, weight):
     # Pull both tangent handles with each new side. The outer control
     # polygon eases into the turn. Leave the extrema on the other axis fixed.
     delta = [[0,0] for _ in gl.coordinates]
@@ -94,7 +94,7 @@ def turn(gl, nodes, narrow, weight):
     for j, axis, double, travel in nodes:
         i = j + extra
         extra += not double
-        if axis != narrow:
+        if axis != 1:
             continue
         end = next(e for e in gl.endPtsOfContours if e >= i)
         start = max([e+1 for e in gl.endPtsOfContours if e < i],default=0)
@@ -117,31 +117,31 @@ def turn(gl, nodes, narrow, weight):
     return delta
 
 
-def joins(name, i, narrow):
+def joins(name, i):
     # Lift the inner crotches and take weight out of the shoulders where
     # two strokes converge. Move each square corner with all its controls.
     if name in ('m','n','h'):
         if 8 <= i < 16 or name == 'm' and 22 <= i < 30:
-            return 0, -30 if narrow else 21
+            return 0, -30
         if i in ((50,51,66,67) if name == 'm' else (35,36)):
-            return 0, -27 if narrow else 21
+            return 0, -27
     if name == 'w':
         if i//4 in (2,3,14,15):
-            return 0, 30 if narrow else -12
+            return 0, 30
         if i//4 in (8,9):
-            return 0, -32 if narrow else 12
+            return 0, -32
     if name == 'v' and i < 8:
-        return 0, 36 if narrow else -16
+        return 0, 36
     if name == 'y' and 10 <= i < 15:
-        return 0, 18 if narrow else -8
+        return 0, 18
     if name == 'e':
         # Extend the flat inside of the eye to meet the crossbar.
         if i in (34,35,36,37,38):
-            return 0, (16,27,40,-64,-38)[i-34] if narrow else 0
+            return 0, (16,27,40,-64,-38)[i-34]
         if 43 <= i <= 50:
-            return (-7,-9) if narrow else (14,5)
+            return (-7,-9)
     if name == 'a' and 6 <= i <= 13:
-        return (7,-16) if narrow else (-10,7)
+        return (7,-16)
     return 0,0
 
 
@@ -224,7 +224,7 @@ def body(gl, rows, gid, name, w, d, change):
     growth = (advance(high)-advance(low))/2
     shifts = []
     for j,(x,y) in enumerate(pts[:-4]):
-        dx,dy = joins(name,j,d<0)
+        dx,dy = joins(name,j) if d < 0 else (0,0)
         dx += (k-1)*(x-adv/2) + change/2 + gain*(high[j][0]-low[j][0]-growth)
         if gain and d < 0:
             dy -= {0:.14,-1:.04,1:.20}[w]*(high[j][1]-low[j][1])
@@ -300,15 +300,14 @@ def reshape(font, name, gid, rows, shifts, advances):
         add_knots(gl,vs,nodes)
         for key,row in list(data.items()):
             data[key] = [v for i,v in enumerate(row) for _ in range(1+(i in split))]
-        for w,d in GRID:
-            factor = {0:1,-1:1.08,1:.68}[w] if d < 0 else 1
-            corners = turn(gl,nodes,d<0,factor) + [(0,0)]*4
-            shape = data[w,d,False,False]
-            data[w,d,False,False] = [(x+a,y+b) for (x,y),(a,b) in zip(shape,corners)]
-            # Engage the longer sides early, and ease into the full-width
-            # flats later. Neither intermediate changes the advance.
-            f = .14 if d < 0 else -.12
-            data[w,d/2,False,False] = [(round(a*f),round(b*f)) for a,b in corners]
+        # Keep the split points for compatible outlines. Separate them only
+        # on the vertical sides of condensed forms, including at 62.5.
+        for w in WEIGHTS:
+            factor = {0:1,-1:1.08,1:.68}[w]
+            corners = turn(gl,nodes,factor) + [(0,0)]*4
+            shape = data[w,-1,False,False]
+            data[w,-1,False,False] = [(x+a,y+b) for (x,y),(a,b) in zip(shape,corners)]
+            data[w,-.5,False,False] = [(round(a*.14),round(b*.14)) for a,b in corners]
     for (w,d,r,_),row in list(data.items()):
         if base not in ('f','i','l'):
             data[w,d,r,True] = [(round(y*.19438),0) for x,y in row]
@@ -323,6 +322,27 @@ def reshape(font, name, gid, rows, shifts, advances):
         add(vs,axes,row)
 
 
+def preserve_wide_metrics(store):
+    """Keep the original positive deltas at 125 before adding the 151 shifts."""
+    regions = store.VarRegionList
+    copies = {}
+    for i,region in enumerate(list(regions.Region)):
+        if region.VarRegionAxis[1].PeakCoord != 1:
+            continue
+        middle = deepcopy(region)
+        middle.VarRegionAxis[1].PeakCoord = .5
+        copies[i] = len(regions.Region)
+        regions.Region.append(middle)
+    regions.RegionCount = len(regions.Region)
+    for block in store.VarData:
+        cols = [(j,copies[col]) for j,col in enumerate(block.VarRegionIndex) if col in copies]
+        block.VarRegionIndex.extend(col for _,col in cols)
+        for row in block.Item:
+            row.extend(row[j] for j,_ in cols)
+        block.VarRegionCount = len(block.VarRegionIndex)
+        block.calculateNumShorts()
+
+
 def position(font, shifts):
     # Keep the original GDEF devices and HVAR regions, adding the new
     # terms to copies so shared rows and anchors cannot affect other glyphs.
@@ -333,6 +353,7 @@ def position(font, shifts):
             peaks = tuple(a.PeakCoord for a in region.VarRegionAxis)
             if not any(peaks[2:]):
                 indices.setdefault(peaks[:2],i)
+        preserve_wide_metrics(store)
         records = {}
         def adjust(index, name, divisor):
             old = {}

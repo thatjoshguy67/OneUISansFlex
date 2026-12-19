@@ -99,3 +99,37 @@ def trim_width(font):
     variations = font['gvar'].variations
     for name in font.getGlyphOrder():
         variations[name] = trim_glyph(variations[name])
+
+
+def restore_wide(font, original):
+    """Keep 1.114 through width 125 and extend its curves from 125 to 151."""
+    from widths import ALTERNATES, add_knots, shoulders
+
+    # Put the original wide master at an exactly representable midpoint.
+    # The negative mapping (and thus the entire condensed design) is unchanged.
+    font['avar'].segments['wdth'][25/51] = .5
+    for tag in ('HVAR','GDEF'):
+        # The old 125 columns were copied before the 151 spacing pass.
+        for region in font[tag].table.VarStore.VarRegionList.Region:
+            axis = region.VarRegionAxis[1]
+            if axis.PeakCoord == 1:
+                axis.StartCoord = .5
+
+    for gid,name in enumerate(font.getGlyphOrder()):
+        rows = font['gvar'].variations[name]
+        for v in rows:
+            if v.axes.get('wdth') == (0,1,1):
+                v.axes['wdth'] = (.5,1,1)
+        wide = [v for v in original['gvar'].variations[name]
+                if v.axes.get('wdth') == (0,1,1)]
+        if not wide:
+            continue
+        # Match the extra on-curve points used by the condensed drawings.
+        gl = original['glyf'][name]
+        if gl.numberOfContours > 0 and len(gl.coordinates) != len(font['glyf'][name].coordinates):
+            base = original.getGlyphName(ALTERNATES.get(gid,gid))
+            add_knots(gl,wide,shoulders(gl,base))
+            assert len(gl.coordinates) == len(font['glyf'][name].coordinates), name
+        for v in wide:
+            v.axes['wdth'] = (0,.5,1)
+        rows.extend(wide)

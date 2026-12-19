@@ -150,7 +150,7 @@ def cap(points, i):
 
 def smooth(font, splits):
     tags = ('wdth','wght','GRAD','opsz','ROND')
-    locations = list(product((-1,1),(0,-1,1),(0,-1,1),(0,-1,1),(0,1)))
+    locations = list(product((-1,),(0,-1,1),(0,-1,1),(0,-1,1),(0,1)))
     spaces = {loc:font.getGlyphSet(location=dict(zip(tags,loc)),normalized=True)
               for loc in locations}
     for name in sorted(splits):
@@ -176,7 +176,7 @@ def smooth(font, splits):
                 start = max((i+1 for i in gl.endPtsOfContours if i<j), default=0)
                 end = next(i for i in gl.endPtsOfContours if i>=j)
                 key = (loc[:-1],old)
-                angle = directions.get(key,condensed if d<0 else wide)
+                angle = directions.get(key,condensed)
                 directions[key] = refit(points,gl.flags,start,end,j,angle,r)
         for loc,space in spaces.items():
             d,w,g,o,r = loc
@@ -280,15 +280,14 @@ def close_tips(font, splits, *, trimmed=False):
 def blend_cuts(font):
     # The old intermediate ROND masters corrected the tangent of the
     # original diagonal cut. Fade those corrections out as the new
-    # pen directions take over at either width extreme.
+    # pen directions take over at the narrow extreme.
     for name in CUTS:
         result = []
         for v in font['gvar'].variations[name]:
-            if 'ROND' not in v.axes or v.axes['ROND'][1] == 1:
+            if 'ROND' not in v.axes or v.axes['ROND'][1] == 1 or v.axes.get('wdth',(0,0,0))[1] > 0:
                 result.append(v)
             elif 'wdth' not in v.axes:
                 result.append(v)
-                for region in ((-1,-1,0),(0,1,1)):
-                    reverse = [(-x,-y) for x,y in v.coordinates]
-                    result.append(TupleVariation(dict(v.axes,wdth=region),reverse))
+                reverse = [(-x,-y) for x,y in v.coordinates]
+                result.append(TupleVariation(dict(v.axes,wdth=(-1,-1,0)),reverse))
         font['gvar'].variations[name] = result

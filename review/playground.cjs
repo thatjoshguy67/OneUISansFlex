@@ -32,12 +32,15 @@ async function check(engine) {
     assert(presetWidths.every(w => w >= 60 && w <= 151));
     await page.click('#prev');
     assert.equal(await page.textContent('#specimen'), 'Followers +68\nacges 23569');
-    for (const [label, width, weight] of [['Narrow text', '60', '400'], ['Narrow Black', '60', '900'], ['Condensed', '80', '420']]) {
+    for (const [label, width, weight] of [['Narrow text', '60', '400'], ['Narrow Black', '60', '900'], ['Condensed', '80', '420'], ['Classic wide', '125', '400'], ['Expanded', '151', '540']]) {
       await page.getByRole('button', { name: label, exact: true }).click();
       assert.equal(await page.inputValue('#wdth'), width);
       assert.equal(await page.inputValue('#wght'), weight);
       assert.equal(await page.inputValue('#ROND'), '0');
     }
+    await page.click('#prev');
+    assert.equal(await page.textContent('#specimen'), 'Open a new\nwindow ·\n1234567890');
+    await page.click('#next');
     await page.click('#next');
     await page.click('#reset');
     const latin = await readFile(join(__dirname, '../fonts/OneUISansFlex-Latin.woff2'));
@@ -55,7 +58,7 @@ async function check(engine) {
       }
       if (width('office', '"smcp"') !== width('oﬃce', '"smcp"')) throw Error('Small caps');
       if (width('IlIl', '"ss01"') <= width('IlIl', 'normal')) throw Error('Distinct letters');
-      const lengths = [60, 62.5, 65, 69, 80, 90, 100, 151].map(value => {
+      const lengths = [60, 62.5, 65, 69, 80, 90, 100, 112, 124, 125, 126, 140, 151].map(value => {
         sample.style.fontVariationSettings = "'wdth' " + value;
         return width('Followers +68', 'normal');
       });
@@ -114,6 +117,8 @@ async function check(engine) {
     const width = page.locator('input[type=range]').nth(1);
     assert.equal(await width.getAttribute('min'), '60');
     assert.equal(await width.getAttribute('max'), '151');
+    await page.click('[data-preset=classic]');
+    assert.equal(await width.inputValue(), '125');
     await page.click('[data-preset=narrow]');
     assert.equal(await width.inputValue(), '60');
     assert.deepEqual(errors, []);

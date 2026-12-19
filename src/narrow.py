@@ -496,7 +496,7 @@ def build():
     from fontTools.ttLib import TTFont
     from turns import close_tips, CUTS
     from clearance import apply_spacing
-    from width_range import trim_width
+    from width_range import restore_wide, trim_width
     from widths import ROOT, shoulders
 
     font = TTFont(ROOT/'base115.ttf',recalcBBoxes=False,recalcTimestamp=False)
@@ -512,8 +512,9 @@ def build():
     # contours and positioning before publishing the new axis limits.
     trim_width(font)
     close_tips(font,splits,trimmed=True)
-    font['head'].fontRevision = 1.117
-    font['name'].setName('Version 1.117',5,3,1,0x409)
+    restore_wide(font,original)
+    font['head'].fontRevision = 1.118
+    font['name'].setName('Version 1.118',5,3,1,0x409)
     font.save(ROOT/'OneUISansFlex-VF.ttf')
 
 

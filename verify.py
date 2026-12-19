@@ -30,8 +30,8 @@ axes={'wght':(100,400,900),'wdth':(60,100,151),'GRAD':(-75,0,75),
       'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
 for font in (ttf,web):
     assert font['name'].getDebugName(1)=='One UI Sans Flex'
-    assert font['name'].getDebugName(5)=='Version 1.117'
-    assert round(font['head'].fontRevision, 3) == 1.117
+    assert font['name'].getDebugName(5)=='Version 1.118'
+    assert round(font['head'].fontRevision, 3) == 1.118
     for index in (1, 4, 16):
         assert font['name'].getDebugName(index) == 'One UI Sans Flex'
     assert font['name'].getDebugName(9) == 'Josh Skinner'
@@ -344,15 +344,22 @@ def geometry(font, gid):
 
 for gid in range(len(previous.getGlyphOrder())):
     assert geometry(old,gid) == geometry(desktop,gid), gid
-# Compare every shipped glyph at the normal width with 1.114. Ignore
-# zero-length lines at new split points, but retain every curve handle.
-normal_reference = {
+# Compare all glyphs with the shipped 1.114 normal and wide drawings
+# and 1.117 condensed drawings. Exclude only zero-length split lines.
+reference_geometry = {
     (400,100,0,0,0,18): '25bb1cd4df1948f2ac94286e3345dbabd17d5a1873f1e1a3ccc19d1a6f031ca4',
     (900,100,75,1,100,8): '20ca86fbe3eefc95b005eb00a74d3af8c8554fb00f8e63092b63f388e36ee571',
     (100,100,-75,1,100,144): 'd63a56f9eb68c0eb351e8b8d4336d9477ae6d106e3ec197579d509a61e3ed8a4',
     (900,100,75,0,0,144): 'bdb3f8075a1413b2c6f3dc5ae55bd4e59fe6504482418ec7ddf95e7d0f293b9e',
+    (400,112.5,0,0,0,18): 'c5c70cc7cc09da28a7f4e26ffddee45c85c72d2c8eb291eb7770116dd7ef1dff',
+    (400,125,0,0,0,18): 'ae340f44e58f4b6ca966d690887f793ae38af998a4b3cea36d7257dfb4acdaa6',
+    (900,125,75,1,100,8): '59878379acaac169bdf15d3883bdaec05edaf167a5a493aca029769e7923c8b1',
+    (100,125,-75,1,100,144): 'a5d08951ae70f4469663a9542b408af60892909aae24b9f6b9255c8ade3b4195',
+    (400,60,0,0,0,18): '1ec0b3a18d481b0b28096f80237dc8bfaec5635bbe964c03f56d955f7b3991cf',
+    (900,60,75,1,100,8): '4ae88aaf71ec4eb7a6489616ca1e4f0b3ba002185e5293e0889a36145bb9e3f8',
+    (100,80,-75,1,100,144): 'c63c38d94751ece411efe96eeebd41c1962d40b60855968a577b40628053e2df',
 }
-for values, expected in normal_reference.items():
+for values, expected in reference_geometry.items():
     desktop.set_variations(dict(zip(axes,values)))
     digest = sha256()
     for gid in range(3454):
@@ -364,14 +371,31 @@ for values, expected in normal_reference.items():
                 digest.update(f'{x:g},{y:g}|'.encode())
     assert digest.hexdigest() == expected, values
 
+# Keep kerning and advances of the original wide specimen, too.
+desktop.set_variations(dict(zip(axes,(400,125,0,0,0,18))))
+for text, advances in [
+    ('Open a new', [953,713,687,677,284,642,284,668,669,995]),
+    ('window ·', [987,249,677,712,678,995,284,290]),
+    ('1234567890', [528,718,736,742,721,722,654,748,753,748]),
+]:
+    assert [x for _,x,_ in shape(desktop,text)] == advances, text
+
 # At each transition between a flat and a quarter curve, both handles
 # must stay inside the two extrema. A reversal here creates a visible dent.
 turns = {name:list(quadrants(ttf['glyf'][name])) for name in ROUND}
-for w,d,r in product((100,400,900),(60,62.5,70,80,100,125.5,151),(0,58,100)):
+for w,d,r in product((100,400,900),(60,62.5,70,80,100,112,125,125.5,140,151),(0,58,100)):
     loc = dict(wght=w,wdth=d,ROND=r,GRAD=75,opsz=144)
     gs = ttf.getGlyphSet(location=loc)
     for name,arcs in turns.items():
         points = gs[name]._getGlyphAndOffset()[0].coordinates
+        if d >= 100:
+            # Coincident knots may open on condensed sides only. No
+            # horizontal flats should appear at the top or bottom.
+            offset = 0
+            for j,axis,double,_ in shoulders(previous['glyf'][name],name):
+                if axis == 0:
+                    assert points[j+offset] == points[j+offset+1], (name,j,loc)
+                offset += not double
         for a,b,run,axis in arcs:
             for k in (0,1):
                 lo,hi = sorted((points[a][k],points[b][k]))
@@ -459,13 +483,13 @@ for gid, knot, grade, size in [(2045,20,-75,18), (994,14,75,18),
     a,b,c = [complex(x-y*tan(radians(11)),y) for x,y in pts[knot-1:knot+2]]
     assert abs(phase((c-b)/(b-a))) < radians(8), gid
 
-# 1.117, including the optional Latin export. Subsetting renumbers glyphs,
+# 1.118, including the optional Latin export. Subsetting renumbers glyphs,
 # so compare positioned outlines, not glyph IDs, between builds.
 latin_path = root/'fonts/OneUISansFlex-Latin.woff2'
 latin = TTFont(latin_path)
 assert latin_path.stat().st_size < stem.with_suffix('.woff2').stat().st_size / 2
 assert latin['name'].getDebugName(9) == 'Josh Skinner'
-assert latin['name'].getDebugName(5) == 'Version 1.117'
+assert latin['name'].getDebugName(5) == 'Version 1.118'
 assert latin.getBestCmap().keys() < ttf.getBestCmap().keys()
 assert latin.getTableData('fvar') == ttf.getTableData('fvar')
 small = hbfont(latin)
