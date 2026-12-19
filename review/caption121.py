@@ -2,6 +2,30 @@
 from itertools import product
 from math import radians, tan
 
+from src.narrow import NINE
+
+
+def check_black_bowls(gs, loc):
+    # Rotate 9 into the same coordinate system as 6. A counter can stay
+    # open while becoming rectangular or leaving a spike on the shoulder.
+    for name in ('six', 'nine'):
+        p = gs[name]._getGlyphAndOffset()[0].coordinates
+        if name == 'nine':
+            p = [(-p[i][0], -p[i][1]) for i in NINE]
+        sides = (p[1][1] - p[0][1], p[9][1] - p[10][1])
+        assert all(0 <= h <= 10 for h in sides), (name, loc, sides)
+        assert all(p[i][0] <= p[i+1][0] for i in range(27, 35)), (name, loc)
+        assert p[27][1] - p[30][1] >= 9 and p[34][1] - p[31][1] >= 7, (name, loc)
+        for start in (18, 29):
+            ys = [y for x, y in p[start:start+4]]
+            assert max(ys) - min(ys) <= 1, (name, loc, ys)
+        edges = [(23, 53, 0), (9, 53, 0), (43, 1, 0),
+                 (56, 19, 1), (38, 4, 1), (13, 48, 1)]
+        strokes = [p[i][axis] - p[j][axis] for i, j, axis in edges]
+        assert max(strokes) - min(strokes) <= 3, (name, loc, strokes)
+        if loc['GRAD'] == 75:
+            assert all(w == 128 for w in strokes), (name, loc, strokes)
+
 
 def check(font):
     # Horizontal span of each counter after undoing italic shear. Measure
@@ -16,6 +40,8 @@ def check(font):
     for grade, rounding, italic in product((-75, 0, 75), (0, 50, 100), (0, 1)):
         loc = dict(wght=900, wdth=60, opsz=8, GRAD=grade, ROND=rounding, ital=italic)
         gs = font.getGlyphSet(location=loc)
+        if not italic:
+            check_black_bowls(gs, loc)
         for name, right, left, minimum in counters:
             p = gs[name]._getGlyphAndOffset()[0].coordinates
             x, y = p[right]

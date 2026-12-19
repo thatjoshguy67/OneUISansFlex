@@ -36,23 +36,83 @@ def moves(weight, name):
     return row
 
 
+def black(caption, rounded, name):
+    # Offset the Black master after both the stem and caption adjustments.
+    # The 8 pt cut had two separate corrections opening the same counter.
+    row = [(0, 0)] * 68
+
+    # Bring the counter back to four continuous turns. The side knots
+    # nearly meet at the centre instead of tracing two long straight lines.
+    normal = [
+        (0, 22), (0, -25), (0, -16), (-4, 0), (-6, 0), (-6, 0),
+        (-5, 0), (-1, -6), (-3, -18), (-3, -23), (-3, 21), (-3, 13),
+        (-5, 0), (-6, 0), (-6, 0), (-4, 0), (0, 15),
+    ]
+    small = [
+        (-10, 25), (-10, -27), (-10, -20), (-9, -9), (-8, -9), (-8, -9),
+        (-5, -9), (2, -15), (6, -22), (6, -24), (6, 23), (6, 20),
+        (-1, 6), (-7, 6), (-7, 6), (-9, 6), (-10, 22),
+    ]
+    row[:17] = small if caption else normal
+    if name == "nine" and caption:
+        for i in (0, 1, 2, 16):
+            dx, dy = row[i]
+            row[i] = (dx + 1, dy)
+    x = -12 if caption else 0
+    y = 16 if caption else 3
+    for i in (18, 19, 20):
+        row[i] = (-3, y)
+    row[17] = (-8, 6 + round(.32*y)) if rounded else (-2, round(.55*y))
+    row[21] = (x-1, y)
+    row[22] = (x-1, round(y*.7))
+    row[23] = (x, 0)
+    # Join the spine to the shoulder with a fillet. Points 29–32 share
+    # a horizontal tangent at the base of the turn.
+    for i, (u, v) in enumerate([
+        (0, 3), (0, 0), (0, 10), (-5, 9), (-5, 3), (-3, -1), (2, -1),
+        (6, -1), (11, -1), (12, 3), (15, 7), (18, 7),
+        (3, -3), (-13, 1), (-6, 0), (-6, 0), (-4, 0)], 24):
+        row[i] = (x+u if i <= 35 else round(x*.5)+u, v)
+    row[41] = (-2, 1)
+    row[42] = (0, 3)
+    row[43] = (0, -12)
+    row[44] = (0, 10)
+    row[50] = (2, 0)
+    row[51] = (0, -20)
+    row[52] = (0, -30)
+    return row
+
+
 def apply(font):
     for name, ids, sign in [('six', range(68), 1), ('nine', NINE, -1)]:
         vs = font['gvar'].variations[name]
-        for italic in (False, True):
-            for weight in (0, -1, 1):
-                support = dict(wdth=(-1, -1, 0))
-                row = moves(weight, name)
+        regular = moves(0, name)
+        heavy = black(False, False, name)
+
+        def add(row, base=None, **axes):
+            for italic in (False, True):
+                def project(points):
+                    if italic:
+                        return [(round(y * tan(radians(11))), 0) for x, y in points]
+                    return points
+
+                support = dict(wdth=(-1, -1, 0), **axes)
                 if italic:
                     support['ital'] = (0, 1, 1)
-                    row = [(round(y*tan(radians(11))), 0) for x,y in row]
-                if weight:
-                    support['wght'] = (min(weight,0), weight, max(weight,0))
-                    row = [(x-u,y-v) for (x,y),(u,v) in zip(row,base,strict=True)]
-                else:
-                    base = row
+                shifts = project(row)
+                if base is not None:
+                    shifts = [(x-u, y-v) for (x, y), (u, v)
+                              in zip(shifts, project(base), strict=True)]
                 delta = [(0, 0)] * 72
-                for i,(x,y) in zip(ids,row,strict=True):
+                for i, (x, y) in zip(ids, shifts, strict=True):
                     delta[i] = (sign*x, sign*y)
-                vs.append(TupleVariation(support,delta))
-        font['gvar'].variations[name] = pack_rows(vs)
+                if any(x or y for x, y in shifts):
+                    vs.append(TupleVariation(support, delta))
+
+        add(regular)
+        add(moves(-1, name), regular, wght=(-1, -1, 0))
+        add(moves(1, name), regular, wght=(0, 1, 1))
+        add(heavy, wght=(0, 1, 1))
+        add(black(True, False, name), heavy, wght=(0, 1, 1), opsz=(-1, -1, 0))
+        add(black(False, True, name), heavy, wght=(0, 1, 1), ROND=(0, 1, 1))
+        font["gvar"].variations[name] = pack_rows(vs)

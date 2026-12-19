@@ -15,7 +15,7 @@ import java.util.Map;
 /** Render the supplied font off-screen. No Activity, package or system settings required. */
 public final class AndroidFontProof {
     private final Typeface font;
-    private final Bitmap bitmap = Bitmap.createBitmap(1080, 2950, Bitmap.Config.ARGB_8888);
+    private final Bitmap bitmap = Bitmap.createBitmap(1080, 3260, Bitmap.Config.ARGB_8888);
     private final Canvas canvas = new Canvas(bitmap);
 
     private AndroidFontProof(String path) {
@@ -142,6 +142,7 @@ public final class AndroidFontProof {
         line("Œuvre  § 12  Æsir", 2750, 56, "'wdth' 151");
         canvas.drawText("1/32   3/32   1/1000   ½", 56, 2825, face(64, "'wdth' 100", "'frac' 1"));
         line("Followers +68   age 689   Тё Ґё", 2910, 59, "'wdth' 60, 'wght' 900, 'ROND' 100, 'opsz' 8");
+        line("6 9 68", 3210, 300, "'wdth' 60, 'wght' 900, 'GRAD' 75, 'ROND' 100, 'opsz' 8");
     }
 
     public static void main(String[] args) throws Exception {
