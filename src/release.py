@@ -32,4 +32,4 @@ mark_anchors(font)
 (p/'changed.json').write_text(json.dumps(sorted(changed), indent=1))
 font['head'].fontRevision = 1.114
 font['name'].setName('Version 1.114', 5, 3, 1, 0x409)
-font.save(p/'OneUISansFlex-VF.ttf')
+font.save(p/'base114.ttf')

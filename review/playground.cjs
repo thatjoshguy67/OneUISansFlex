@@ -26,6 +26,8 @@ async function check(engine) {
       await (await download).saveAs(file);
     }
     await load(join(__dirname, '..', 'One UI Sans Flex.html'));
+    assert.equal(await page.getAttribute('#wdth', 'min'), '25');
+    assert.equal(await page.getAttribute('#wdth', 'max'), '151');
     const latin = await readFile(join(__dirname, '../fonts/OneUISansFlex-Latin.woff2'));
     await page.evaluate(async data => {
       const face = new FontFace('FlexLatin', 'url(data:font/woff2;base64,' + data + ')');
@@ -41,6 +43,11 @@ async function check(engine) {
       }
       if (width('office', '"smcp"') !== width('oﬃce', '"smcp"')) throw Error('Small caps');
       if (width('IlIl', '"ss01"') <= width('IlIl', 'normal')) throw Error('Distinct letters');
+      const lengths = [25, 69, 100, 151].map(value => {
+        sample.style.fontVariationSettings = "'wdth' " + value;
+        return width('Followers +68', 'normal');
+      });
+      if (lengths.some((n, i) => i && n <= lengths[i - 1])) throw Error('Width interpolation');
       sample.remove();
     }, latin.toString('base64'));
     await page.click('#featuresToggle');

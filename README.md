@@ -1,6 +1,6 @@
 # One UI Sans Flex
 
-By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.114** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.115** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
@@ -17,6 +17,8 @@ The playground opens on **ffȉ ffǐ ffĭ ffĩ ffī** at regular weight beside 1.
 **Interface preview** shows the same design on a clock, a notification and a settings list. With **Auto** enabled, each element uses the optical size appropriate to its own text size. **Play presets** cycles through the designs. Pause it or move a slider to take over. Transitions respect the system setting for reduced motion.
 
 ## Changes
+
+Version 1.115 extends width to **25–151** and keeps the original appearance at **100**. Condensed letters and digits gain longer straight sides, tighter turns and more room around the strokes. Expanded bowls flatten across the top and bottom. Try **Followers +68** and **Eight / Thousand, / Ninety** in the sample list. The [width review](review/flex-1.115.md) covers the curve fixes, spacing tests and remaining limits.
 
 Version 1.114 makes typed and pasted f ligatures match in small caps. It adjusts spacing in words such as «loď», «cieľ» and puffy, corrects accent placement on H and j variants, and gives stacked accents more room. It refines four rounded curves and opens the counters of b, d, g, o, p, q, 6 and 9 below optical size 18. The original 3,442 default outlines remain unchanged. The 12 new glyphs are optional. See the [1.114 review](review/flex-1.114.md) for measurements and limitations.
 
@@ -39,7 +41,7 @@ Choose **All 186 reviewed** in the playground to inspect any of those glyphs alo
 | Axis | Tag | Range | Default |
 | --- | --- | ---: | ---: |
 | Weight | `wght` | 100–900 | 400 |
-| Width | `wdth` | 80–125 | 100 |
+| Width | `wdth` | 25–151 | 100 |
 | Grade | `GRAD` | −75 to +75 | 0 |
 | Italic | `ital` | 0–1 | 0 |
 | Roundness | `ROND` | 0–100 | 0 |
@@ -54,7 +56,7 @@ Grade changes stroke weight while preserving advance widths. Italic keeps straig
   font-family: "One UI Sans Flex";
   src: url("./fonts/OneUISansFlex-VF.woff2") format("woff2");
   font-weight: 100 900;
-  font-stretch: 80% 125%;
+  font-stretch: 25% 151%;
   font-display: swap;
 }
 

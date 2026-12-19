@@ -9,10 +9,10 @@ from fontTools.varLib.builder import buildVarData, buildVarDevTable, buildVarReg
 from positioning import lookup
 
 
-def apply_spacing(font, filename='clearance.json'):
+def apply_spacing(font, filename='clearance.json', widths=(100,80,125)):
     # Rows hold additional design units in this order, optical size fastest.
     # Each cell covers the full grade range. Keep GRAD out of the lookup.
-    axes = {'wght': (400, 100, 900), 'wdth': (100, 80, 125),
+    axes = {'wght': (400, 100, 900), 'wdth': widths,
             'ital': (0, 1), 'ROND': (0, 100), 'opsz': (18, 8, 144)}
     grid = list(product(*axes.values()))
     table = font['GDEF'].table.VarStore
