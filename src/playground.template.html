@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One UI Sans Flex</title>
+<meta name="author" content="Josh Skinner">
 <style>
 @font-face{font-family:'One UI Sans Flex';font-weight:100 900;font-stretch:80% 125%;font-display:block;src:url(data:font/woff2;base64,__FONT__) format('woff2')}
 *{box-sizing:border-box}
@@ -162,6 +163,52 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
 /* Clear stacked capitals and their accents at either end of opsz. */
 .types .text{line-height:1.36;padding-top:.18em}
 .types .caption{margin-bottom:12px}
+#features{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:13px 0 0;margin-top:12px;border-top:1px solid var(--edge)}
+#features[hidden]{display:none}
+#features select,#features button,#featuresToggle{font-size:13px;padding:7px 11px;border:1px solid var(--edge);border-radius:11px;min-height:34px}
+#features select{color:var(--color);background:var(--ground)}
+#features button[aria-pressed=true],#featuresToggle[aria-expanded=true]{background:var(--color);color:var(--ground)}
+#features label{display:flex;align-items:center;gap:7px;font-size:13px}
+#featuresToggle svg{width:14px;height:14px}
+#featuresToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#motion{font-size:14px;color:var(--blue);min-height:32px;padding:0 8px}
+.axisActions{display:flex;gap:6px;align-items:center}
+#interface{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-kerning:normal;font-optical-sizing:none;overflow-wrap:anywhere}
+#interface article{border-radius:24px;padding:24px 26px;min-width:0}
+#interface .screen{background:var(--soft)}
+#interface .lock{background:linear-gradient(135deg,#192659,#3754bd 57%,#688eed);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+#interface h3{font-size:29px;line-height:1.2;margin:0 0 18px}
+#interface .settings{background:var(--paper);border-radius:18px;padding:0 18px}
+.setting{display:flex;gap:14px;align-items:center;padding:16px 0;font-size:18px;line-height:1.3}
+.setting+.setting{border-top:1px solid var(--line)}
+.setting span{flex:1}
+.setting small,.message small{display:block;color:var(--sub);font-size:14px;margin-top:3px}
+.setting svg{width:32px;height:32px;padding:6px;background:#306aed;border-radius:50%;stroke:white}
+.setting+.setting svg{background:#8b53d6}
+.toggle{width:36px;height:21px;border-radius:20px;background:#376cf2;padding:3px;flex:none}
+.toggle:after{content:'';display:block;width:15px;height:15px;margin-left:auto;border-radius:50%;background:white}
+.clock{font-size:clamp(54px,6vw,84px);line-height:1.08;letter-spacing:-.025em}
+.message{background:#ffffffed;border-radius:18px;padding:15px 18px;text-align:left;max-width:370px;width:100%;margin-top:24px;color:#161923;font-size:16px}
+.message small{color:#4f5464}
+.message time{float:right;color:#535a6c;font-size:13px}
+#interface [data-preview]{font-weight:400}
+#interface .message strong{font-weight:inherit}
+@media(prefers-reduced-motion:no-preference){
+ .animate .text,.animate #interface [data-preview]{transition:font-variation-settings .6s cubic-bezier(.25,.75,.25,1)}
+}
+@media(max-width:760px){
+ #interface{grid-template-columns:1fr}#interface article{padding:20px}
+ .axisActions{gap:0}#motion,#reset{font-size:12px;padding:0 5px}
+ .top{gap:6px}#featuresToggle{padding:5px 8px}
+}
+@media(max-width:530px){
+ .top{display:grid;grid-template-columns:1fr 1fr}
+ #edit{justify-self:start}.palette{grid-column:2;grid-row:1}
+ #caps{width:auto;order:3;margin:0}#featuresToggle{order:4;width:100%}
+ .palette{margin-left:auto}#features label{justify-content:space-between;width:100%}
+ #features select{max-width:65%}#features button{flex:1}
+}
+@media(max-width:380px){.axisActions svg{display:none}.axisActions{flex-wrap:wrap}.section{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -178,6 +225,7 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
  <div class="top">
   <button id="edit"><svg viewBox="0 0 24 24"><path d="M3 21l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16Zm12-16 4 4"/></svg>Edit text</button>
   <button id="caps" aria-pressed="false" title="Center punctuation on capitals and figures (OpenType case)">Caps punctuation</button>
+  <button id="featuresToggle" aria-expanded="false" aria-controls="features">OpenType<svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
   <div class="palette" role="group" aria-label="Specimen colors">
    <button data-value="blue" title="Cobalt on mist" aria-label="Cobalt on mist" style="--swatch:#2e50f2"></button>
    <button data-value="ink" title="Ink on paper" aria-label="Ink on paper" style="--swatch:#161820"></button>
@@ -185,9 +233,17 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
    <button data-value="night" title="White on midnight" aria-label="White on midnight" style="--swatch:#fff"></button>
   </div>
  </div>
+ <div id="features" hidden>
+  <label>Spacing <select id="figures"><option value="">Default</option><option value="tnum">Tabular</option><option value="pnum">Proportional</option></select></label>
+  <label>Figures <select id="styleFigures"><option value="">Default</option><option value="lnum">Lining</option><option value="onum">Old-style</option></select></label>
+  <button id="smallCaps" aria-pressed="false">Small caps</button>
+  <button id="fractions" aria-pressed="false">Fractions</button>
+  <button id="ligatures" aria-pressed="true">Ligatures</button>
+  <button id="featureSample">Try sample</button>
+ </div>
  <div class="types">
-  <div class="reference"><div class="switch" role="group" aria-label="Compare against"><button data-value="old" title="Version 1.110">Previous · 1.110</button><button data-value="original" title="Original One UI Sans proportions at the current weight">Original proportions</button></div><div id="reference" class="text" dir="auto"></div></div>
-  <div class="live"><p class="caption">Revised · 1.111</p><div class="text" id="specimen" dir="auto" role="textbox" aria-multiline="true" aria-label="Editable specimen text" contenteditable="plaintext-only" spellcheck="false" autocorrect="off">ffï ffì ffî</div></div>
+  <div class="reference"><div class="switch" role="group" aria-label="Compare against"><button data-value="old" title="Version 1.111">Previous · 1.111</button><button data-value="original" title="Original One UI Sans proportions at the current weight">Original proportions</button></div><div id="reference" class="text" dir="auto"></div></div>
+  <div class="live"><p class="caption">Revised · 1.113</p><div class="text" id="specimen" dir="auto" role="textbox" aria-multiline="true" aria-label="Editable specimen text" contenteditable="plaintext-only" spellcheck="false" autocorrect="off">ffȉ ffǐ ffĭ ffĩ ffī</div></div>
  </div>
  <div class="bottom">
   <div class="samples"><button class="plain" id="prev" aria-label="Previous sample" title="Previous sample"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><span id="counter"></span><button class="plain" id="next" aria-label="Next sample" title="Next sample"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
@@ -206,8 +262,24 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
  </div>
 </section>
 <section>
- <div class="section"><h2>Variation axes</h2><button id="reset" title="Restore original regular settings"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 .6 8"/></svg>Reset axes</button></div>
+ <div class="section"><h2>Variation axes</h2><div class="axisActions"><button id="motion" aria-pressed="false">Play presets</button><button id="reset" title="Restore original regular settings"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1 .6 8"/></svg>Reset axes</button></div></div>
  <div id="axes"></div>
+</section>
+<section aria-labelledby="previewTitle">
+ <div class="section"><h2 id="previewTitle">Interface preview</h2><span class="overview">Follows axes and OpenType settings</span></div>
+ <div id="interface">
+  <article class="screen">
+   <h3 data-preview="22">Settings</h3>
+   <div class="settings">
+    <div class="setting"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8Q12 0 22 8M5.5 12Q12 6.5 18.5 12M9 16Q12 13 15 16M12 20h.1"/></svg><span data-preview="14">Wi-Fi<small data-preview="10">Connected to Home</small></span><i class="toggle" aria-hidden="true"></i></div>
+    <div class="setting"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 20q2 2 4 0M12 2v2"/></svg><span data-preview="14">Notifications<small data-preview="10">App alerts and reminders</small></span></div>
+   </div>
+  </article>
+  <article class="lock">
+   <div class="clock" data-preview="54">09:41</div><div data-preview="12">Friday, 18 December</div>
+   <div class="message"><time data-preview="10">2 min</time><strong data-preview="12">Calendar</strong><small data-preview="11">Design review at 10:00</small></div>
+  </article>
+ </div>
 </section>
 <section>
  <div class="section"><h2>Presets</h2><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button></div>
@@ -215,7 +287,7 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
 </section>
 <section id="atlas">
  <div class="section"><h2>Glyph review</h2><span id="numResults"></span></div>
- <p class="overview">The atlas compares 1.111 with 1.106. The original review changed 155 of 186 flagged glyphs and 34 related forms. Later updates refine digits, K and k, ligatures, punctuation and symbols.</p>
+ <p class="overview">The atlas compares 1.113 with 1.106. The original review changed 155 of 186 flagged glyphs and 34 related forms. Later updates refine digits, K and k, ligatures, punctuation, accented letters and small text.</p>
  <div class="filters">
  <input type="search" id="findGlyph" aria-label="Find glyphs" placeholder="Letter, name, U+ code or glyph ID">
  <select id="group" aria-label="Glyph filter"><option value="all">All glyphs</option><option value="changed">Revised since 1.106</option><option value="unencoded">No Unicode mapping</option><option value="composite">Composites</option><option value="watch">All 186 reviewed</option><option value="fixed">Revised from review (155)</option><option value="kept">Kept after review (31)</option></select>
@@ -226,7 +298,7 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
  <div class="paging"><button id="backPage">Previous</button><span id="pageLabel"></span><button id="nextPage">Next</button></div>
  <dialog id="zoomGlyph"><div class="zoomTop"><b id="zoomTitle"></b><button id="closeZoom">Close</button></div><div id="zoomArt"></div><p id="note"></p><p id="zoomInfo"></p><div class="paging"><button id="prevZoom">Previous</button><button id="replay" hidden>Show flagged setting</button><button id="nextZoom">Next</button></div></dialog>
 </section>
-<footer><p>One UI Sans Flex 1.111 · Unofficial type study based on Samsung’s One UI Sans by Dalton Maag.</p><a id="download" download="OneUISansFlex-VF.woff2">Save variable font (.woff2)</a></footer>
+<footer><p>One UI Sans Flex 1.113 by Josh Skinner · Unofficial type study based on Samsung’s One UI Sans by Dalton Maag.</p><a id="download" download="OneUISansFlex-VF.woff2">Save variable font (.woff2)</a></footer>
 </main>
 <div id="status" role="status"></div>
 <dialog id="cssDialog"><h2>Specimen CSS</h2><textarea readonly aria-label="CSS"></textarea><button class="primary" id="close">Done</button></dialog>
@@ -244,28 +316,28 @@ const axes=[
  ['Optical size','opsz',8,144,1,'8 pt','144 pt','Adjust spacing, stroke contrast, openings and lowercase height. Auto follows the text size.']
 ];
 const presets=[['Original',defaults],['Round joins',[850,90,15,0,100,18]],['Black italic',[900,100,0,1,0,18]],['Tight',[900,80,75,0,0,18]],['Numerals',[900,114,15,0,58,144]],['Caption',[420,100,0,0,0,8]],['Condensed',[420,80,0,0,0,18]],['Italic',[600,100,0,1,0,18]],['Narrow italic',[420,80,0,1,0,18]],['Display',[550,100,0,0,0,144]],['Rounded',[650,100,0,0,100,18]],['Soft italic',[490,104,0,1,68,32]],['Fine',[220,108,-12,0,0,18]],['Expanded',[540,125,0,0,0,18]],['Heavy',[870,103,30,0,0,18]],['Poster',[830,80,0,1,0,96]],['Round italic',[900,80,0,1,100,18]],['Wide black',[900,125,75,0,100,144]],['Dense',[900,80,75,1,100,8]],['Light narrow',[250,85,-50,.25,75,10]],['Wide fine',[100,125,-75,1,100,144]],['Wide italic',[700,125,37.5,1,75,32]]];
-const samples=[['ffï ffì ffî',1.05],['“île” ‘île’ "île"',.9],['§ ₩ # & Æ Œ',.82],['ff ﬀ ffi ﬃ ffl ﬄ',.92],['«HI» {V} [A–Z]',.78],['ff) ff] ff} ff”',.94],['JKL',2],['Kk Kick',1.2],['fi fl ff ffi ffl',.95],["fî fï fì fí l’île",.92],['VA AV WA AW',.75],['YA AY TA AT',.78],['FA AF LT TL',.8],['@% aegs8BM',.85],[`[]{}'" ©®™`,.92],['(UI) [A–Z] «HI»',.75],['0123456789',.88],['23569',1.65],['235',1.9],['147',1.9],['⁰¹²³⁴⁵⁶⁷⁸⁹',1.25],['⅓ ⅔ ⅝ ⅞',1.1],['6969',1.6],['œ Ẵ Ἧ ⱺ',1.05],['ⱺ ʋ ᶃ',1.3],['ἆ Ἧ ῗ ἶ',1.18],['Ẵ ẵ Ṏ Ǻ',1.08],['ﬃ ﬀ ď ľ',1.1],['₧ ⱥ ꞩ',1.2],['Ԭ ꚛ ꝍ',1.15],['⅜ ⅝ ḯ',1.2],['going',1.35],['go',2.0],['fill offline',1],['lazy sky.',1],['One UI Sans',1],['bdpq OQ0',1],['In full flow.',1],['09:41',1.22],['Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz\n0123456789 & @ # % ! ? + =',.29],['The quick brown fox jumps over the lazy dog. Five bright stars fill the evening sky.',.36],['Café déjà vu · Αθήνα · Привет',.36]];
+const samples=[['ffȉ ffǐ ffĭ ffĩ ffī',.85],['QX QA Q/ f»',.9],['xx kx ax xa',.95],['Αναζήτηση · Система · Перевірка',.38],['Ελληνικά ΐϋ ΰλ · ЕЛ ДЛ ґї',.5],['Settings · Messages · 80%',.49],['Office 1/2 3/4 0123456789',.46],['ffï ffì ffî',1.05],['“île” ‘île’ "île"',.9],['§ ₩ # & Æ Œ',.82],['ff ﬀ ffi ﬃ ffl ﬄ',.92],['«HI» {V} [A–Z]',.78],['ff) ff] ff} ff”',.94],['JKL',2],['Kk Kick',1.2],['fi fl ff ffi ffl',.95],["fî fï fì fí l’île",.92],['VA AV WA AW',.75],['YA AY TA AT',.78],['FA AF LT TL',.8],['@% aegs8BM',.85],[`[]{}'" ©®™`,.92],['(UI) [A–Z] «HI»',.75],['0123456789',.88],['23569',1.65],['235',1.9],['147',1.9],['⁰¹²³⁴⁵⁶⁷⁸⁹',1.25],['⅓ ⅔ ⅝ ⅞',1.1],['6969',1.6],['œ Ẵ Ἧ ⱺ',1.05],['ⱺ ʋ ᶃ',1.3],['ἆ Ἧ ῗ ἶ',1.18],['Ẵ ẵ Ṏ Ǻ',1.08],['ﬃ ﬀ ď ľ',1.1],['₧ ⱥ ꞩ',1.2],['Ԭ ꚛ ꝍ',1.15],['⅜ ⅝ ḯ',1.2],['going',1.35],['go',2.0],['fill offline',1],['lazy sky.',1],['One UI Sans',1],['bdpq OQ0',1],['In full flow.',1],['09:41',1.22],['Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz\n0123456789 & @ # % ! ? + =',.29],['The quick brown fox jumps over the lazy dog. Five bright stars fill the evening sky.',.36],['Café déjà vu · Αθήνα · Привет',.36]];
 const stage=$('.stage'),types=$('.types'),editor=$('#specimen'),ref=$('#reference');
-const state={values:[900,80,0,1,0,18],caps:false,auto:false,against:"old",sample:0,texts:samples.map(x=>x[0]),scale:null,tracking:0,align:'center',color:'night',dark:false,compare:true,...JSON.parse($('#saved').textContent)};
+const state={values:[400,100,0,0,0,18],featuresOpen:false,figures:"",styleFigures:"",smallCaps:false,fractions:false,ligatures:true,caps:false,auto:false,against:"old",sample:0,texts:samples.map(x=>x[0]),scale:null,tracking:0,align:'center',color:'night',dark:false,compare:true,...JSON.parse($('#saved').textContent)};
 const pristine='<!doctype html>\n'+document.documentElement.outerHTML;
 const variation=values=>axes.map((a,i)=>"'"+a[1]+"' "+values[i]).join(', ');
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 function size(){
  const available=stage.clientWidth-(innerWidth<=710?20:48);
- const limit=state.compare&&state.sample<22?clamp(Math.floor((innerHeight-360)/3.1),80,250):250;
+ const limit=state.compare&&state.sample<29?clamp(Math.floor((innerHeight-360)/3.1),80,250):250;
  return state.scale??clamp(Math.floor(available*.14*samples[state.sample][1]),16,limit);
 }
 function number(input,callback){
  input.onchange=()=>{if(input.value===''){render();return}callback(clamp(Math.round(+input.value/+input.step)*+input.step,+input.min,+input.max));render()};
  input.onkeydown=e=>{if(e.key==='Enter')input.blur();if(e.key==='Escape'){render();input.blur()}};
 }
-function set(index,value){if(index===5)state.auto=false;state.values[index]=+value.toFixed(2);render()}
+function set(index,value){stopMotion();if(index===5)state.auto=false;state.values[index]=+value.toFixed(2);render()}
 axes.forEach(([label,tag,min,max,step,left,right,hint],i)=>{
  const el=document.createElement('div');el.className='axis';el.title=hint;
  el.innerHTML='<div class="axisTitle"><label for="'+tag+'">'+label+'</label><code>'+tag+'</code><input type="number" aria-label="'+label+' value"></div><input type="range" id="'+tag+'"><div class="row ends"><span>'+left+'</span><span>'+right+'</span></div>';
  if(tag==='opsz'){
    const auto=document.createElement('button');auto.id='auto';auto.textContent='Auto';auto.title='Follow the specimen size, converted from CSS pixels to points';auto.setAttribute('aria-label','Automatic optical sizing');
-   auto.onclick=()=>{state.auto=!state.auto;render()};
+   auto.onclick=()=>{stopMotion();state.auto=!state.auto;render()};
    el.querySelector('input').before(auto);
  }
  $('#axes').append(el);
@@ -277,10 +349,47 @@ axes.forEach(([label,tag,min,max,step,left,right,hint],i)=>{
 });
 presets.forEach(([label,values])=>{
  const b=document.createElement('button');b.className='choice';b.innerHTML='<b aria-hidden="true">'+(label==='Numerals'?'23':'Aa')+'</b>'+label;
- b.firstChild.style.fontVariationSettings=variation(values);b.onclick=()=>{state.auto=false;state.values=[...values];render()};$('.presets').append(b);
+ b.firstChild.style.fontVariationSettings=variation(values);b.onclick=()=>{stopMotion();applyPreset(values)};$('.presets').append(b);
 });
 function group(sel,key){all(sel+' button').forEach(b=>b.onclick=()=>{state[key]=b.dataset.value;render()})}
 group('.switch','against');group('.palette','color');group('.align','align');
+let tour,animationTimer;
+function stopMotion(){
+ clearInterval(tour);tour=null;
+ clearTimeout(animationTimer);document.body.classList.remove('animate');
+ $('#motion').textContent='Play presets';$('#motion').setAttribute('aria-pressed','false');
+}
+function applyPreset(values){
+ clearTimeout(animationTimer);
+ document.body.classList.add('animate');
+ state.auto=false;state.values=[...values];render();
+ animationTimer=setTimeout(()=>document.body.classList.remove('animate'),700);
+}
+$('#motion').onclick=()=>{
+ if(tour){stopMotion();return}
+ let next=0;
+ const advance=()=>{
+  const [name,values]=presets[next];
+  applyPreset(values);notify(name);next=(next+1)%presets.length;
+ };
+ if(state.values.every((v,i)=>v===defaults[i]))next=1;
+ advance();tour=setInterval(advance,2600);
+ $('#motion').textContent='Pause';$('#motion').setAttribute('aria-pressed','true');
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion()});
+function features(){
+ const tags=[];
+ if(state.caps)tags.push("'case' 1");
+ for(const tag of [state.figures,state.styleFigures])if(tag)tags.push("'"+tag+"' 1");
+ if(state.smallCaps)tags.push("'smcp' 1");
+ if(state.fractions)tags.push("'frac' 1");
+ if(!state.ligatures)tags.push("'liga' 0");
+ return tags.join(', ')||'normal';
+}
+$('#featuresToggle').onclick=()=>{state.featuresOpen=!state.featuresOpen;render()};
+for(const key of ['figures','styleFigures'])$('#'+key).onchange=e=>{state[key]=e.target.value;render()};
+for(const key of ['smallCaps','fractions','ligatures'])$('#'+key).onclick=()=>{state[key]=!state[key];render()};
+$('#featureSample').onclick=()=>{state.sample=samples.findIndex(([text])=>text.startsWith('Office 1/2'));state.scale=null;showText()};
 function render(){
  if(state.auto)state.values[5]=clamp(Math.round(size()*.75),8,144);
  $('#auto').setAttribute('aria-pressed',state.auto);
@@ -289,7 +398,18 @@ function render(){
  document.documentElement.classList.toggle('dark',state.dark);
  stage.dataset.color=state.color;stage.classList.toggle('compare',state.compare);
  $('#caps').setAttribute('aria-pressed',state.caps);
- editor.style.fontFeatureSettings=state.caps?"'case' 1":"normal";
+ $('#features').hidden=!state.featuresOpen;
+ $('#featuresToggle').setAttribute('aria-expanded',state.featuresOpen);
+ for(const key of ['figures','styleFigures'])$('#'+key).value=state[key];
+ for(const key of ['smallCaps','fractions','ligatures'])$('#'+key).setAttribute('aria-pressed',state[key]);
+ const settings=features();
+ for(const el of [editor,ref,$('#interface')])el.style.fontFeatureSettings=settings;
+ for(const el of all('#interface [data-preview]')){
+  const values=[...state.values];
+  if(state.auto)values[5]=clamp(Math.round(parseFloat(getComputedStyle(el).fontSize)*.75),8,144);
+  el.style.fontVariationSettings=variation(values);
+  el.style.letterSpacing=state.tracking/100+'em';
+ }
  $('#compare').setAttribute('aria-pressed',state.compare);
  for(const [key,sel] of [['align','.align'],['color','.palette']])all(sel+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===state[key]));
  for(const [name,value] of Object.entries({size:size()+'px',settings:variation(state.values),weight:state.values[0],align:state.align,tracking:state.tracking/100+'em'}))types.style.setProperty('--'+name,value);
@@ -308,8 +428,8 @@ for(const [id,d] of [['prev',-1],['next',1]])$('#'+id).onclick=()=>{state.sample
 $('#caps').onclick=()=>{state.caps=!state.caps;render()};
 $('#compare').onclick=()=>{state.compare=!state.compare;render()};
 $('#theme').onclick=()=>{state.dark=!state.dark;render()};
-$('#reset').onclick=()=>{state.auto=false;state.values=[...defaults];render()};
-$('#shuffle').onclick=()=>{state.auto=false;state.values=axes.map(([,tag,lo,hi,step])=>+(lo+Math.round(Math.random()*(hi-lo)/step)*step).toFixed(2));render()};
+$('#reset').onclick=()=>{stopMotion();applyPreset(defaults)};
+$('#shuffle').onclick=()=>{stopMotion();applyPreset(axes.map(([,tag,lo,hi,step])=>+(lo+Math.round(Math.random()*(hi-lo)/step)*step).toFixed(2)))};
 number($('#size'),v=>state.scale=v);number($('#tracking'),v=>state.tracking=v);
 $('#size').ondblclick=()=>{state.scale=null;render()};
 for(const [id,d] of [['smaller',-1],['larger',1]])$('#'+id).onclick=()=>{state.scale=clamp(size()+d*(size()<50?2:6),10,320);render()};
@@ -317,7 +437,7 @@ let timer;
 function notify(s){$('#status').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',2200)}
 $('#copy').onclick=async()=>{
  const cssAxes=state.auto?variation(state.values).split(', ').slice(0,5).join(', '):variation(state.values);
- const css="font-family: 'One UI Sans Flex', sans-serif;\nfont-size: "+size()+"px;\nfont-weight: "+state.values[0]+";\nfont-kerning: normal;\n"+(state.caps?"font-feature-settings: 'case' 1;\n":"")+"font-optical-sizing: "+(state.auto?"auto":"none")+";\nfont-variation-settings: "+cssAxes+";\nletter-spacing: "+state.tracking/100+"em;\nline-height: 1.14;\ntext-align: "+state.align+";";
+ const css="font-family: 'One UI Sans Flex', sans-serif;\nfont-size: "+size()+"px;\nfont-weight: "+state.values[0]+";\nfont-kerning: normal;\n"+(features()==='normal'?'':"font-feature-settings: "+features()+";\n")+"font-optical-sizing: "+(state.auto?"auto":"none")+";\nfont-variation-settings: "+cssAxes+";\nletter-spacing: "+state.tracking/100+"em;\nline-height: 1.14;\ntext-align: "+state.align+";";
  try{await navigator.clipboard.writeText(css);notify('CSS copied')}
  catch{const t=$('textarea');t.value=css;$('#cssDialog').showModal();t.select()}
 };
@@ -364,7 +484,7 @@ showText();
   $('#zoomTitle').textContent=name+' · '+j;
   const art=$('#zoomArt'),replay=$('#replay');
   art.replaceChildren();
-  for(const label of ['Baseline · 1.106','Revised · 1.111']){
+  for(const label of ['Baseline · 1.106','Revised · 1.113']){
    const cell=document.createElement('div'),title=document.createElement('small');
    title.textContent=label;cell.append(draw(j),title);art.append(cell);
   }

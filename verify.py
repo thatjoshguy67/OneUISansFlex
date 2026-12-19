@@ -25,7 +25,14 @@ axes={'wght':(100,400,900),'wdth':(80,100,125),'GRAD':(-75,0,75),
       'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
 for font in (ttf,web):
     assert font['name'].getDebugName(1)=='One UI Sans Flex'
-    assert font['name'].getDebugName(5)=='Version 1.111'
+    assert font['name'].getDebugName(5)=='Version 1.113'
+    assert round(font['head'].fontRevision, 3) == 1.113
+    for index in (1, 4, 16):
+        assert font['name'].getDebugName(index) == 'One UI Sans Flex'
+    assert font['name'].getDebugName(9) == 'Josh Skinner'
+    assert 'Dalton Maag' in font['name'].getDebugName(10)
+    assert 'Samsung' in font['name'].getDebugName(0)
+    assert font['name'].getDebugName(12) is None
     assert font['name'].getDebugName(6)=='OneUISansFlex-Regular'
     assert len(font.getGlyphOrder())==3442
     for name in font.getGlyphOrder():
@@ -181,8 +188,8 @@ class Profile(BasePen):
                                for a,b,c in zip(start,control,end)))
 
 
-def clearance(font, text):
-    (left,advance,dy), (right,_,other) = shape(font,text)
+def clearance(font, text, **features):
+    (left,advance,dy), (right,_,other) = shape(font,text,**features)
     assert dy == other == 0
     a,b = Profile(),Profile()
     font.draw_glyph_with_pen(left,a)
@@ -218,7 +225,7 @@ proof=(root/'Private specimen.html').read_text()
 reviewed=re.findall(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)',proof)
 assert len(reviewed)==1 and base64.b64decode(reviewed[0])==current
 previous = TTFont(BytesIO(base64.b64decode(embedded[1])))
-assert previous['name'].getDebugName(5).startswith('Version 1.110')
+assert previous['name'].getDebugName(5).startswith('Version 1.111')
 # Keep the condensed relief local to the intended corner. Check each
 # counter independently, including the shared percent ring.
 for wdth in (80,100,125):
@@ -229,19 +236,75 @@ for wdth in (80,100,125):
             x,y = zip(*coords(gs,gid)[start:stop])
             return max(x)-min(x),max(y)-min(y)
         for before,after in zip(span(old),span(new)):
-            assert (after > before if wdth == 80 else after == before), (gid,loc)
+            assert after == before, (gid,loc)
 assert previous.getTableData('hmtx') == ttf.getTableData('hmtx')
 for name in ttf.getGlyphOrder():
-    if name in ('uniFB00','uniFB01','uniFB02','uniFB03','uniFB04'):
+    if name in ('glyph00048','glyph00049','glyph03287','glyph03288'):
         continue
     assert previous['HVAR'].table.AdvWidthMap.mapping[name] == ttf['HVAR'].table.AdvWidthMap.mapping[name]
-for gid in (139,81,173,43,142,153,167,171,185):
+for gid in (139,81,173,142,153,167):
     name = ttf.getGlyphName(gid)
     assert previous['gvar'].variations[name] == ttf['gvar'].variations[name]
-for name in ('f','i','l','O','o','U','n','nine','uniAB44','glyph02848'):
+for name in ('f','i','l','O','o','U','n','nine','uniAB44'):
     assert previous['gvar'].variations[name] == ttf['gvar'].variations[name]
 
-assert 'id="caps"' in html and 'Previous · 1.110' in html
+# The 1.112 spacing pass changes GPOS, never the glyph advances.
+# Test intermediate light weights where endpoint-only proofs miss contact.
+for values in [(400,100,0,0,0,18),(200,100,75,0,0,60),(200,125,75,1,0,144),
+               (700,90,30,.5,60,14),(900,80,75,1,0,144),(900,125,75,1,100,144),
+               (900,80,75,1,100,8),(400,80,-75,.25,50,12)]:
+    desktop.set_variations(dict(zip(axes, values)))
+    for text in 'ffȉ ffǐ ffĭ ffĩ ffī ffḯ “ĭ Tȉ QX QA Q/ f» ЕЛ ДЛ ґї ΰλ ΐϋ'.split():
+        assert clearance(desktop, text) > 2, (text, values)
+        if text.startswith('ff'):
+            assert shape(desktop, text) == shape(desktop, 'ﬀ'+text[2:])
+    for text in 'xx kx ax xa qx ел дл її αλ'.split():
+        assert clearance(desktop, text, smcp=True) > 2, (text, values)
+    digits = '0123456789'
+    for old_style in (False, True):
+        assert len({v[1] for v in shape(desktop, digits, tnum=True, onum=old_style)}) == 1
+    assert shape(desktop, digits, onum=True) != shape(desktop, digits, lnum=True)
+    assert shape(desktop, '1/2', frac=True) != shape(desktop, '1/2')
+    assert len(shape(desktop, 'ffi', liga=False)) == 3
+    for grade in (-75, 0, 75):
+        desktop.set_variations(dict(zip(axes, values)) | {'GRAD':grade})
+        grade_proof = [shape(desktop, 'ffȉ ffḯ QX QA f» ЕЛ ДЛ ΐϋ'),
+                 shape(desktop, 'xx kx ax xa її ел', smcp=True)]
+        if grade == -75:
+            ref = grade_proof
+        assert grade_proof == ref
+
+# No design changes to the original default outlines. At caption sizes
+# compare with the 1.111 reference and check the terminal and counters.
+old = hbfont(previous)
+desktop.set_variations(dict(zip(axes, (400,100,0,0,0,18))))
+for gid in range(len(ttf.getGlyphOrder())):
+    assert outline(old, gid) == outline(desktop, gid), gid
+for size in (8, 12, 16, 18, 144):
+    loc = dict(wght=900,wdth=80,GRAD=75,opsz=size)
+    before, after = [font.getGlyphSet(location=loc) for font in (previous,ttf)]
+    for name, point in [('e',43), ('c',27), ('epsilon',53), ('uni0454',29), ('glyph00698',28)]:
+        gid = ttf.getGlyphID(name)
+        shift = coords(before, gid)[point][1] - coords(after, gid)[point][1]
+        assert (shift > 0 if size < 18 else shift == 0), (name,size)
+    for gid,start,end in [(35,0,18),(43,44,56),(63,38,50),(710,16,28)]:
+        def width(gs):
+            xs = [x for x,y in coords(gs,gid)[start:end]]
+            return max(xs)-min(xs)
+        assert (width(after)>width(before) if size<18 else width(after)==width(before))
+for wdth in (80, 90, 100, 112, 125):
+    loc = dict(wght=900,wdth=wdth,GRAD=75,ital=1,opsz=18,ROND=100)
+    gs = ttf.getGlyphSet(location=loc)
+    for gid, j in [(2848,51),(1041,20),(3019,41),(1848,27)]:
+        p = coords(gs,gid)
+        a,b,c = [complex(x-y*tan(radians(11)),y) for x,y in p[j-1:j+2]]
+        assert abs(phase((c-b)/(b-a))) < radians(22), (gid,wdth)
+
+for page in (html, proof):
+    assert '<meta name="author" content="Josh Skinner">' in page
+for control in ('figures','styleFigures','fractions','smallCaps','ligatures','motion','interface'):
+    assert f'id="{control}"' in html
+assert 'id="caps"' in html and 'Previous · 1.111' in html
 assert base64.b64decode(embedded[0]) == current
 assert 'download="OneUISansFlex-VF.woff2"' in html
 with (root/'review/review.csv').open() as handle:

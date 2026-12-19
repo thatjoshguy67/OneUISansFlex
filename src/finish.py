@@ -237,4 +237,4 @@ if __name__ == '__main__':
     (p/'changed.json').write_text(json.dumps(sorted(changed), indent=1))
     font['head'].fontRevision = 1.111
     font['name'].setName('Version 1.111', 5, 3, 1, 0x409)
-    font.save(p/'OneUISansFlex-VF.ttf')
+    font.save(p/'base111.ttf')

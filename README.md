@@ -1,6 +1,6 @@
 # One UI Sans Flex
 
-An unofficial six-axis variation of One UI Sans APP VF. Version **1.111** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.113** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
@@ -11,7 +11,15 @@ Download [One UI Sans Flex.html](One%20UI%20Sans%20Flex.html) and open the file 
 - [Compact offline specimen](Private%20specimen.html) for the optical spacing and light nine presets
 - [Glyph review](review/review.csv) with the original test settings and decisions for all 186 flagged glyphs
 
-The playground opens on **ffï ffì ffî** in condensed black italic beside 1.110. Step through the samples to compare opening quotes, dense symbols, pasted ligatures and uppercase punctuation. Try **Tight** for symbols or **Round joins** for K and k. Both versions include the [optical width and spacing corrections](review/optical-spacing-proof.md).
+The playground opens on **ffȉ ffǐ ffĭ ffĩ ffī** at regular weight beside 1.111. Select **OpenType** and **Try sample** to experiment with tabular or proportional spacing, old-style or lining figures, small caps, fractions and ligatures. **Copy CSS** and **Save HTML** include these settings.
+
+**Interface preview** shows the same design on a clock, a notification and a settings list. With **Auto** enabled, each element uses the optical size appropriate to its own text size. **Play presets** cycles through the designs. Pause it or move a slider to take over. Transitions respect the system setting for reduced motion.
+
+## Changes
+
+Version 1.113 opens selected letters, small caps and numeral counters at caption sizes. It smooths rounded joins in phonetic letters, Cyrillic, combining marks and symbols. Tabular 3 and 4 now keep the same width as the other digits at display sizes, including old-style figures. All 3,442 default outlines match 1.111.
+
+The 1.112 spacing pass is included in 1.113. It adjusts 563 glyph pairs across Latin, Greek, Cyrillic and small caps, including accented letters after ff and quotes, QX, QA and f». See the [spacing and outline review](review/flex-1.113.md) for the test coverage and limitations.
 
 Version 1.111 adjusts spacing after ff and opening quotes, including before accented i. Pasted ﬁ ﬂ ﬀ ﬃ ﬄ use the same outlines and advances as their typed equivalents. With ligatures enabled they also share kerning. The internal openings of § ₩ # & Æ Œ grow in heavy condensed settings. The desktop font keeps the overlap marker on the first point of each affected outline.
 
@@ -65,6 +73,8 @@ python3 -m venv .venv
 .venv/bin/python verify.py
 ```
 
+For optional offline browser checks, run `node review/playground.cjs` in an environment with Playwright, Chromium and WebKit installed. Set `CHROME_CHANNEL=chrome` to use Google Chrome for the Chromium pass.
+
 A rebuild requires a separate copy of the original One UI Sans APP VF 1.000. The generator checks the source file against the outline topology used for this project.
 
 ```sh
@@ -75,4 +85,4 @@ The build recreates the earlier Lab versions in `src/` as intermediate files. It
 
 ## Attribution
 
-Private type study based on One UI Sans by Dalton Maag for Samsung. The original copyright and vendor information remain in the fonts. This project is independent of Samsung and Dalton Maag.
+One UI Sans Flex is a private type study by Josh Skinner, based on One UI Sans by Dalton Maag for Samsung. The original copyright and vendor information remain in the fonts. This project is independent of Samsung and Dalton Maag.

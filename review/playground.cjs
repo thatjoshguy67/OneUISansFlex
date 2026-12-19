@@ -1,0 +1,78 @@
+// Optional offline UI regression test. Resolve Playwright from the caller's environment.
+const assert = require('node:assert/strict');
+const { mkdtemp, readFile, rm } = require('node:fs/promises');
+const { tmpdir } = require('node:os');
+const { join } = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium, webkit } = require('playwright');
+
+async function check(engine) {
+  const browser = await engine.launch(engine === chromium && process.env.CHROME_CHANNEL
+    ? { channel: process.env.CHROME_CHANNEL } : {});
+  const dir = await mkdtemp(join(tmpdir(), 'flex-review-'));
+  try {
+    const page = await browser.newPage({ viewport: { width: 1220, height: 900 }, offline: true });
+    page.setDefaultTimeout(10000);
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    async function load(file) {
+      await page.goto(pathToFileURL(file).href);
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.evaluate(() => [...document.fonts].some(f => f.status === 'error')), false);
+    }
+    async function save(selector, file) {
+      const download = page.waitForEvent('download');
+      await page.click(selector);
+      await (await download).saveAs(file);
+    }
+    await load(join(__dirname, '..', 'One UI Sans Flex.html'));
+    await page.click('#featuresToggle');
+    await page.click('#featureSample');
+    await page.selectOption('#figures', 'tnum');
+    await page.selectOption('#styleFigures', 'onum');
+    for (const id of ['smallCaps', 'fractions', 'ligatures', 'caps']) await page.click('#' + id);
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: text => { window.cssCopied = text; } }
+    }));
+    await page.click('#copy');
+    const css = await page.evaluate(() => window.cssCopied);
+    for (const feature of ['tnum', 'onum', 'smcp', 'case', 'frac', 'liga']) {
+      assert(css.includes("'" + feature + "' " + (feature === 'liga' ? 0 : 1)));
+    }
+    await page.click('#auto');
+    const settings = selector => page.locator(selector).first().evaluate(e => getComputedStyle(e).fontVariationSettings);
+    assert.notEqual(await settings('.clock'), await settings('.setting small'));
+    await page.fill('#specimen', 'Office 3/4 · Αθήνα · їі');
+    const saved = join(dir, 'copy.html');
+    await save('#save', saved);
+    await load(saved);
+    assert.equal(await page.innerText('#specimen'), 'Office 3/4 · Αθήνα · їі');
+    assert.equal(await page.inputValue('#figures'), 'tnum');
+    assert.equal(await page.inputValue('#styleFigures'), 'onum');
+    for (const key of ['smallCaps', 'fractions', 'ligatures', 'caps', 'auto']) {
+      assert.equal(await page.getAttribute('#' + key, 'aria-pressed'), String(key !== 'ligatures'));
+    }
+    await page.click('#motion');
+    await page.waitForFunction(() => document.querySelector('#wght').value === '850');
+    await page.click('#motion');
+    assert.equal(await page.getAttribute('#motion', 'aria-pressed'), 'false');
+    await page.click('#reset');
+    for (const width of [1220, 530, 390, 375, 320]) {
+      await page.setViewportSize({ width, height: 830 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
+    const copy = join(dir, 'font.woff2');
+    await save('#download', copy);
+    assert.deepEqual(await readFile(copy), await readFile(join(__dirname, '../fonts/OneUISansFlex-VF.woff2')));
+    await load(join(__dirname, '..', 'Private specimen.html'));
+    assert.equal(await page.locator('input[type=range]').count(), 6);
+    assert.deepEqual(errors, []);
+    console.log(engine.name(), 'passed');
+  } finally {
+    await browser.close();
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+(async () => {
+  for (const engine of [chromium, webkit]) await check(engine);
+})();

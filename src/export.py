@@ -1,4 +1,4 @@
-"""Package the corrected 1.111 outlines under their final family name."""
+"""Package the corrected 1.113 outlines under their final family name."""
 from pathlib import Path
 from fontTools.ttLib import TTFont
 import sys
@@ -7,10 +7,14 @@ def export(source):
     root=Path(__file__).resolve().parents[1]
     stem=root/'fonts'/'OneUISansFlex-VF'
     font=TTFont(source,recalcTimestamp=False,recalcBBoxes=False)
-    assert font['name'].getDebugName(5).startswith('Version 1.111')
-    values={1:'One UI Sans Flex',3:'1.111;FLEX;OneUISansFlex-Regular',
-            4:'One UI Sans Flex Regular',5:'Version 1.111',
-            6:'OneUISansFlex-Regular',16:'One UI Sans Flex',25:'OneUISansFlex'}
+    assert font['name'].getDebugName(5).startswith('Version 1.113')
+    values={1:'One UI Sans Flex',3:'1.113;FLEX;OneUISansFlex-Regular',
+            4:'One UI Sans Flex',5:'Version 1.113',
+            6:'OneUISansFlex-Regular',9:'Josh Skinner',
+            10:'One UI Sans Flex by Josh Skinner. Based on One UI Sans APP VF by Dalton Maag for Samsung.',
+            16:'One UI Sans Flex',25:'OneUISansFlex'}
+    # The source designer URL does not belong to the Flex author.
+    font['name'].removeNames(nameID=12)
     for record in font['name'].names:
         if record.nameID in values:
             record.string=values[record.nameID].encode(record.getEncoding())
