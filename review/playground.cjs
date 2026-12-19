@@ -44,7 +44,11 @@ async function check(engine) {
     assert.equal(await page.textContent('#specimen'), 'Θα ρσ φθ\nФ б в ю Л');
     await page.click('#prev');
     assert.equal(await page.textContent('#specimen'), '½ 3/16 x² H₂O');
-    for (let i = 0; i < 4; i++) await page.click('#next');
+    for (const text of ['← → ↔ ✓ ✗\n★ ☆ ♥ ⋯', '1/32 3/32 1/1000', '1 234 · 1 234 · 1 234', 'Œuvre · Æsir · § 12']) {
+      await page.click('#prev');
+      assert.equal(await page.textContent('#specimen'), text);
+    }
+    for (let i = 0; i < 8; i++) await page.click('#next');
     await page.click('#reset');
     const latin = await readFile(join(__dirname, '../fonts/OneUISansFlex-Latin.woff2'));
     await page.evaluate(async data => {
@@ -79,8 +83,33 @@ async function check(engine) {
           throw Error('Reduced figures ' + text + ' ' + advances);
         }
       }
+      for (const wdth of [60, 100, 125, 151]) {
+        sample.style.fontVariationSettings = "'wdth' " + wdth;
+        const measure = text => width(text, '"frac" 1');
+        // At display optical sizes 1 and 3 have different advances. Swap
+        // the numerators with a control fraction to compare the same ink.
+        for (const sizing of ['auto', 'none']) {
+          sample.style.fontOpticalSizing = sizing;
+          for (const den of ['32', '1000']) {
+            if (measure('1/' + den + ' 3/12') !== measure('3/' + den + ' 1/12')) {
+              throw Error('Partial fraction ligature at ' + wdth + ' ' + sizing);
+            }
+          }
+        }
+        if (measure('1 234') !== measure('1 234') || measure('1 234') <= measure('1 234')) {
+          throw Error('Space widths at ' + wdth);
+        }
+      }
       sample.remove();
     }, latin.toString('base64'));
+    await page.selectOption('#group', 'symbols');
+    assert.equal(await page.locator('#atlasGrid button').count(), 9);
+    await page.locator('#atlasGrid button').first().click();
+    assert.equal(await page.locator('#zoomArt svg').count(), 1);
+    assert.equal(await page.textContent('#zoomArt small'), 'New in 1.121');
+    assert.match(await page.locator('#zoomArt text').evaluate(e => getComputedStyle(e).fontFamily), /ProofAtlas/);
+    await page.click('#closeZoom');
+    await page.selectOption('#group', 'all');
     await page.click('#featuresToggle');
     await page.click('#featureSample');
     await page.selectOption('#figures', 'tnum');
@@ -129,6 +158,10 @@ async function check(engine) {
     const width = page.locator('input[type=range]').nth(1);
     assert.equal(await width.getAttribute('min'), '60');
     assert.equal(await width.getAttribute('max'), '151');
+    await page.click('[data-preset=text]');
+    assert.equal(await width.inputValue(), '60');
+    await page.click('[data-preset=expanded]');
+    assert.equal(await width.inputValue(), '151');
     await page.click('[data-preset=classic]');
     assert.equal(await width.inputValue(), '125');
     await page.click('[data-preset=narrow]');

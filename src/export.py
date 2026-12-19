@@ -1,7 +1,8 @@
-"""Package the corrected 1.120 outlines under their final family name."""
+"""Package the corrected 1.121 outlines under their final family name."""
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.varLib.iup import iup_delta
+from pack121 import repack
 import sys
 
 
@@ -25,9 +26,9 @@ def export(source):
     root=Path(__file__).resolve().parents[1]
     stem=root/'fonts'/'OneUISansFlex-VF'
     font=TTFont(source,recalcTimestamp=False,recalcBBoxes=False)
-    assert font['name'].getDebugName(5).startswith('Version 1.120')
-    values={1:'One UI Sans Flex',3:'1.120;FLEX;OneUISansFlex-Regular',
-            4:'One UI Sans Flex',5:'Version 1.120',
+    assert font['name'].getDebugName(5).startswith('Version 1.121')
+    values={1:'One UI Sans Flex',3:'1.121;FLEX;OneUISansFlex-Regular',
+            4:'One UI Sans Flex',5:'Version 1.121',
             6:'OneUISansFlex-Regular',9:'Josh Skinner',
             10:'One UI Sans Flex by Josh Skinner. Based on One UI Sans APP VF by Dalton Maag for Samsung.',
             16:'One UI Sans Flex',25:'OneUISansFlex'}
@@ -41,6 +42,7 @@ def export(source):
     print('Wrote TTF',flush=True)
     font.flavor='woff2'
     font.save(stem.with_suffix('.woff2'))
+    repack(stem.with_suffix('.woff2'))
     print('Wrote WOFF2',flush=True)
 
 if __name__=='__main__':

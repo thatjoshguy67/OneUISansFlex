@@ -27,4 +27,4 @@ web=(root/'fonts/OneUISansFlex-VF.woff2').read_bytes()
 (root/'Private specimen.html').write_text(proof.replace('__FONT__', b64encode(web).decode()))
 desktop=root/'fonts/OneUISansFlex-VF.ttf'
 with ZipFile(desktop.with_name('OneUISansFlex-VF-desktop.zip'), 'w') as archive:
-    archive.writestr(ZipInfo(desktop.name), desktop.read_bytes(), compress_type=ZIP_DEFLATED)
+    archive.writestr(ZipInfo(desktop.name), desktop.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)

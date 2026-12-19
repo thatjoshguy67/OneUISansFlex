@@ -528,7 +528,7 @@ def build():
     apply_spacing(font,"spacing119.json",widths=(100,60,125,151))
     font['head'].fontRevision = 1.120
     font['name'].setName('Version 1.120',5,3,1,0x409)
-    font.save(ROOT/'OneUISansFlex-VF.ttf')
+    font.save(ROOT/'base120.ttf')
 
 
 if __name__ == '__main__':

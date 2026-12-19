@@ -15,7 +15,7 @@ import java.util.Map;
 /** Render the supplied font off-screen. No Activity, package or system settings required. */
 public final class AndroidFontProof {
     private final Typeface font;
-    private final Bitmap bitmap = Bitmap.createBitmap(1080, 2640, Bitmap.Config.ARGB_8888);
+    private final Bitmap bitmap = Bitmap.createBitmap(1080, 2950, Bitmap.Config.ARGB_8888);
     private final Canvas canvas = new Canvas(bitmap);
 
     private AndroidFontProof(String path) {
@@ -55,6 +55,15 @@ public final class AndroidFontProof {
                 if (paint.measureText("11:11") != paint.measureText("20:48"))
                     throw new AssertionError("Tabular time " + axes);
             }
+        }
+        for (int width : new int[]{60, 100, 125, 151}) {
+            Paint p = face(96, "'wdth' " + width, "'frac' 1");
+            if (p.measureText("1/32") != p.measureText("3/32")
+                    || p.measureText("1/1000") != p.measureText("3/1000"))
+                throw new AssertionError("Fraction widths " + width);
+            if (p.measureText("1 234") != p.measureText("1 234")
+                    || p.measureText("1 234") <= p.measureText("1 234"))
+                throw new AssertionError("Space widths " + width);
         }
         for (String sample : new String[]{"½", "3/16", "²", "₂"}) {
             float classic = face(96, "'wdth' 125", "'frac' 1").measureText(sample);
@@ -129,6 +138,10 @@ public final class AndroidFontProof {
         line("Open a new window · 1234567890", 2420, 46, "'wdth' 125");
         line("½  ⅓  x²  H₂O", 2500, 58, "'wdth' 125");
         line("½  ⅓  x²  H₂O", 2580, 58, "'wdth' 151");
+        line("← → ↔ ✓ ✗ ★ ☆ ♥ ⋯", 2670, 76, "'wght' 450, 'ROND' 60");
+        line("Œuvre  § 12  Æsir", 2750, 56, "'wdth' 151");
+        canvas.drawText("1/32   3/32   1/1000   ½", 56, 2825, face(64, "'wdth' 100", "'frac' 1"));
+        line("Followers +68   age 689   Тё Ґё", 2910, 59, "'wdth' 60, 'wght' 900, 'ROND' 100, 'opsz' 8");
     }
 
     public static void main(String[] args) throws Exception {

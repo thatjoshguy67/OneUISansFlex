@@ -1,6 +1,6 @@
 # One UI Sans Flex
 
-By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.120** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.121** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
@@ -17,6 +17,12 @@ The playground opens on **ffȉ ffǐ ffĭ ffĩ ffī** at regular weight beside 1.
 **Interface preview** shows the same design on a clock, a notification and a settings list. With **Auto** enabled, each element uses the optical size appropriate to its own text size. **Play presets** cycles through the designs. Pause it or move a slider to take over. Transitions respect the system setting for reduced motion.
 
 ## Changes
+
+Version 1.121 adds **← → ↔ ✓ ✗ ★ ☆ ♥ ⋯** to both the full font and Latin web font. Select **New symbols** in Glyph review or go back five samples from the opening screen. Go back once more and enable **Fractions** to compare *1/32*, *3/32* and *1/1000*.
+
+**Narrow Text** at 60, **Classic Wide** at 125 and **Expanded** at 151 are available in desktop font menus. Each has regular, bold, italic and bold italic styles. The playground’s Expanded preset uses weight 540. Select weight 400 for the desktop regular style.
+
+Condensed 6 and 9 have more even strokes and a rounder join between the spine and bowl. Condensed captions have larger openings in heavy weights. Twenty Latin and Cyrillic pairs gain clearance in narrow text. A nonbreaking space now matches a word space, and a narrow nonbreaking space takes about two thirds of the same width. Œ and § continue expanding beyond 125. The original default and Classic Wide drawings are unchanged. See the [1.121 review](review/flex-1.121.md) for checks and measurements.
 
 Version 1.120 shortens the straight sides of condensed letters and gives their curves more room to turn. Beyond **Classic wide**, strokes gain a little weight to balance the longer spans. Widths 100–125 retain their original drawings. The width range stays at 60–151 and text keeps the same spacing as 1.119.
 
