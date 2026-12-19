@@ -417,7 +417,7 @@ def build():
     blend_cuts(font)
     font['head'].fontRevision = 1.115
     font['name'].setName('Version 1.115',5,3,1,0x409)
-    font.save(ROOT/'OneUISansFlex-VF.ttf')
+    font.save(ROOT/'base115.ttf')
     (ROOT/'changed.json').write_text(json.dumps(sorted(changed),indent=1))
 
 

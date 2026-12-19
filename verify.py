@@ -30,8 +30,8 @@ axes={'wght':(100,400,900),'wdth':(25,100,151),'GRAD':(-75,0,75),
       'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
 for font in (ttf,web):
     assert font['name'].getDebugName(1)=='One UI Sans Flex'
-    assert font['name'].getDebugName(5)=='Version 1.115'
-    assert round(font['head'].fontRevision, 3) == 1.115
+    assert font['name'].getDebugName(5)=='Version 1.116'
+    assert round(font['head'].fontRevision, 3) == 1.116
     for index in (1, 4, 16):
         assert font['name'].getDebugName(index) == 'One UI Sans Flex'
     assert font['name'].getDebugName(9) == 'Josh Skinner'
@@ -382,10 +382,35 @@ for w,d,r in product((100,400,900),(25,45,62.5,80,100,125.5,151),(0,58,100)):
             for j,_,_ in cuts:
                 assert points[j+3] == points[j+4], (name,j,loc)
 
+# Check the actual curves of the regular narrow specimen. A smooth
+# tangent alone did not catch the long wedges in the old 6 and 9.
+for d in range(25,61,5):
+    gs = ttf.getGlyphSet(location=dict(wdth=d,wght=400,ROND=0,opsz=18))
+    o,six,nine,eight = [gs[name]._getGlyphAndOffset()[0].coordinates
+                         for name in ('o','six','nine','eight')]
+    for bowl,outer,inner in ((o,0,21),(o,1,20),(six,53,23),(nine,67,37)):
+        assert abs(bowl[outer][1]-bowl[inner][1]) <= 8, (d,outer,inner)
+    for depth in (six[38][1]-six[27][1],nine[41][1]-nine[52][1]):
+        assert 0 < depth <= 55, (d,depth)
+    for bowl,right,left in ((o,31,20),(six,1,9),(nine,0,9),(eight,59,50),(eight,75,82)):
+        assert bowl[right][0]-bowl[left][0] >= 100, (d,right,left)
+    if d == 25:
+        for name,cuts in CUTS.items():
+            points = coords(gs,ttf.getGlyphID(name))
+            for j,_,_ in cuts:
+                assert points[j][1] == points[j+7][1], (name,j)
+
+# Keep accents clear of the new shoulders even at positive grade.
+for w,it,op in ((400,0,18),(400,0,144),(100,1,144)):
+    desktop.set_variations(dict(wght=w,wdth=25,GRAD=75,ital=it,ROND=0,opsz=op))
+    for pair in ('Gî','Gĵ','Gŉ','Cŉ','ĵC','Yă','Vä'):
+        assert clearance(desktop,pair) > 4, (pair,w,it,op)
+    assert clearance(desktop,'Cî',smcp=True) > 4, (w,it,op)
+
 for weight in (200,400,750,900):
-    for word in ('Followers +68','Eight','Thousand,','Ninety','minimum wavy'):
+    for word in ('Followers +68','acges 23569','Eight','Thousand,','Ninety','minimum wavy'):
         lengths = []
-        for width in (25,50,69,80,100,125,151):
+        for width in (25,30,35,40,45,50,55,60,69,80,100,125,151):
             desktop.set_variations(dict(wght=weight,wdth=width))
             lengths.append(sum(x for _,x,_ in shape(desktop,word)))
         assert all(a<b for a,b in zip(lengths,lengths[1:])), (weight,word,lengths)
@@ -418,13 +443,13 @@ for gid, knot, grade, size in [(2045,20,-75,18), (994,14,75,18),
     a,b,c = [complex(x-y*tan(radians(11)),y) for x,y in pts[knot-1:knot+2]]
     assert abs(phase((c-b)/(b-a))) < radians(8), gid
 
-# 1.115, including the optional Latin export. Subsetting renumbers glyphs,
+# 1.116, including the optional Latin export. Subsetting renumbers glyphs,
 # so compare positioned outlines, not glyph IDs, between builds.
 latin_path = root/'fonts/OneUISansFlex-Latin.woff2'
 latin = TTFont(latin_path)
 assert latin_path.stat().st_size < stem.with_suffix('.woff2').stat().st_size / 2
 assert latin['name'].getDebugName(9) == 'Josh Skinner'
-assert latin['name'].getDebugName(5) == 'Version 1.115'
+assert latin['name'].getDebugName(5) == 'Version 1.116'
 assert latin.getBestCmap().keys() < ttf.getBestCmap().keys()
 assert latin.getTableData('fvar') == ttf.getTableData('fvar')
 small = hbfont(latin)

@@ -28,6 +28,16 @@ async function check(engine) {
     await load(join(__dirname, '..', 'One UI Sans Flex.html'));
     assert.equal(await page.getAttribute('#wdth', 'min'), '25');
     assert.equal(await page.getAttribute('#wdth', 'max'), '151');
+    await page.click('#prev');
+    assert.equal(await page.textContent('#specimen'), 'Followers +68\nacges 23569');
+    for (const [label, width] of [['Ultra condensed', '25'], ['Narrow text', '60']]) {
+      await page.getByRole('button', { name: label, exact: true }).click();
+      assert.equal(await page.inputValue('#wdth'), width);
+      assert.equal(await page.inputValue('#wght'), '400');
+      assert.equal(await page.inputValue('#ROND'), '0');
+    }
+    await page.click('#next');
+    await page.click('#reset');
     const latin = await readFile(join(__dirname, '../fonts/OneUISansFlex-Latin.woff2'));
     await page.evaluate(async data => {
       const face = new FontFace('FlexLatin', 'url(data:font/woff2;base64,' + data + ')');
@@ -43,7 +53,7 @@ async function check(engine) {
       }
       if (width('office', '"smcp"') !== width('oﬃce', '"smcp"')) throw Error('Small caps');
       if (width('IlIl', '"ss01"') <= width('IlIl', 'normal')) throw Error('Distinct letters');
-      const lengths = [25, 69, 100, 151].map(value => {
+      const lengths = [25, 30, 35, 40, 45, 50, 55, 60, 69, 100, 151].map(value => {
         sample.style.fontVariationSettings = "'wdth' " + value;
         return width('Followers +68', 'normal');
       });
