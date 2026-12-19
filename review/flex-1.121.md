@@ -28,9 +28,9 @@ The full desktop and web fonts and the Latin subset include ← → ↔ ✓ ✗ 
 | File | 1.120 | 1.121 |
 | --- | ---: | ---: |
 | Desktop TTF | 22,925,844 | 22,541,068 |
-| Full WOFF2 | 5,789,884 | 5,734,280 |
-| Latin WOFF2 | 2,390,516 | 2,404,608 |
-| Desktop ZIP | 8,299,175 | 8,313,217 |
+| Full WOFF2 | 5,789,884 | 5,734,112 |
+| Latin WOFF2 | 2,390,516 | 2,405,920 |
+| Desktop ZIP | 8,299,175 | 8,313,199 |
 
 The build groups kerning classes and checks that the same glyph pairs retain their positioning records. It compares the decompressed WOFF2 payload before keeping a smaller Brotli stream. With the additional glyphs and positioning data, the Latin web font and ZIP remain slightly larger than 1.120.
 

@@ -15,7 +15,9 @@ At the peak correction with grade +75, roundness 100 and upright text, the follo
 | Width of the upper counter of 8 | 139 | 167 |
 | Width of the upper counter of old-style 8 | 111 | 143 |
 
-The heavy condensed lining 6 and 9 also have a separate correction above weight 400 at all optical sizes. It rounds the opening and the join between the spine and bowl. At optical size 8, it compensates for the extra opening introduced by the caption adjustment. The bowl now follows the steep starting tangent of the regular drawing, then turns progressively towards the horizontal at the crest. At full roundness and grade +75, the two points at the inside of the turn coincide to avoid a short flat step. The checks cover stroke thickness, the shape of the opening and the slope of the turn at three grades and three roundness settings.
+The heavy condensed lining 6 and 9 also have a separate correction above weight 400 at all optical sizes. It rounds the opening and the join between the spine and bowl. At optical size 8, it compensates for the extra opening introduced by the caption adjustment.
+
+At width 60, weight 900, optical size 8, full roundness and grade +75, the inside turn is 75 units from the crest. Two points coincide there to avoid a short flat step. The bowl starts at about 59 degrees and turns progressively towards the horizontal. The regression test measures the midpoint of each of the three curves against the reference arc. The checks cover stroke thickness, the shape of the opening and the slope of the turn at three grades and three roundness settings.
 
 ## Checks
 

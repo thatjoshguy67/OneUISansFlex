@@ -66,18 +66,24 @@ def black(caption, rounded, name):
     row[21] = (x-1, y)
     row[22] = (x-1, round(y*.7))
     row[23] = (x, 0)
-    # Carry the regular drawing's steep tangent into the narrow bowl.
-    # Its three shoulder controls sit at roughly 2/3, 2/9 and zero
-    # of the depth below the crest. Keep the return tight at the spine.
+    # The narrow Black shoulder rises 69 units over a 117-unit run.
+    # Start the curve at about 60 degrees, easing into the crest without
+    # the flat step at the spine. Keep the tiny return on the same tangent.
     for i, (u, v) in enumerate([
-        (0, 4), (0, 1), (0, -22), (-5, -23), (-5, -31), (-3, -33),
-        (-1, -33), (-1, -33), (2, -33), (3, -31), (4, -25), (-1, -17),
-        (-10, -9), (-12, 1), (2, 0), (2, 0), (5, 0)], 24):
+        (0, 4), (0, 1), (0, 7), (-5, 7), (-5, 4), (-4, 2),
+        (-2, 2), (-2, 2), (0, 2), (1, 4), (2, 7), (5, 8),
+        (-5, -3), (-9, 1), (-1, 0), (-1, 0), (5, 0)], 24):
         row[i] = (x+u if i <= 35 else round(x*.5)+u, v)
+    if name == 'six':
+        # Align the shoulder handles on the two rotated outlines.
+        for i in (33, 35, 36, 37):
+            dx, dy = row[i]
+            row[i] = (dx-1, dy)
+        if rounded:
+            row[32] = (x-1, 2)
     if not rounded:
-        # Resolve overlapping knots on the square master at Black.
-        row[30] = (x-3, -33)
-        row[31] = (x+1, -33)
+        row[30] = (x-4, 2)
+        row[31] = (x, 2)
     row[41] = (-2, 1)
     row[42] = (0, 3)
     row[43] = (0, -12)

@@ -15,17 +15,25 @@ def check_black_bowls(gs, loc):
         sides = (p[1][1] - p[0][1], p[9][1] - p[10][1])
         assert all(0 <= h <= 10 for h in sides), (name, loc, sides)
         assert all(p[i][0] <= p[i+1][0] for i in range(27, 35)), (name, loc)
-        # Like the regular 6 and 9, the shoulder leaves the spine almost
-        # vertically and rolls into the crest. A flat ledge or a diagonal
-        # hook can pass all six thickness tests below.
-        assert 4 <= p[34][0] - p[27][0] <= 9, (name, loc)
-        assert p[27][1] - p[30][1] >= 9 and p[34][1] - p[31][1] >= 7, (name, loc)
+        # The heavy shoulder now meets the stem lower on 9 (higher on
+        # 6). Keep the small return and check the arc independently of
+        # the stroke measurements, which cannot detect a flat ledge.
+        assert 3 <= p[34][0] - p[27][0] <= 6, (name, loc)
+        assert p[27][1] - p[30][1] >= 5 and p[34][1] - p[31][1] >= 5, (name, loc)
         if loc['ROND'] == 100 and loc['GRAD'] == 75:
             assert p[30] == p[31], (name, loc, p[30], p[31])
-        angles = [atan2(p[i+1][1] - p[i][1], p[i+1][0] - p[i][0]) for i in range(33, 38)]
-        assert abs(angles[0] - angles[1]) < radians(10), (name, loc, angles)
-        assert angles[1] > radians(74), (name, loc, angles)
-        assert all(a > b for a, b in zip(angles[1:], angles[2:])), (name, loc, angles)
+            assert p[38][1] - p[30][1] == 75, (name, loc)
+            # Midpoints of the three quadratic segments, including the
+            # implied on-curve points between adjacent off-curve handles.
+            for i, weights, target in ((34, (2, 5, 1), (19, -49)),
+                                       (35, (1, 6, 1), (54, -19)),
+                                       (36, (1, 5, 2), (99, -2))):
+                for axis, origin in enumerate((p[23][0], p[38][1])):
+                    mid = sum(w * p[i+j][axis] for j, w in enumerate(weights)) / 8
+                    assert abs(mid - origin - target[axis]) <= 1, (name, loc, i, mid)
+        angles = [atan2(p[i+1][1] - p[i][1], p[i+1][0] - p[i][0]) for i in range(34, 38)]
+        assert radians(56) <= angles[0] <= radians(64), (name, loc, angles)
+        assert all(a > b for a, b in zip(angles, angles[1:])), (name, loc, angles)
         for start in (18, 29):
             ys = [y for x, y in p[start:start+4]]
             assert max(ys) - min(ys) <= 1, (name, loc, ys)
