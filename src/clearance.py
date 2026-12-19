@@ -9,7 +9,7 @@ from fontTools.varLib.builder import buildVarData, buildVarDevTable, buildVarReg
 from positioning import lookup
 
 
-def apply_spacing(font):
+def apply_spacing(font, filename='clearance.json'):
     # Rows hold additional design units in this order, optical size fastest.
     # Each cell covers the full grade range. Keep GRAD out of the lookup.
     axes = {'wght': (400, 100, 900), 'wdth': (100, 80, 125),
@@ -29,7 +29,7 @@ def apply_spacing(font):
         regions.Region.append(buildVarRegion(support, tags))
     regions.RegionCount = len(regions.Region)
 
-    values = json.loads(Path(__file__).with_name('clearance.json').read_text())
+    values = json.loads(Path(__file__).with_name(filename).read_text())
     pairs, devices = {}, {}
     for key, row in values.items():
         assert len(row) == len(grid) and min(row) >= 0

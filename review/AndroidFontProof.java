@@ -1,6 +1,7 @@
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.fonts.Font;
 import android.graphics.fonts.FontFamily;
@@ -14,7 +15,7 @@ import java.util.Map;
 /** Render the supplied font off-screen. No Activity, package or system settings required. */
 public final class AndroidFontProof {
     private final Typeface font;
-    private final Bitmap bitmap = Bitmap.createBitmap(1080, 1480, Bitmap.Config.ARGB_8888);
+    private final Bitmap bitmap = Bitmap.createBitmap(1080, 2030, Bitmap.Config.ARGB_8888);
     private final Canvas canvas = new Canvas(bitmap);
 
     private AndroidFontProof(String path) {
@@ -69,6 +70,31 @@ public final class AndroidFontProof {
         System.out.println("Grade " + low + " " + high + ", width " + narrow + " " + wide);
         if (low != high || narrow >= wide) throw new AssertionError("Unexpected axis metrics");
         line(text, 1410, 54, "'wdth' 125");
+
+        Paint caps = face(58, "'wght' 540", "'smcp' 1");
+        String typed = "office file waffle off flow";
+        String pasted = "oﬃce ﬁle waﬄe oﬀ ﬂow";
+        if (caps.measureText(typed) != caps.measureText(pasted)) throw new AssertionError("small caps");
+        canvas.drawText(typed, 56, 1510, caps);
+        canvas.drawText(pasted, 56, 1580, caps);
+        line("«loď»  «cieľ»  [Î]   “idő”", 1680, 72, "'wght' 780");
+        canvas.drawText("puffy  taffy  fluffy", 56, 1780, face(76, dense, null));
+        Paint ids = face(66, "'wght' 550", "'zero' 1, 'ss01' 1, 'tnum' 1");
+        canvas.drawText("Il1   O0   01:10   19:40", 56, 1870, ids);
+        if (ids.measureText("01:10") != ids.measureText("19:40")) throw new AssertionError("tabular");
+        String accented = "Ắ Ẵ Ể Ễ Ổ Ỗ H́";
+        Paint accents = face(64, "'wght' 900, 'opsz' 8, 'GRAD' 75", null);
+        Rect bounds = new Rect();
+        accents.getTextBounds(accented, 0, accented.length(), bounds);
+        Paint.FontMetricsInt metrics = accents.getFontMetricsInt();
+        System.out.println("Mark ink " + bounds + " vs " + metrics);
+        if (bounds.top < metrics.top || bounds.bottom > metrics.bottom)
+            throw new AssertionError("Accent outside padded line");
+        canvas.drawText(accented + " ĵ̣ q̣", 56, 1970, accents);
+        for (int size = 10; size <= 16; size += 2) {
+            Paint p = face(size, "'wght' 550, 'opsz' " + size, null);
+            canvas.drawText("Good morning   Bluetooth   09:46   69%", 710, 1920 + (size-10)*14, p);
+        }
     }
 
     public static void main(String[] args) throws Exception {

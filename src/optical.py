@@ -68,6 +68,7 @@ def captions(font):
 # elsewhere on the arc can push these controls past the tangent point.
 # A negative index means the preceding knot, positive the following one.
 HANDLES = {
+    'uni2DE5': [19], 'uni1D9D': [-15], 'uni1DE3': [11], 'uni1EFD': [26],
     'uni0363': [-23], 'uni1DD6': [-23], 'uni1DF2': [-23],
     'uni1D94': [33], 'uni025C': [19], 'uni025D': [19], 'uni046F': [26],
     'uni0505': [11], 'uni0507': [11], 'uniA685': [19], 'uni2091': [40],
@@ -149,3 +150,22 @@ def tabular(font):
                 v.coordinates[0] = x + round(dx/2), y
                 v.coordinates[-3] = advance
             yield name
+
+
+def caption_counters(font):
+    # Keep the outside silhouette fixed. Scale the counters in upright
+    # coordinates, fade out towards Hairline and shear the vertical deltas.
+    spans = {'o': (18, 36), 'g': (58, 74), 'six': (0, 13), 'nine': (0, 13),
+             **{letter: (45, 61) for letter in 'bdpq'}}
+    for name, (start, end) in spans.items():
+        gl = font['glyf'][name]
+        assert end-1 in gl.endPtsOfContours and (not start or start-1 in gl.endPtsOfContours)
+        pts = gl.coordinates[start:end]
+        cx, cy = [(min(a)+max(a))/2 for a in zip(*pts)]
+        for w, factor in ((-1,-1), (0,1), (1,0.5)):
+            moves = {j: ((x-cx)*.04*factor, (y-cy)*.029*factor)
+                     for j,(x,y) in enumerate(pts,start)}
+            add(font, name, moves, opsz=-1, wght=w)
+            add(font, name, {j:(SLOPE*dy, 0) for j,(_,dy) in moves.items()},
+                opsz=-1, wght=w, ital=1)
+        yield name

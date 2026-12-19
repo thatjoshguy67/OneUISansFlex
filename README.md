@@ -1,21 +1,24 @@
 # One UI Sans Flex
 
-By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.113** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.114** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
 Download [One UI Sans Flex.html](One%20UI%20Sans%20Flex.html) and open the file in a browser. The fonts are embedded, so it works offline. Edit the specimen, move the six sliders and use **Save HTML** to keep a copy with your settings.
 
 - [Desktop TTF](fonts/OneUISansFlex-VF.ttf) or [ZIP archive](fonts/OneUISansFlex-VF-desktop.zip) of the same font
-- [Variable WOFF2](fonts/OneUISansFlex-VF.woff2) for the web
+- [Full variable WOFF2](fonts/OneUISansFlex-VF.woff2) for multilingual pages
+- [Latin variable WOFF2](fonts/OneUISansFlex-Latin.woff2) for Latin interfaces, including Vietnamese
 - [Compact offline specimen](Private%20specimen.html) for the optical spacing and light nine presets
 - [Glyph review](review/review.csv) with the original test settings and decisions for all 186 flagged glyphs
 
-The playground opens on **ffȉ ffǐ ffĭ ffĩ ffī** at regular weight beside 1.111. Select **OpenType** and **Try sample** to experiment with tabular or proportional spacing, old-style or lining figures, small caps, fractions and ligatures. **Copy CSS** and **Save HTML** include these settings.
+The playground opens on **ffȉ ffǐ ffĭ ffĩ ffī** at regular weight beside 1.111. Select **OpenType** and **Try sample** to experiment with tabular or proportional spacing, old-style or lining figures, small caps, fractions and ligatures. Enable **Slashed zero** or **Distinct I, l, 1** to try the optional forms. **Copy CSS** and **Save HTML** include these settings.
 
 **Interface preview** shows the same design on a clock, a notification and a settings list. With **Auto** enabled, each element uses the optical size appropriate to its own text size. **Play presets** cycles through the designs. Pause it or move a slider to take over. Transitions respect the system setting for reduced motion.
 
 ## Changes
+
+Version 1.114 makes typed and pasted f ligatures match in small caps. It adjusts spacing in words such as «loď», «cieľ» and puffy, corrects accent placement on H and j variants, and gives stacked accents more room. It refines four rounded curves and opens the counters of b, d, g, o, p, q, 6 and 9 below optical size 18. The original 3,442 default outlines remain unchanged. The 12 new glyphs are optional. See the [1.114 review](review/flex-1.114.md) for measurements and limitations.
 
 Version 1.113 opens selected letters, small caps and numeral counters at caption sizes. It smooths rounded joins in phonetic letters, Cyrillic, combining marks and symbols. Tabular 3 and 4 now keep the same width as the other digits at display sizes, including old-style figures. All 3,442 default outlines match 1.111.
 
@@ -63,6 +66,17 @@ Grade changes stroke weight while preserving advance widths. Italic keeps straig
 }
 ```
 
+For a Latin-only page, replace the source URL with `./fonts/OneUISansFlex-Latin.woff2`. Use the full file when Greek, Cyrillic or other characters outside the subset are needed. Both versions support all six axes.
+
+For clocks or codes, enable a slashed zero with `zero` and more distinct I, l and 1 forms with `ss01`. Both are off by default. The alternate I and l take more space. Use tabular figures to keep numeric columns aligned.
+
+```css
+.identifier {
+  font-family: "One UI Sans Flex", sans-serif;
+  font-feature-settings: "zero" 1, "ss01" 1, "tnum" 1;
+}
+```
+
 ## Verify or rebuild
 
 Use a recent Python 3 environment. The verification script works with the checked-in files alone.
@@ -81,7 +95,7 @@ A rebuild requires a separate copy of the original One UI Sans APP VF 1.000. The
 .venv/bin/python build.py "/path/to/Variable One UI Sans.ttf"
 ```
 
-The build recreates the earlier Lab versions in `src/` as intermediate files. It applies the glyph corrections, exports both Flex fonts, packages the desktop ZIP and both offline specimens and runs verification. The original input and intermediate fonts are excluded from Git.
+The build recreates the earlier Lab versions in `src/` as intermediate files. It applies the glyph corrections, exports the TTF and both web fonts, packages the desktop ZIP and both offline specimens and runs verification. The original input and intermediate fonts are excluded from Git.
 
 ## Attribution
 

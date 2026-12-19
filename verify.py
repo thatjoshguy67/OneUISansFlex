@@ -2,6 +2,8 @@
 import base64
 import csv
 from io import BytesIO
+from unicodedata import normalize
+from fontTools.varLib.iup import iup_delta
 from itertools import product
 from cmath import phase
 from math import ceil, radians, tan
@@ -25,8 +27,8 @@ axes={'wght':(100,400,900),'wdth':(80,100,125),'GRAD':(-75,0,75),
       'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
 for font in (ttf,web):
     assert font['name'].getDebugName(1)=='One UI Sans Flex'
-    assert font['name'].getDebugName(5)=='Version 1.113'
-    assert round(font['head'].fontRevision, 3) == 1.113
+    assert font['name'].getDebugName(5)=='Version 1.114'
+    assert round(font['head'].fontRevision, 3) == 1.114
     for index in (1, 4, 16):
         assert font['name'].getDebugName(index) == 'One UI Sans Flex'
     assert font['name'].getDebugName(9) == 'Josh Skinner'
@@ -34,7 +36,7 @@ for font in (ttf,web):
     assert 'Samsung' in font['name'].getDebugName(0)
     assert font['name'].getDebugName(12) is None
     assert font['name'].getDebugName(6)=='OneUISansFlex-Regular'
-    assert len(font.getGlyphOrder())==3442
+    assert len(font.getGlyphOrder())==3454
     for name in font.getGlyphOrder():
         gl = font['glyf'][name]
         if gl.numberOfContours > 0:
@@ -45,6 +47,7 @@ assert ttf.getBestCmap()==web.getBestCmap()
 for tag in ('gvar','fvar','avar','hmtx','HVAR','GPOS','GSUB','GDEF','STAT','name'):
     assert ttf.getTableData(tag)==web.getTableData(tag),tag
 def hbfont(font):
+    font.recalcBBoxes = False
     font.flavor=None
     data=BytesIO()
     font.save(data)
@@ -56,7 +59,7 @@ def outline(font,gid):
 desktop,browser=map(hbfont,(ttf,web))
 for values in [(400,100,0,0,0,18),(900,114,15,0,58,144),(900,80,75,1,100,8),(100,125,-75,1,100,144),(700,125,37.5,1,75,32)]:
     for font in (desktop,browser):font.set_variations(dict(zip(axes,values)))
-    for gid in range(3442):
+    for gid in range(len(ttf.getGlyphOrder())):
         assert outline(desktop,gid)==outline(browser,gid),(gid,values)
 # Full-size and fraction digits have separate outlines. At full roundness
 # both sides meet at one point. Curved strokes finish in a semicircle.
@@ -237,16 +240,23 @@ for wdth in (80,100,125):
             return max(x)-min(x),max(y)-min(y)
         for before,after in zip(span(old),span(new)):
             assert after == before, (gid,loc)
-assert previous.getTableData('hmtx') == ttf.getTableData('hmtx')
-for name in ttf.getGlyphOrder():
+assert len(previous.getGlyphOrder()) == 3442
+for name in previous.getGlyphOrder():
+    assert previous['hmtx'][name] == ttf['hmtx'][name]
     if name in ('glyph00048','glyph00049','glyph03287','glyph03288'):
         continue
     assert previous['HVAR'].table.AdvWidthMap.mapping[name] == ttf['HVAR'].table.AdvWidthMap.mapping[name]
-for gid in (139,81,173,142,153,167):
+def expanded(font, name):
+    points, controls = font['glyf']._getCoordinatesAndControls(name, font['hmtx'].metrics)
+    return [(v.axes, iup_delta(v.coordinates,points,controls.endPts))
+            for v in font['gvar'].variations[name]]
+
+
+for gid in (139,81,142,153,167):
     name = ttf.getGlyphName(gid)
-    assert previous['gvar'].variations[name] == ttf['gvar'].variations[name]
-for name in ('f','i','l','O','o','U','n','nine','uniAB44'):
-    assert previous['gvar'].variations[name] == ttf['gvar'].variations[name]
+    assert expanded(previous,name) == expanded(ttf,name)
+for name in ('f','i','l','O','U','n','uniAB44'):
+    assert expanded(previous,name) == expanded(ttf,name)
 
 # The 1.112 spacing pass changes GPOS, never the glyph advances.
 # Test intermediate light weights where endpoint-only proofs miss contact.
@@ -278,7 +288,7 @@ for values in [(400,100,0,0,0,18),(200,100,75,0,0,60),(200,125,75,1,0,144),
 # compare with the 1.111 reference and check the terminal and counters.
 old = hbfont(previous)
 desktop.set_variations(dict(zip(axes, (400,100,0,0,0,18))))
-for gid in range(len(ttf.getGlyphOrder())):
+for gid in range(len(previous.getGlyphOrder())):
     assert outline(old, gid) == outline(desktop, gid), gid
 for size in (8, 12, 16, 18, 144):
     loc = dict(wght=900,wdth=80,GRAD=75,opsz=size)
@@ -300,9 +310,112 @@ for wdth in (80, 90, 100, 112, 125):
         a,b,c = [complex(x-y*tan(radians(11)),y) for x,y in p[j-1:j+2]]
         assert abs(phase((c-b)/(b-a))) < radians(22), (gid,wdth)
 
+# Revisit the four most acute italic turns found in the 1.113 sweep.
+for gid, knot, grade, size in [(2045,20,-75,18), (994,14,75,18),
+                               (2804,12,0,18), (1277,27,0,144)]:
+    loc = dict(wght=900,GRAD=grade,ital=1,ROND=100,opsz=size)
+    pts = coords(ttf.getGlyphSet(location=loc),gid)
+    a,b,c = [complex(x-y*tan(radians(11)),y) for x,y in pts[knot-1:knot+2]]
+    assert abs(phase((c-b)/(b-a))) < radians(8), gid
+
+# 1.114, including the optional Latin export. Subsetting renumbers glyphs,
+# so compare positioned outlines, not glyph IDs, between builds.
+latin_path = root/'fonts/OneUISansFlex-Latin.woff2'
+latin = TTFont(latin_path)
+assert latin_path.stat().st_size < stem.with_suffix('.woff2').stat().st_size / 2
+assert latin['name'].getDebugName(9) == 'Josh Skinner'
+assert latin['name'].getDebugName(5) == 'Version 1.114'
+assert latin.getBestCmap().keys() < ttf.getBestCmap().keys()
+assert latin.getTableData('fvar') == ttf.getTableData('fvar')
+small = hbfont(latin)
+
+
+def positioned(font, text, **features):
+    buf = hb.Buffer()
+    buf.add_str(text)
+    buf.guess_segment_properties()
+    hb.shape(font, buf, features)
+    result = []
+    for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
+        assert info.codepoint, text
+        result.append((outline(font,info.codepoint),pos.x_advance,pos.x_offset,pos.y_offset))
+    return result
+
+
+for font in (ttf, web, latin):
+    os2 = font['OS/2']
+    assert os2.fsSelection & 128
+    assert (os2.usWinAscent,os2.usWinDescent) == (1248,488)
+    assert (font['head'].yMax,font['head'].yMin) == (1101,-333)
+    assert (os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap) == (1024,-312,0)
+    assert (font['hhea'].ascent,font['hhea'].descent,font['hhea'].lineGap) == (1024,-312,0)
+
+locations = [(400,100,0,0,0,18), (700,100,0,0,0,18), (900,80,75,1,0,144),
+             (675,96.5,28,.6,37,11.3), (900,80,75,1,100,8), (100,125,-75,1,100,144),
+             (900,125,75,1,0,144), (900,100,75,0,0,18)]
+for values in locations:
+    loc = dict(zip(axes, values))
+    for font in (desktop, browser, small):
+        font.set_variations(loc)
+        for text, pasted in [('office','oﬃce'),('file','ﬁle'),('flow','ﬂow'),
+                             ('waffle','waﬄe'),('off','oﬀ')]:
+            for liga in (False,True):
+                a = positioned(font,text,smcp=True,liga=liga)
+                assert a == positioned(font,pasted,smcp=True,liga=liga), (text,values)
+                assert len(a) == len(text)
+        # Compare nominal advances independently of the base one's
+        # pair kerning, which is inappropriate for the wider foot.
+        for style in ({}, {'onum':True}, {'smcp':True}, {'tnum':True}, {'tnum':True,'onum':True}):
+            original = shape(font,'01',kern=False,**style)
+            modified = shape(font,'01',kern=False,ss01=True,zero=True,**style)
+            assert all(a != b and a[1:] == b[1:] for a,b in zip(original,modified))
+        assert all(a != b for a,b in zip(shape(font,'Il'), shape(font,'Il',ss01=True)))
+        for oldstyle in (False, True):
+            widths = {sum(a for _,a,_ in shape(font, time, tnum=True, onum=oldstyle,
+                      ss01=True, zero=True)) for time in ('00:00','11:11','09:41','23:58')}
+            assert len(widths) == 1
+        for pair in ('ď»','ľ»','[Î','Î]','ő”','ffy','ffv','fff','Ľv','QÆ','iï'):
+            assert clearance(font,pair) > 2, (pair,values)
+        assert shape(font,'H́')[-1][2] > 0
+        for letter in 'ĵȷj':
+            assert shape(font,letter+'̣')[-1][2] < -150
+        for base, marks in product('aeiouyAEIOUYnNxXqQgGhHjJ',
+                ['́','̀','̃','̂','̈','̣','̄','̌','̉','̂́','̆́','̣̂','̣́','̄́','̈̀','́̂']):
+            text = base + marks
+            sequence = shape(font,text)
+            assert sequence == shape(font,normalize('NFC',text))
+            for gid,_,dy in sequence:
+                assert gid, text
+                box = font.get_glyph_extents(gid)
+                assert box.y_bearing+dy <= ttf['OS/2'].usWinAscent, (text,values)
+                assert box.y_bearing+box.height+dy >= -ttf['OS/2'].usWinDescent, (text,values)
+    for text, features in [('«loď» «cieľ» [Î] “idő” puffy taffy',{}), ('H́ ĵ̣ Ắ Ẵ Ể Ễ Ổ Ỗ',{}),
+                           ('Il1 O0 01:10',dict(zero=True,ss01=True,tnum=True)),
+                           ('Office oﬃce 3/16',dict(smcp=True,frac=True))]:
+        assert positioned(small,text,**features) == positioned(desktop,text,**features), (text,values)
+    for text in ('Ελληνικά ΐϋ ΰλ', 'Перевірка системи', 'Съешь ещё этих мягких булок'):
+        assert positioned(browser,text) == positioned(desktop,text)
+    for grade in (-75,0,75):
+        desktop.set_variations(dict(loc,GRAD=grade))
+        widths = [adv for _,adv,_ in shape(desktop,'Il1 0 «loď» “idő” puffy [Î]',ss01=True,zero=True)]
+        if grade == -75:
+            baseline = widths
+        assert widths == baseline
+
+for size in (10,12,14,16,18):
+    loc = dict(opsz=size,wght=550)
+    glyphsets = [font.getGlyphSet(location=loc) for font in (previous,ttf)]
+    for name,start,end in [('o',18,36),('g',58,74),('six',0,13),('nine',0,13),
+                           *((n,45,61) for n in 'bdpq')]:
+        spans = []
+        for gs in glyphsets:
+            points = gs[name]._getGlyphAndOffset()[0].coordinates
+            spans.append(max(x for x,y in points[start:end])-min(x for x,y in points[start:end]))
+        assert (spans[1] > spans[0] if size < 18 else spans[1] == spans[0]), (name,size)
+
 for page in (html, proof):
     assert '<meta name="author" content="Josh Skinner">' in page
-for control in ('figures','styleFigures','fractions','smallCaps','ligatures','motion','interface'):
+for control in ('zero','ss01','figures','styleFigures','fractions','smallCaps','ligatures','motion','interface'):
     assert f'id="{control}"' in html
 assert 'id="caps"' in html and 'Previous · 1.111' in html
 assert base64.b64decode(embedded[0]) == current
@@ -311,4 +424,4 @@ with (root/'review/review.csv').open() as handle:
     review=list(csv.DictReader(handle))
 assert len({row['ID'] for row in review})==len(review)==186
 assert sum(row['Action']=='Kept' for row in review)==31
-print('Verified both fonts, all 3,442 glyphs at five settings, six axes, K joins, rounded tips, counters, overlap flags, ligature parity, grade, kerning, case, embedded WOFF2 and review records.')
+print('Verified desktop and full web fonts, Latin subset, mark stacks, alternates, all 3,454 glyphs at five settings, six axes, K joins, rounded tips, counters, overlap flags, ligature parity, grade, kerning, case, embedded WOFF2 and review records.')

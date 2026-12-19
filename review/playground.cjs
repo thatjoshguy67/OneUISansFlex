@@ -26,17 +26,34 @@ async function check(engine) {
       await (await download).saveAs(file);
     }
     await load(join(__dirname, '..', 'One UI Sans Flex.html'));
+    const latin = await readFile(join(__dirname, '../fonts/OneUISansFlex-Latin.woff2'));
+    await page.evaluate(async data => {
+      const face = new FontFace('FlexLatin', 'url(data:font/woff2;base64,' + data + ')');
+      await face.load();
+      document.fonts.add(face);
+      const sample = document.createElement('span');
+      sample.style.cssText = 'font:48px FlexLatin;white-space:nowrap;position:absolute';
+      document.body.append(sample);
+      function width(text, features) {
+        sample.textContent = text;
+        sample.style.fontFeatureSettings = features;
+        return sample.getBoundingClientRect().width;
+      }
+      if (width('office', '"smcp"') !== width('oﬃce', '"smcp"')) throw Error('Small caps');
+      if (width('IlIl', '"ss01"') <= width('IlIl', 'normal')) throw Error('Distinct letters');
+      sample.remove();
+    }, latin.toString('base64'));
     await page.click('#featuresToggle');
     await page.click('#featureSample');
     await page.selectOption('#figures', 'tnum');
     await page.selectOption('#styleFigures', 'onum');
-    for (const id of ['smallCaps', 'fractions', 'ligatures', 'caps']) await page.click('#' + id);
+    for (const id of ['smallCaps', 'fractions', 'ligatures', 'zero', 'ss01', 'caps']) await page.click('#' + id);
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
       value: { writeText: text => { window.cssCopied = text; } }
     }));
     await page.click('#copy');
     const css = await page.evaluate(() => window.cssCopied);
-    for (const feature of ['tnum', 'onum', 'smcp', 'case', 'frac', 'liga']) {
+    for (const feature of ['tnum', 'onum', 'smcp', 'case', 'zero', 'ss01', 'frac', 'liga']) {
       assert(css.includes("'" + feature + "' " + (feature === 'liga' ? 0 : 1)));
     }
     await page.click('#auto');
@@ -49,7 +66,7 @@ async function check(engine) {
     assert.equal(await page.innerText('#specimen'), 'Office 3/4 · Αθήνα · їі');
     assert.equal(await page.inputValue('#figures'), 'tnum');
     assert.equal(await page.inputValue('#styleFigures'), 'onum');
-    for (const key of ['smallCaps', 'fractions', 'ligatures', 'caps', 'auto']) {
+    for (const key of ['smallCaps', 'fractions', 'ligatures', 'zero', 'ss01', 'caps', 'auto']) {
       assert.equal(await page.getAttribute('#' + key, 'aria-pressed'), String(key !== 'ligatures'));
     }
     await page.click('#motion');

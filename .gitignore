@@ -8,6 +8,7 @@ __pycache__/
 *.woff
 !fonts/OneUISansFlex-VF.ttf
 !fonts/OneUISansFlex-VF.woff2
+!fonts/OneUISansFlex-Latin.woff2
 src/**/changed.json
 src/**/metadata.json
 src/**/active.txt
