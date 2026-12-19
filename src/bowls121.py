@@ -66,13 +66,18 @@ def black(caption, rounded, name):
     row[21] = (x-1, y)
     row[22] = (x-1, round(y*.7))
     row[23] = (x, 0)
-    # Join the spine to the shoulder with a fillet. Points 29–32 share
-    # a horizontal tangent at the base of the turn.
+    # Carry the regular drawing's steep tangent into the narrow bowl.
+    # Its three shoulder controls sit at roughly 2/3, 2/9 and zero
+    # of the depth below the crest. Keep the return tight at the spine.
     for i, (u, v) in enumerate([
-        (0, 3), (0, 0), (0, 10), (-5, 9), (-5, 3), (-3, -1), (2, -1),
-        (6, -1), (11, -1), (12, 3), (15, 7), (18, 7),
-        (3, -3), (-13, 1), (-6, 0), (-6, 0), (-4, 0)], 24):
+        (0, 4), (0, 1), (0, -22), (-5, -23), (-5, -31), (-3, -33),
+        (-1, -33), (-1, -33), (2, -33), (3, -31), (4, -25), (-1, -17),
+        (-10, -9), (-12, 1), (2, 0), (2, 0), (5, 0)], 24):
         row[i] = (x+u if i <= 35 else round(x*.5)+u, v)
+    if not rounded:
+        # Resolve overlapping knots on the square master at Black.
+        row[30] = (x-3, -33)
+        row[31] = (x+1, -33)
     row[41] = (-2, 1)
     row[42] = (0, 3)
     row[43] = (0, -12)

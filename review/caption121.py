@@ -1,6 +1,6 @@
 """Regression checks for the condensed caption drawings in 1.121."""
 from itertools import product
-from math import radians, tan
+from math import atan2, radians, tan
 
 from src.narrow import NINE
 
@@ -15,7 +15,17 @@ def check_black_bowls(gs, loc):
         sides = (p[1][1] - p[0][1], p[9][1] - p[10][1])
         assert all(0 <= h <= 10 for h in sides), (name, loc, sides)
         assert all(p[i][0] <= p[i+1][0] for i in range(27, 35)), (name, loc)
+        # Like the regular 6 and 9, the shoulder leaves the spine almost
+        # vertically and rolls into the crest. A flat ledge or a diagonal
+        # hook can pass all six thickness tests below.
+        assert 4 <= p[34][0] - p[27][0] <= 9, (name, loc)
         assert p[27][1] - p[30][1] >= 9 and p[34][1] - p[31][1] >= 7, (name, loc)
+        if loc['ROND'] == 100 and loc['GRAD'] == 75:
+            assert p[30] == p[31], (name, loc, p[30], p[31])
+        angles = [atan2(p[i+1][1] - p[i][1], p[i+1][0] - p[i][0]) for i in range(33, 38)]
+        assert abs(angles[0] - angles[1]) < radians(10), (name, loc, angles)
+        assert angles[1] > radians(74), (name, loc, angles)
+        assert all(a > b for a, b in zip(angles[1:], angles[2:])), (name, loc, angles)
         for start in (18, 29):
             ys = [y for x, y in p[start:start+4]]
             assert max(ys) - min(ys) <= 1, (name, loc, ys)
