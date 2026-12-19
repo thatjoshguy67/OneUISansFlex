@@ -245,7 +245,7 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
  </div>
  <div class="types">
   <div class="reference"><div class="switch" role="group" aria-label="Compare against"><button data-value="old" title="Version 1.111">Previous · 1.111</button><button data-value="original" title="Original One UI Sans proportions at the current weight">Original proportions</button></div><div id="reference" class="text" dir="auto"></div></div>
-  <div class="live"><p class="caption">Revised · 1.119</p><div class="text" id="specimen" dir="auto" role="textbox" aria-multiline="true" aria-label="Editable specimen text" contenteditable="plaintext-only" spellcheck="false" autocorrect="off">ffȉ ffǐ ffĭ ffĩ ffī</div></div>
+  <div class="live"><p class="caption">Revised · 1.120</p><div class="text" id="specimen" dir="auto" role="textbox" aria-multiline="true" aria-label="Editable specimen text" contenteditable="plaintext-only" spellcheck="false" autocorrect="off">ffȉ ffǐ ffĭ ffĩ ffī</div></div>
  </div>
  <div class="bottom">
   <div class="samples"><button class="plain" id="prev" aria-label="Previous sample" title="Previous sample"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><span id="counter"></span><button class="plain" id="next" aria-label="Next sample" title="Next sample"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
@@ -289,7 +289,7 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
 </section>
 <section id="atlas">
  <div class="section"><h2>Glyph review</h2><span id="numResults"></span></div>
- <p class="overview">The atlas compares 1.119 with 1.106. The original review changed 155 of 186 flagged glyphs and 34 related forms. Later updates refine digits, K and k, ligatures, punctuation, accented letters and small text.</p>
+ <p class="overview">The atlas compares 1.120 with 1.106. The original review changed 155 of 186 flagged glyphs and 34 related forms. Later updates refine digits, K and k, ligatures, punctuation, accented letters and small text.</p>
  <div class="filters">
  <input type="search" id="findGlyph" aria-label="Find glyphs" placeholder="Letter, name, U+ code or glyph ID">
  <select id="group" aria-label="Glyph filter"><option value="all">All glyphs</option><option value="changed">Revised since 1.106</option><option value="unencoded">No Unicode mapping</option><option value="composite">Composites</option><option value="watch">All 186 reviewed</option><option value="fixed">Revised from review (155)</option><option value="kept">Kept after review (31)</option></select>
@@ -300,7 +300,7 @@ textarea{width:100%;min-height:180px;margin:16px 0;font:14px/1.5 var(--mono);col
  <div class="paging"><button id="backPage">Previous</button><span id="pageLabel"></span><button id="nextPage">Next</button></div>
  <dialog id="zoomGlyph"><div class="zoomTop"><b id="zoomTitle"></b><button id="closeZoom">Close</button></div><div id="zoomArt"></div><p id="note"></p><p id="zoomInfo"></p><div class="paging"><button id="prevZoom">Previous</button><button id="replay" hidden>Show flagged setting</button><button id="nextZoom">Next</button></div></dialog>
 </section>
-<footer><p>One UI Sans Flex 1.119 by Josh Skinner · Unofficial type study based on Samsung’s One UI Sans by Dalton Maag.</p><a id="download" download="OneUISansFlex-VF.woff2">Save variable font (.woff2)</a></footer>
+<footer><p>One UI Sans Flex 1.120 by Josh Skinner · Unofficial type study based on Samsung’s One UI Sans by Dalton Maag.</p><a id="download" download="OneUISansFlex-VF.woff2">Save variable font (.woff2)</a></footer>
 </main>
 <div id="status" role="status"></div>
 <dialog id="cssDialog"><h2>Specimen CSS</h2><textarea readonly aria-label="CSS"></textarea><button class="primary" id="close">Done</button></dialog>
@@ -311,7 +311,7 @@ const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const defaults=[400,100,0,0,0,18];
 const axes=[
  ['Weight','wght',100,900,1,'Hairline','Black','Adjust the weight of each stroke and the spacing.'],
- ['Width','wdth',60,151,1,'Condensed','Expanded','Condensed letters have straight sides. Classic wide restores the original curves at 125.'],
+ ['Width','wdth',60,151,1,'Condensed','Expanded','Condensed bowls keep a short straight side. Classic wide preserves the original curves at 125. Strokes gain weight beyond 125.'],
  ['Grade','GRAD',-75,75,.5,'Lighter','Darker','Adjust stroke thickness without changing advance widths.'],
  ['Italic','ital',0,1,.01,'Upright','Italic','Lean up to 11° with straight ends on f, i and l.'],
  ['Roundness','ROND',0,100,1,'Original','Rounded','Round the stroke ends and adjust the kerning as the corners soften.'],
@@ -489,7 +489,7 @@ showText();
   $('#zoomTitle').textContent=name+' · '+j;
   const art=$('#zoomArt'),replay=$('#replay');
   art.replaceChildren();
-  for(const label of ['Baseline · 1.106','Revised · 1.119']){
+  for(const label of ['Baseline · 1.106','Revised · 1.120']){
    const cell=document.createElement('div'),title=document.createElement('small');
    const source=[35,686,3274,45,3284,149,178,36,687,3275,46,3285][j-3442];
    const original=source!==undefined && label.startsWith('Baseline');

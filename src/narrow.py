@@ -515,15 +515,19 @@ def build():
     restore_wide(font,original)
     del original
 
-    import compact119, figures119, optical119, scripts119
+    import compact119, family120, figures119, optical119, scripts119
     optical119.apply(font)
     figures119.apply(font)
     figures119.fraction_gaps(font)
     scripts119.apply(font)
+    # Measure grade on the same combined rows as the approved width
+    # study. Summing fractional coordinates in a different order can put
+    # a control point on the other side of a rounding boundary.
     compact119.compact(font)
+    family120.apply(font,splits,NINE)
     apply_spacing(font,"spacing119.json",widths=(100,60,125,151))
-    font['head'].fontRevision = 1.119
-    font['name'].setName('Version 1.119',5,3,1,0x409)
+    font['head'].fontRevision = 1.120
+    font['name'].setName('Version 1.120',5,3,1,0x409)
     font.save(ROOT/'OneUISansFlex-VF.ttf')
 
 

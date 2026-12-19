@@ -32,8 +32,8 @@ axes={'wght':(100,400,900),'wdth':(60,100,151),'GRAD':(-75,0,75),
       'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
 for font in (ttf,web):
     assert font['name'].getDebugName(1)=='One UI Sans Flex'
-    assert font['name'].getDebugName(5)=='Version 1.119'
-    assert round(font['head'].fontRevision, 3) == 1.119
+    assert font['name'].getDebugName(5)=='Version 1.120'
+    assert round(font['head'].fontRevision, 3) == 1.120
     for index in (1, 4, 16):
         assert font['name'].getDebugName(index) == 'One UI Sans Flex'
     assert font['name'].getDebugName(9) == 'Josh Skinner'
@@ -352,7 +352,7 @@ def geometry(font, gid):
 for gid in range(len(previous.getGlyphOrder())):
     assert geometry(old,gid) == geometry(desktop,gid), gid
 # Compare all glyphs with the shipped 1.114 normal and wide drawings
-# and 1.119 condensed drawings. Exclude only zero-length split lines.
+# and 1.120 condensed drawings. Exclude only zero-length split lines.
 reference_geometry = {
     (400,100,0,0,0,18): '25bb1cd4df1948f2ac94286e3345dbabd17d5a1873f1e1a3ccc19d1a6f031ca4',
     (900,100,75,1,100,8): '20ca86fbe3eefc95b005eb00a74d3af8c8554fb00f8e63092b63f388e36ee571',
@@ -362,9 +362,9 @@ reference_geometry = {
     (400,125,0,0,0,18): 'ae340f44e58f4b6ca966d690887f793ae38af998a4b3cea36d7257dfb4acdaa6',
     (900,125,75,1,100,8): '59878379acaac169bdf15d3883bdaec05edaf167a5a493aca029769e7923c8b1',
     (100,125,-75,1,100,144): 'a5d08951ae70f4469663a9542b408af60892909aae24b9f6b9255c8ade3b4195',
-    (400,60,0,0,0,18): 'c9e566d3c3f2d957f5b32c6581d0cbd6ca7c032e70a5c7d299045ac88000acd1',
-    (900,60,75,1,100,8): '8a385566599624bcfacede6ba7ea5b92d9902ea3396ead13154a294541bb80c5',
-    (100,80,-75,1,100,144): 'eace7f08fab0be33dc8fb527bd50219df3effa09f5fd889649fa81ebce3295bd',
+    (400,60,0,0,0,18): '3105661c8c516299c59ff70cedce821c1fe1d62511899cbab98533293538d7c5',
+    (900,60,75,1,100,8): '39b7a51951d4af1d011a4c782852d0045297d8f132dcdd6b922d0db135ab9258',
+    (100,80,-75,1,100,144): '664925b62ed012f9695284cb6ebfe5d744546683b4d2b7723967d84085221c14',
 }
 for values, expected in reference_geometry.items():
     desktop.set_variations(dict(zip(axes,values)))
@@ -377,6 +377,18 @@ for values, expected in reference_geometry.items():
             for x,y in args:
                 digest.update(f'{x:g},{y:g}|'.encode())
     assert digest.hexdigest() == expected, values
+
+# The Regular study keeps a short straight section on either side of o.
+# The heavier crown and stem start only beyond the Classic wide master.
+for d,side,inside,crown,stem_width in [
+        (60,60,59,78,76), (62.5,59.875,58.8125,78.125,76.6875),
+        (80,32,31.4,79,81.5), (100,0,0,80,87), (112.5,0,0,80,89),
+        (125,0,0,80,91), (138,0,0,82.5,95), (151,0,0,85,99)]:
+    gs = ttf.getGlyphSet(location=dict(wdth=d))
+    o = gs['o']._getGlyphAndOffset()[0].coordinates
+    for actual,expected in [(o[1][1]-o[0][1],side), (o[20][1]-o[21][1],inside),
+                            (o[5][1]-o[35][1],crown), (o[20][0]-o[1][0],stem_width)]:
+        assert abs(actual-expected) < .1, (d,actual,expected)
 
 # Keep kerning and advances of the original wide specimen, too.
 desktop.set_variations(dict(zip(axes,(400,125,0,0,0,18))))
@@ -436,9 +448,10 @@ for w,expected in ((100,4688),(400,5016),(900,5720)):
     o,e,m,dot,i_stem,plus,eight = [gs[name]._getGlyphAndOffset()[0].coordinates
         for name in ('o','e','m','uni0307','dotlessi','plus','eight')]
     if w >= 400:
-        # The top and bottom of the bowl should stay lighter than its sides.
-        assert o[5][1]-o[35][1] < o[20][0]-o[1][0]
-        assert o[25][1]-o[15][1] < o[10][0]-o[30][0]
+        # The new near-circular turns bring the crown and stem closer to
+        # the same thickness. Measure both sides independently.
+        assert abs((o[5][1]-o[35][1])-(o[20][0]-o[1][0])) <= 2
+        assert abs((o[25][1]-o[15][1])-(o[10][0]-o[30][0])) <= 2
     if w == 900:
         assert e[34][1]-e[22][1] >= 100
         assert min(m[46][0]-m[54][0],m[63][0]-m[71][0]) >= 108
@@ -541,13 +554,13 @@ optical119.check(ttf)
 scripts119.verify(ttf)
 figures119.check(ttf)
 
-# 1.119, including the optional Latin export. Subsetting renumbers glyphs,
+# 1.120, including the optional Latin export. Subsetting renumbers glyphs,
 # so compare positioned outlines, not glyph IDs, between builds.
 latin_path = root/'fonts/OneUISansFlex-Latin.woff2'
 latin = TTFont(latin_path)
 assert latin_path.stat().st_size < stem.with_suffix('.woff2').stat().st_size / 2
 assert latin['name'].getDebugName(9) == 'Josh Skinner'
-assert latin['name'].getDebugName(5) == 'Version 1.119'
+assert latin['name'].getDebugName(5) == 'Version 1.120'
 assert latin.getBestCmap().keys() < ttf.getBestCmap().keys()
 assert latin.getTableData('fvar') == ttf.getTableData('fvar')
 small = hbfont(latin)
