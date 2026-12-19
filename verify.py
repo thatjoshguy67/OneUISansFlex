@@ -1,5 +1,6 @@
 """Check the shipped fonts and the embedded playground without the source."""
 import base64
+import json
 from hashlib import sha256
 from src.turns import quadrants, CUTS
 from src.widths import shoulders, ROUND
@@ -18,6 +19,7 @@ import re
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import RecordingPen
 import uharfbuzz as hb
+from review import figures119, optical119, scripts119
 
 root=Path(__file__).resolve().parent
 stem=root/'fonts/OneUISansFlex-VF'
@@ -30,8 +32,8 @@ axes={'wght':(100,400,900),'wdth':(60,100,151),'GRAD':(-75,0,75),
       'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
 for font in (ttf,web):
     assert font['name'].getDebugName(1)=='One UI Sans Flex'
-    assert font['name'].getDebugName(5)=='Version 1.118'
-    assert round(font['head'].fontRevision, 3) == 1.118
+    assert font['name'].getDebugName(5)=='Version 1.119'
+    assert round(font['head'].fontRevision, 3) == 1.119
     for index in (1, 4, 16):
         assert font['name'].getDebugName(index) == 'One UI Sans Flex'
     assert font['name'].getDebugName(9) == 'Josh Skinner'
@@ -288,15 +290,20 @@ for name in previous.getGlyphOrder():
 
 def expanded(font, name):
     points, controls = font['glyf']._getCoordinatesAndControls(name, font['hmtx'].metrics)
-    result = []
+    # Several corrections may share a region before export. Compare their
+    # combined effect at each point, independent of tuple order and packing.
+    result = {}
     for v in font['gvar'].variations[name]:
         if 'wdth' in v.axes:
             continue
         row = iup_delta(v.coordinates,points,controls.endPts)
         if font is ttf and name in legacy_indices:
             row = [row[i] for i in legacy_indices[name]] + list(row[-4:])
-        result.append((v.axes,list(row)))
-    return result
+        key = frozenset(v.axes.items())
+        if key in result:
+            row = [(x+u,y+v) for (x,y),(u,v) in zip(result[key],row,strict=True)]
+        result[key] = list(row)
+    return {k:r for k,r in result.items() if any(x or y for x,y in r)}
 
 
 for name in ('at','glyph00081','B','M','a','f','i','l','O','U','n','uniAB44'):
@@ -345,7 +352,7 @@ def geometry(font, gid):
 for gid in range(len(previous.getGlyphOrder())):
     assert geometry(old,gid) == geometry(desktop,gid), gid
 # Compare all glyphs with the shipped 1.114 normal and wide drawings
-# and 1.117 condensed drawings. Exclude only zero-length split lines.
+# and 1.119 condensed drawings. Exclude only zero-length split lines.
 reference_geometry = {
     (400,100,0,0,0,18): '25bb1cd4df1948f2ac94286e3345dbabd17d5a1873f1e1a3ccc19d1a6f031ca4',
     (900,100,75,1,100,8): '20ca86fbe3eefc95b005eb00a74d3af8c8554fb00f8e63092b63f388e36ee571',
@@ -355,9 +362,9 @@ reference_geometry = {
     (400,125,0,0,0,18): 'ae340f44e58f4b6ca966d690887f793ae38af998a4b3cea36d7257dfb4acdaa6',
     (900,125,75,1,100,8): '59878379acaac169bdf15d3883bdaec05edaf167a5a493aca029769e7923c8b1',
     (100,125,-75,1,100,144): 'a5d08951ae70f4469663a9542b408af60892909aae24b9f6b9255c8ade3b4195',
-    (400,60,0,0,0,18): '1ec0b3a18d481b0b28096f80237dc8bfaec5635bbe964c03f56d955f7b3991cf',
-    (900,60,75,1,100,8): '4ae88aaf71ec4eb7a6489616ca1e4f0b3ba002185e5293e0889a36145bb9e3f8',
-    (100,80,-75,1,100,144): 'c63c38d94751ece411efe96eeebd41c1962d40b60855968a577b40628053e2df',
+    (400,60,0,0,0,18): 'c9e566d3c3f2d957f5b32c6581d0cbd6ca7c032e70a5c7d299045ac88000acd1',
+    (900,60,75,1,100,8): '8a385566599624bcfacede6ba7ea5b92d9902ea3396ead13154a294541bb80c5',
+    (100,80,-75,1,100,144): 'eace7f08fab0be33dc8fb527bd50219df3effa09f5fd889649fa81ebce3295bd',
 }
 for values, expected in reference_geometry.items():
     desktop.set_variations(dict(zip(axes,values)))
@@ -483,13 +490,64 @@ for gid, knot, grade, size in [(2045,20,-75,18), (994,14,75,18),
     a,b,c = [complex(x-y*tan(radians(11)),y) for x,y in pts[knot-1:knot+2]]
     assert abs(phase((c-b)/(b-a))) < radians(8), gid
 
-# 1.118, including the optional Latin export. Subsetting renumbers glyphs,
+# Exercise every adjusted pair where its correction is largest. The stored
+# grid is grade-independent, so test it with the thickest strokes.
+chars = {g:chr(cp) for cp,g in ttf.getBestCmap().items()}
+spacing_grid = list(product((400,100,900),(100,60,125,151),(0,1),(0,100),(18,8,144)))
+spacing = json.loads((root/'src/spacing119.json').read_text())
+assert len(spacing) == 456
+for names, deltas in spacing.items():
+    assert len(deltas) == len(spacing_grid)
+    w,d,it,r,o = spacing_grid[deltas.index(max(deltas))]
+    desktop.set_variations(dict(wght=w,wdth=d,ital=it,ROND=r,opsz=o,GRAD=75))
+    pair = ''.join(chars[name] for name in names.split())
+    assert [ttf.getGlyphName(i) for i,_,_ in shape(desktop,pair)] == names.split(), pair
+    assert clearance(desktop,pair) > 4, pair
+
+# Probe spacing between the masters as well as at extreme settings.
+# In particular the thin italic macron can enter the caron at weight 250.
+for values in [(250,125,75,1,50,144),(900,60,75,1,100,8),(900,100,75,1,0,144),
+               (700,70,75,.5,50,14),(550,112,75,.5,0,72),(800,138,75,1,50,144),
+               (900,151,75,1,0,144)]:
+    pairs = 'īŤ îŦ Pï Yè дЛ ъЛ Тё Гё їТ ϊΤ σΎ (¥ 7¥ €3'.split()
+    desktop.set_variations(dict(zip(axes,values)))
+    for pair in pairs:
+        assert clearance(desktop,pair) > 3, (pair,values)
+    advances = [shape(desktop,pair) for pair in pairs]
+    for grade in (-75,0):
+        desktop.set_variations(dict(zip(axes,values),GRAD=grade))
+        assert advances == [shape(desktop,pair) for pair in pairs], values
+
+# Keep numerators, slash and denominators separated in dense UI text.
+# Evaluate the component offsets as well as each outline at the same height.
+for width, italic, size in product((60,62.5,80), (0,.5,1), (8,18,144)):
+    loc = dict(wght=900, wdth=width, GRAD=75, ital=italic, opsz=size, ROND=0)
+    desktop.set_variations(loc)
+    gs = ttf.getGlyphSet(location=loc)
+    for char in '¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞':
+        name = ttf.getBestCmap()[ord(char)]
+        gl = gs[name]._getGlyphAndOffset()[0]
+        profiles = []
+        for component in sorted(gl.components, key=lambda c:c.x):
+            pen = Profile()
+            desktop.draw_glyph_with_pen(ttf.getGlyphID(component.glyphName),pen)
+            profiles.append({round(row + component.y): [x + component.x for x in xs]
+                             for row,xs in pen.rows.items()})
+        for a,b in zip(profiles,profiles[1:]):
+            gap = min(min(b[y])-max(a[y]) for y in a.keys() & b.keys())
+            assert gap > 8, (char,loc,gap)
+
+optical119.check(ttf)
+scripts119.verify(ttf)
+figures119.check(ttf)
+
+# 1.119, including the optional Latin export. Subsetting renumbers glyphs,
 # so compare positioned outlines, not glyph IDs, between builds.
 latin_path = root/'fonts/OneUISansFlex-Latin.woff2'
 latin = TTFont(latin_path)
 assert latin_path.stat().st_size < stem.with_suffix('.woff2').stat().st_size / 2
 assert latin['name'].getDebugName(9) == 'Josh Skinner'
-assert latin['name'].getDebugName(5) == 'Version 1.118'
+assert latin['name'].getDebugName(5) == 'Version 1.119'
 assert latin.getBestCmap().keys() < ttf.getBestCmap().keys()
 assert latin.getTableData('fvar') == ttf.getTableData('fvar')
 small = hbfont(latin)
@@ -525,7 +583,7 @@ for font in (desktop,browser,small):
             assert positioned(font,'Followers +68 acges 23569 Eight Thousand, Ninety') == expected
 
 locations = [(900,60,75,1,100,8),(100,151,-75,1,100,144),(200,69,0,0,0,18),(400,100,0,0,0,18), (700,100,0,0,0,18), (900,80,75,1,0,144),
-             (675,96.5,28,.6,37,11.3), (900,80,75,1,100,8), (100,125,-75,1,100,144),
+             (800,138,75,.5,50,12), (675,96.5,28,.6,37,11.3), (900,80,75,1,100,8), (100,125,-75,1,100,144),
              (900,125,75,1,0,144), (900,100,75,0,0,18)]
 for values in locations:
     loc = dict(zip(axes, values))
@@ -565,7 +623,9 @@ for values in locations:
                 assert box.y_bearing+box.height+dy >= -ttf['OS/2'].usWinDescent, (text,values)
     for text, features in [('«loď» «cieľ» [Î] “idő” puffy taffy',{}), ('H́ ĵ̣ Ắ Ẵ Ể Ễ Ổ Ỗ',{}),
                            ('Il1 O0 01:10',dict(zero=True,ss01=True,tnum=True)),
-                           ('Office oﬃce 3/16',dict(smcp=True,frac=True))]:
+                           ('Office oﬃce 3/16',dict(smcp=True,frac=True)),
+                           ('⅐ ⅖ ⅔ ½ 3/16 x² H₂O',dict(frac=True)),
+                           ('īŤ îŦ Pï Yè (¥ 7¥ €3',{})]:
         assert positioned(small,text,**features) == positioned(desktop,text,**features), (text,values)
     for text in ('Ελληνικά ΐϋ ΰλ', 'Перевірка системи', 'Съешь ещё этих мягких булок'):
         assert positioned(browser,text) == positioned(desktop,text)
@@ -598,4 +658,4 @@ with (root/'review/review.csv').open() as handle:
     review=list(csv.DictReader(handle))
 assert len({row['ID'] for row in review})==len(review)==186
 assert sum(row['Action']=='Kept' for row in review)==31
-print('Verified desktop and full web fonts, Latin subset, mark stacks, alternates, all 3,454 glyphs at seven settings, six axes, K joins, rounded tips, counters, overlap flags, ligature parity, grade, kerning, case, embedded WOFF2 and review records.')
+print('Verified desktop and full web fonts, Latin subset, mark stacks, alternates, all 3,454 glyphs at seven settings, six axes, K joins, rounded tips, counters, overlap flags, ligature parity, grade, kerning, caption stems, Greek and Cyrillic turns, reduced figures, case, embedded WOFF2 and review records.')

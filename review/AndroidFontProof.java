@@ -15,7 +15,7 @@ import java.util.Map;
 /** Render the supplied font off-screen. No Activity, package or system settings required. */
 public final class AndroidFontProof {
     private final Typeface font;
-    private final Bitmap bitmap = Bitmap.createBitmap(1080, 2030, Bitmap.Config.ARGB_8888);
+    private final Bitmap bitmap = Bitmap.createBitmap(1080, 2640, Bitmap.Config.ARGB_8888);
     private final Canvas canvas = new Canvas(bitmap);
 
     private AndroidFontProof(String path) {
@@ -38,6 +38,30 @@ public final class AndroidFontProof {
         Paint paint = face(px, axes, null);
         if (paint.measureText(text) > bitmap.getWidth() - 112) throw new AssertionError(text);
         canvas.drawText(text, 56, baseline, paint);
+    }
+
+    private void checkWidths() {
+        float previous = 0;
+        for (int width : new int[]{60, 80, 100, 125, 151}) {
+            String axes = "'wdth' " + width + ", 'wght' 650, 'opsz' 12, 'ROND' 50";
+            String sample = "Followers +68   Тё дЛ  ϊΤ";
+            float low = face(54, axes + ", 'GRAD' -75", null).measureText(sample);
+            float high = face(54, axes + ", 'GRAD' 75", null).measureText(sample);
+            System.out.println("Width " + width + " grade extremes " + low + " " + high);
+            if (low != high || low <= previous) throw new AssertionError(axes);
+            previous = low;
+            for (int old = 0; old < 2; old++) {
+                Paint paint = face(54, axes, "'tnum' 1, 'onum' " + old);
+                if (paint.measureText("11:11") != paint.measureText("20:48"))
+                    throw new AssertionError("Tabular time " + axes);
+            }
+        }
+        for (String sample : new String[]{"½", "3/16", "²", "₂"}) {
+            float classic = face(96, "'wdth' 125", "'frac' 1").measureText(sample);
+            float expanded = face(96, "'wdth' 151", "'frac' 1").measureText(sample);
+            System.out.println(sample + " wide " + classic + " expanded " + expanded);
+            if (classic >= expanded) throw new AssertionError(sample);
+        }
     }
 
     private void render() {
@@ -95,6 +119,16 @@ public final class AndroidFontProof {
             Paint p = face(size, "'wght' 550, 'opsz' " + size, null);
             canvas.drawText("Good morning   Bluetooth   09:46   69%", 710, 1920 + (size-10)*14, p);
         }
+        line("Followers +68    acges 23569", 2120, 82, "'wdth' 60, 'wght' 400, 'opsz' 8");
+        for (int size = 10; size <= 16; size += 2) {
+            String axes = "'wdth' 60, 'wght' 650, 'opsz' " + size;
+            line("Notification   file   Il1   ace   09:46    Αναζήτηση    Система    Перевірка",
+                    2155 + (size - 10) * 13, size, axes);
+        }
+        line("Θα ρσ φθ   Ф б в ю Л   Тё дЛ", 2330, 80, dense);
+        line("Open a new window · 1234567890", 2420, 46, "'wdth' 125");
+        line("½  ⅓  x²  H₂O", 2500, 58, "'wdth' 125");
+        line("½  ⅓  x²  H₂O", 2580, 58, "'wdth' 151");
     }
 
     public static void main(String[] args) throws Exception {
@@ -111,6 +145,10 @@ public final class AndroidFontProof {
                 .invoke(null, families, Collections.emptyList(), faces);
         Typeface.class.getMethod("setSystemFontMap", Map.class).invoke(null, faces);
         AndroidFontProof proof = new AndroidFontProof(args[0]);
+        if (args.length > 2 && args[2].equals("metrics")) {
+            proof.checkWidths();
+            return;
+        }
         proof.render();
         try (FileOutputStream out = new FileOutputStream(args[1])) {
             if (!proof.bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) throw new AssertionError();

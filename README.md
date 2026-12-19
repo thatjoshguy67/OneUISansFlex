@@ -1,6 +1,6 @@
 # One UI Sans Flex
 
-By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.118** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.119** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
@@ -17,6 +17,12 @@ The playground opens on **ffȉ ffǐ ffĭ ffĩ ffī** at regular weight beside 1.
 **Interface preview** shows the same design on a clock, a notification and a settings list. With **Auto** enabled, each element uses the optical size appropriate to its own text size. **Play presets** cycles through the designs. Pause it or move a slider to take over. Transitions respect the system setting for reduced motion.
 
 ## Changes
+
+Version 1.119 refines condensed text below optical size 18. The stems of i, j and I match their neighbours more closely, and a, c and e have more room between strokes. Greek and Cyrillic bowls gain straighter sides below width 100. The original **Classic wide** curves remain intact.
+
+Reduced figures, including ½, x² and H₂O, keep widening from 125 to 151. The Latin web font now includes the additional fractions and raised and lowered characters. The [1.119 review](review/flex-1.119.md) covers the drawings, 456 spacing adjustments and device checks.
+
+To compare the new samples, go back three times from the opening screen for Greek and Cyrillic, or four times for fractions. Try **Narrow Black** with optical size 8, then compare **Classic wide** and **Expanded** at the same weight.
 
 Version 1.118 restores the wide curves from 1.114. The longer straight sides appear only below width 100. **Classic wide** sets width 125 and weight 400. The wider settings continue those curves to 151.
 
@@ -99,7 +105,9 @@ python3 -m venv .venv
 .venv/bin/python verify.py
 ```
 
-For optional offline browser checks, run `node review/playground.cjs` in an environment with Playwright, Chromium and WebKit installed. Set `CHROME_CHANNEL=chrome` to use Google Chrome for the Chromium pass.
+GitHub Actions runs the font checks and offline browser tests on pushes and pull requests. The workflow reads the checked-in exports and needs no original Samsung font.
+
+For local browser checks, run `node review/playground.cjs` in an environment with Playwright, Chromium and WebKit installed. Set `CHROME_CHANNEL=chrome` to use Google Chrome for the Chromium pass.
 
 A rebuild requires a separate copy of the original One UI Sans APP VF 1.000. The generator checks the source file against the outline topology used for this project.
 

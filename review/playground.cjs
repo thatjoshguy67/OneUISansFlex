@@ -40,8 +40,11 @@ async function check(engine) {
     }
     await page.click('#prev');
     assert.equal(await page.textContent('#specimen'), 'Open a new\nwindow ·\n1234567890');
-    await page.click('#next');
-    await page.click('#next');
+    await page.click('#prev');
+    assert.equal(await page.textContent('#specimen'), 'Θα ρσ φθ\nФ б в ю Л');
+    await page.click('#prev');
+    assert.equal(await page.textContent('#specimen'), '½ 3/16 x² H₂O');
+    for (let i = 0; i < 4; i++) await page.click('#next');
     await page.click('#reset');
     const latin = await readFile(join(__dirname, '../fonts/OneUISansFlex-Latin.woff2'));
     await page.evaluate(async data => {
@@ -66,6 +69,15 @@ async function check(engine) {
       for (const [legacy, limit] of [[25, lengths[0]], [175, lengths.at(-1)]]) {
         sample.style.fontVariationSettings = "'wdth' " + legacy;
         if (width('Followers +68', 'normal') !== limit) throw Error('Width clamping');
+      }
+      for (const text of ['½', '⅖', '3/16', '²', '₂']) {
+        const advances = [125, 138, 151].map(value => {
+          sample.style.fontVariationSettings = "'wdth' " + value;
+          return width(text.repeat(4), "'frac' 1");
+        });
+        if (!(advances[0] < advances[1] && advances[1] < advances[2])) {
+          throw Error('Reduced figures ' + text + ' ' + advances);
+        }
       }
       sample.remove();
     }, latin.toString('base64'));

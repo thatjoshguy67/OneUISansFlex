@@ -513,8 +513,17 @@ def build():
     trim_width(font)
     close_tips(font,splits,trimmed=True)
     restore_wide(font,original)
-    font['head'].fontRevision = 1.118
-    font['name'].setName('Version 1.118',5,3,1,0x409)
+    del original
+
+    import compact119, figures119, optical119, scripts119
+    optical119.apply(font)
+    figures119.apply(font)
+    figures119.fraction_gaps(font)
+    scripts119.apply(font)
+    compact119.compact(font)
+    apply_spacing(font,"spacing119.json",widths=(100,60,125,151))
+    font['head'].fontRevision = 1.119
+    font['name'].setName('Version 1.119',5,3,1,0x409)
     font.save(ROOT/'OneUISansFlex-VF.ttf')
 
 

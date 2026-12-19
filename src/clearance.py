@@ -24,7 +24,12 @@ def apply_spacing(font, filename='clearance.json', widths=(100,80,125)):
         for tag, v in zip(axes, location):
             default = axes[tag][0]
             if v != default:
-                support[tag] = (-1, -1, 0) if v < default else (0, 1, 1)
+                if tag == 'wdth' and widths == (100,60,125,151) and v > default:
+                    # The Classic wide master peaks halfway along the
+                    # positive avar segment. 151 starts growing there.
+                    support[tag] = (0,.5,1) if v == 125 else (.5,1,1)
+                else:
+                    support[tag] = (-1, -1, 0) if v < default else (0, 1, 1)
         indices.append(len(regions.Region))
         regions.Region.append(buildVarRegion(support, tags))
     regions.RegionCount = len(regions.Region)
