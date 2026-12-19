@@ -430,10 +430,12 @@ def design(name,p,rnd):
         cut(p,j,a,b,left,left+(p[outside]-p[inside]).real,l+(-14 if rnd else 21),rnd)
 
 
-GLYPHS = tuple('CGSUDbdpqhnmu') + ('l','o','e','c','a','s','g','two','three','five','six','eight','nine')
+GLYPHS = tuple('CGSUDbdpqhnmuwNyFETtloecasg') + (
+    'plus','uni0307','two','three','five','six','eight','nine')
 
 
 def narrow(font):
+    from relief import polish
     tags = ('wght','GRAD','opsz','ROND')
     grid = list(product((0,-1,1),(0,-1,1),(0,-1,1),(0,1)))
     spaces = {loc:font.getGlyphSet(location=dict(zip(tags,loc),wdth=-1),normalized=True)
@@ -448,8 +450,15 @@ def narrow(font):
             # Retain more of the black master so its high stroke weight
             # leaves room for the two apertures and the rounded caps.
             factor = 1 if w<1 else .45
-            rows[loc] = [(round((z.real-x)*factor),round((z.imag-y)*factor))
-                         for z,(x,y) in zip(points,raw)]
+            points = [complex(x,y)+factor*(z-complex(x,y)) for z,(x,y) in zip(points,raw)]
+            if name == 'nine':
+                q = [-points[i] for i in NINE]
+                polish('six',q,w,r,arc)
+                for i,z in zip(NINE,q):
+                    points[i] = -z
+            else:
+                polish(name,points,w,r,arc)
+            rows[loc] = [(round(z.real-x),round(z.imag-y)) for z,(x,y) in zip(points,raw)]
         # Interpolate a shallower return into the stem around wdth 60,
         # before the full-width diagonal join resumes.
         if name in ('six','nine'):
@@ -487,6 +496,7 @@ def build():
     from fontTools.ttLib import TTFont
     from turns import close_tips, CUTS
     from clearance import apply_spacing
+    from width_range import trim_width
     from widths import ROOT, shoulders
 
     font = TTFont(ROOT/'base115.ttf',recalcBBoxes=False,recalcTimestamp=False)
@@ -498,8 +508,12 @@ def build():
                     if not double] for name in CUTS}
     close_tips(font,splits)
     apply_spacing(font,"spacing116.json",widths=(100,25,151))
-    font['head'].fontRevision = 1.116
-    font['name'].setName('Version 1.116',5,3,1,0x409)
+    # Retain 25 as a construction master only. Rebase the actual
+    # contours and positioning before publishing the new axis limits.
+    trim_width(font)
+    close_tips(font,splits,trimmed=True)
+    font['head'].fontRevision = 1.117
+    font['name'].setName('Version 1.117',5,3,1,0x409)
     font.save(ROOT/'OneUISansFlex-VF.ttf')
 
 

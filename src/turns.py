@@ -213,7 +213,7 @@ def smooth(font, splits):
                         dict(axes,ital=(0,1,1)),italic+[(0,0)]*4))
 
 
-def close_tips(font, splits):
+def close_tips(font, splits, *, trimmed=False):
     """Snap shared knots after rounding master deltas, including the shear."""
     caps = {
         13:(0,8), 130:(4,14), 131:(6,22), 132:(5,22,54), 133:(28,45,62),
@@ -223,13 +223,20 @@ def close_tips(font, splits):
         39:(16,40), 40:(18,), 42:(12,28),
     }
     tags = ('wdth','wght','GRAD','opsz','ital')
-    grid = list(product((-1,1),(0,-1,1),(0,-1,1),(0,-1,1),(0,1)))
+    widths = (-1,) if trimmed else (-1,1)
+    grid = list(product(widths,(0,-1,1),(0,-1,1),(0,-1,1),(0,1)))
     spaces = {loc:font.getGlyphSet(location=dict(zip(tags,loc),ROND=1),normalized=True)
               for loc in grid}
     names = {font.getGlyphName(gid):indices for gid,indices in caps.items()}
-    for name in sorted(names.keys() | CUTS.keys()):
+    curves = {name:{j for j,_,_ in cuts} for name,cuts in CUTS.items()}
+    if trimmed:
+        # Reclose the fraction figures as well when the new narrow
+        # endpoint is sampled between the original masters.
+        for gid,ends in {57:{14},58:{21,54},60:{53},61:{49},64:{44}}.items():
+            curves[font.getGlyphName(gid)] = ends
+    for name in sorted(names.keys() | curves.keys()):
         gl = font['glyf'][name]
-        cuts = {j for j,_,_ in CUTS.get(name,())}
+        cuts = curves.get(name,set())
         joins = []
         for old in sorted(set(names.get(name,())) | cuts):
             j = old+sum(i<old for i in splits.get(name,()))
@@ -246,6 +253,14 @@ def close_tips(font, splits):
                     a,b = (complex(x-shear*y,y) for x,y in (raw[j],raw[k+3]))
                     target = (a+b)/2 - .5j*(a-b)
                     x,y = round(target.real+shear*target.imag),round(target.imag)
+                    if trimmed and loc[0] < 0:
+                        # Fit the two handles to the same tangent through
+                        # the rounded tip after snapping it to the grid.
+                        direction = complex(b.real-a.real+shear*(b.imag-a.imag),b.imag-a.imag)
+                        for i in (j+2,k+1):
+                            v = complex(*raw[i])-complex(x,y)
+                            delta = (v/direction).real*direction-v
+                            moves[i] = round(delta.real),round(delta.imag)
                 else:
                     x,y = (round((a+b)/2) for a,b in zip(raw[j+3],raw[k]))
                 for i in (j+3,k):

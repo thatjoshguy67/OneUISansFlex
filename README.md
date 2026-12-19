@@ -1,6 +1,6 @@
 # One UI Sans Flex
 
-By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.116** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.117** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
@@ -18,7 +18,11 @@ The playground opens on **ffȉ ffǐ ffĭ ffĩ ffī** at regular weight beside 1.
 
 ## Changes
 
-Version 1.116 redraws 26 letters and figures for very narrow text. In the playground, go back one sample from the opening screen to **Followers +68** and **acges 23569**. Switch between **Ultra condensed** (25) and **Narrow text** (60) to compare the new curves and the joins in 6 and 9. The [narrow width review](review/flex-1.116.md) covers the drawings, spacing and tests.
+Version 1.117 limits width to **60–151**. The default stays at 100 and weight still spans 100–900. Width 60 keeps the proportions of the earlier 60 setting. Existing requests below 60 stop at 60. The narrow end has lighter horizontal strokes, more open counters in heavy text, smoother S curves and a smaller dot on i and j.
+
+Go back one sample from the opening screen to **Followers +68** and **acges 23569**. Choose **Narrow text** for weight 400 or **Narrow Black** for weight 900. Both use width 60. See the [width and stroke review](review/flex-1.117.md) for measurements and compatibility checks.
+
+Version 1.116 redrew 26 letters and figures for very narrow text, including the joins in 6 and 9. Its Ultra condensed preset was retired in 1.117. The [narrow width review](review/flex-1.116.md) covers the drawings, spacing and tests.
 
 Version 1.115 extends width to **25–151** and keeps the original appearance at **100**. Condensed letters and digits gain longer straight sides, tighter turns and more room around the strokes. Expanded bowls flatten across the top and bottom. Try **Followers +68** and **Eight / Thousand, / Ninety** in the sample list. The [width review](review/flex-1.115.md) covers the curve fixes, spacing tests and remaining limits.
 
@@ -43,7 +47,7 @@ Choose **All 186 reviewed** in the playground to inspect any of those glyphs alo
 | Axis | Tag | Range | Default |
 | --- | --- | ---: | ---: |
 | Weight | `wght` | 100–900 | 400 |
-| Width | `wdth` | 25–151 | 100 |
+| Width | `wdth` | 60–151 | 100 |
 | Grade | `GRAD` | −75 to +75 | 0 |
 | Italic | `ital` | 0–1 | 0 |
 | Roundness | `ROND` | 0–100 | 0 |
@@ -58,7 +62,7 @@ Grade changes stroke weight while preserving advance widths. Italic keeps straig
   font-family: "One UI Sans Flex";
   src: url("./fonts/OneUISansFlex-VF.woff2") format("woff2");
   font-weight: 100 900;
-  font-stretch: 25% 151%;
+  font-stretch: 60% 151%;
   font-display: swap;
 }
 

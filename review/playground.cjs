@@ -1,6 +1,6 @@
 // Optional offline UI regression test. Resolve Playwright from the caller's environment.
 const assert = require('node:assert/strict');
-const { mkdtemp, readFile, rm } = require('node:fs/promises');
+const { mkdtemp, readFile, rm, writeFile } = require('node:fs/promises');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -26,14 +26,16 @@ async function check(engine) {
       await (await download).saveAs(file);
     }
     await load(join(__dirname, '..', 'One UI Sans Flex.html'));
-    assert.equal(await page.getAttribute('#wdth', 'min'), '25');
+    assert.equal(await page.getAttribute('#wdth', 'min'), '60');
     assert.equal(await page.getAttribute('#wdth', 'max'), '151');
+    const presetWidths = await page.evaluate(() => presets.map(([, values]) => values[1]));
+    assert(presetWidths.every(w => w >= 60 && w <= 151));
     await page.click('#prev');
     assert.equal(await page.textContent('#specimen'), 'Followers +68\nacges 23569');
-    for (const [label, width] of [['Ultra condensed', '25'], ['Narrow text', '60']]) {
+    for (const [label, width, weight] of [['Narrow text', '60', '400'], ['Narrow Black', '60', '900'], ['Condensed', '80', '420']]) {
       await page.getByRole('button', { name: label, exact: true }).click();
       assert.equal(await page.inputValue('#wdth'), width);
-      assert.equal(await page.inputValue('#wght'), '400');
+      assert.equal(await page.inputValue('#wght'), weight);
       assert.equal(await page.inputValue('#ROND'), '0');
     }
     await page.click('#next');
@@ -53,11 +55,15 @@ async function check(engine) {
       }
       if (width('office', '"smcp"') !== width('oﬃce', '"smcp"')) throw Error('Small caps');
       if (width('IlIl', '"ss01"') <= width('IlIl', 'normal')) throw Error('Distinct letters');
-      const lengths = [25, 30, 35, 40, 45, 50, 55, 60, 69, 100, 151].map(value => {
+      const lengths = [60, 62.5, 65, 69, 80, 90, 100, 151].map(value => {
         sample.style.fontVariationSettings = "'wdth' " + value;
         return width('Followers +68', 'normal');
       });
       if (lengths.some((n, i) => i && n <= lengths[i - 1])) throw Error('Width interpolation');
+      for (const [legacy, limit] of [[25, lengths[0]], [175, lengths.at(-1)]]) {
+        sample.style.fontVariationSettings = "'wdth' " + legacy;
+        if (width('Followers +68', 'normal') !== limit) throw Error('Width clamping');
+      }
       sample.remove();
     }, latin.toString('base64'));
     await page.click('#featuresToggle');
@@ -79,7 +85,12 @@ async function check(engine) {
     await page.fill('#specimen', 'Office 3/4 · Αθήνα · їі');
     const saved = join(dir, 'copy.html');
     await save('#save', saved);
+    // Exercise a saved width below the new limit in the current template.
+    const legacy = (await readFile(saved, 'utf8')).replace(/"values":\[([\d.]+),[\d.]+,/, (_, weight) => `"values":[${weight},25,`);
+    await writeFile(saved, legacy);
     await load(saved);
+    assert.equal(await page.evaluate(() => state.values[1]), 60);
+    assert.equal(await page.inputValue('#wdth'), '60');
     assert.equal(await page.innerText('#specimen'), 'Office 3/4 · Αθήνα · їі');
     assert.equal(await page.inputValue('#figures'), 'tnum');
     assert.equal(await page.inputValue('#styleFigures'), 'onum');
@@ -100,6 +111,11 @@ async function check(engine) {
     assert.deepEqual(await readFile(copy), await readFile(join(__dirname, '../fonts/OneUISansFlex-VF.woff2')));
     await load(join(__dirname, '..', 'Private specimen.html'));
     assert.equal(await page.locator('input[type=range]').count(), 6);
+    const width = page.locator('input[type=range]').nth(1);
+    assert.equal(await width.getAttribute('min'), '60');
+    assert.equal(await width.getAttribute('max'), '151');
+    await page.click('[data-preset=narrow]');
+    assert.equal(await width.inputValue(), '60');
     assert.deepEqual(errors, []);
     console.log(engine.name(), 'passed');
   } finally {

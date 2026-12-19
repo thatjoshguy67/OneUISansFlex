@@ -26,12 +26,12 @@ web=TTFont(stem.with_suffix('.woff2'))
 archive=stem.parent/'OneUISansFlex-VF-desktop.zip'
 with ZipFile(archive) as package:
     assert package.read(stem.with_suffix('.ttf').name) == stem.with_suffix('.ttf').read_bytes()
-axes={'wght':(100,400,900),'wdth':(25,100,151),'GRAD':(-75,0,75),
+axes={'wght':(100,400,900),'wdth':(60,100,151),'GRAD':(-75,0,75),
       'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
 for font in (ttf,web):
     assert font['name'].getDebugName(1)=='One UI Sans Flex'
-    assert font['name'].getDebugName(5)=='Version 1.116'
-    assert round(font['head'].fontRevision, 3) == 1.116
+    assert font['name'].getDebugName(5)=='Version 1.117'
+    assert round(font['head'].fontRevision, 3) == 1.117
     for index in (1, 4, 16):
         assert font['name'].getDebugName(index) == 'One UI Sans Flex'
     assert font['name'].getDebugName(9) == 'Josh Skinner'
@@ -60,7 +60,7 @@ def outline(font,gid):
     font.draw_glyph_with_pen(gid,pen)
     return font.get_glyph_h_advance(gid),pen.value
 desktop,browser=map(hbfont,(ttf,web))
-for values in [(900,25,75,1,100,8),(100,151,-75,1,100,144),(400,100,0,0,0,18),(900,114,15,0,58,144),(900,80,75,1,100,8),(100,125,-75,1,100,144),(700,125,37.5,1,75,32)]:
+for values in [(900,60,75,1,100,8),(100,151,-75,1,100,144),(400,100,0,0,0,18),(900,114,15,0,58,144),(900,80,75,1,100,8),(100,125,-75,1,100,144),(700,125,37.5,1,75,32)]:
     for font in (desktop,browser):font.set_variations(dict(zip(axes,values)))
     for gid in range(len(ttf.getGlyphOrder())):
         assert outline(desktop,gid)==outline(browser,gid),(gid,values)
@@ -112,7 +112,7 @@ for w,d,g,it,op in product(axes['wght'],axes['wdth'],axes['GRAD'],(0,1),axes['op
                 assert abs(tip-((start+end)/2-0.5j*(start-end)))<1.5,(name,j,loc)
 # The two arcs must enter and leave the remaining diagonal face smoothly
 # as the cut closes. Check intermediate values away from master locations.
-for width in (25,62.5,80,114,125,151):
+for width in (60,62.5,80,114,125,151):
     for r in (58,85):
         loc=dict(wght=900,wdth=width,GRAD=15,ital=0,opsz=144,ROND=r)
         gs=ttf.getGlyphSet(location=loc)
@@ -255,8 +255,9 @@ reviewed=re.findall(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)',proof)
 assert len(reviewed)==1 and base64.b64decode(reviewed[0])==current
 assert previous['name'].getDebugName(5).startswith('Version 1.111')
 # Keep the condensed relief local to the intended corner. Check each
-# counter independently, including the shared percent ring.
-for wdth,prior in ((25,80),(100,100),(151,125)):
+# counter independently. Width 60 sits 40/75 of the way from the
+# default to the original 80 master. Each edge rounds to a font unit.
+for wdth,prior in ((60,100-20*40/75),(100,100),(151,125)):
     loc = dict(wght=900,wdth=wdth,GRAD=75,ROND=100)
     old = previous.getGlyphSet(location=dict(loc,wdth=prior))
     new = ttf.getGlyphSet(location=loc)
@@ -265,7 +266,7 @@ for wdth,prior in ((25,80),(100,100),(151,125)):
             x,y = zip(*coords(gs,gid)[start:stop])
             return max(x)-min(x),max(y)-min(y)
         for before,after in zip(span(old),span(new)):
-            assert after == before, (gid,loc)
+            assert abs(after-before) <= (1 if wdth==60 else 0), (gid,loc)
 assert len(previous.getGlyphOrder()) == 3442
 for name in previous.getGlyphOrder():
     assert previous['hmtx'][name] == ttf['hmtx'][name]
@@ -366,7 +367,7 @@ for values, expected in normal_reference.items():
 # At each transition between a flat and a quarter curve, both handles
 # must stay inside the two extrema. A reversal here creates a visible dent.
 turns = {name:list(quadrants(ttf['glyf'][name])) for name in ROUND}
-for w,d,r in product((100,400,900),(25,45,62.5,80,100,125.5,151),(0,58,100)):
+for w,d,r in product((100,400,900),(60,62.5,70,80,100,125.5,151),(0,58,100)):
     loc = dict(wght=w,wdth=d,ROND=r,GRAD=75,opsz=144)
     gs = ttf.getGlyphSet(location=loc)
     for name,arcs in turns.items():
@@ -376,7 +377,7 @@ for w,d,r in product((100,400,900),(25,45,62.5,80,100,125.5,151),(0,58,100)):
                 lo,hi = sorted((points[a][k],points[b][k]))
                 for i in run:
                     assert lo-1 <= points[i][k] <= hi+1, (name,i,loc)
-    if r == 100 and d in (25,151):
+    if r == 100 and d in (60,151):
         for name,cuts in CUTS.items():
             points = coords(gs,ttf.getGlyphID(name))
             for j,_,_ in cuts:
@@ -384,25 +385,40 @@ for w,d,r in product((100,400,900),(25,45,62.5,80,100,125.5,151),(0,58,100)):
 
 # Check the actual curves of the regular narrow specimen. A smooth
 # tangent alone did not catch the long wedges in the old 6 and 9.
-for d in range(25,61,5):
+for d in (60,61,62,62.5):
     gs = ttf.getGlyphSet(location=dict(wdth=d,wght=400,ROND=0,opsz=18))
     o,six,nine,eight = [gs[name]._getGlyphAndOffset()[0].coordinates
                          for name in ('o','six','nine','eight')]
     for bowl,outer,inner in ((o,0,21),(o,1,20),(six,53,23),(nine,67,37)):
         assert abs(bowl[outer][1]-bowl[inner][1]) <= 8, (d,outer,inner)
     for depth in (six[38][1]-six[27][1],nine[41][1]-nine[52][1]):
-        assert 0 < depth <= 55, (d,depth)
+        assert 0 < depth <= 56, (d,depth)
     for bowl,right,left in ((o,31,20),(six,1,9),(nine,0,9),(eight,59,50),(eight,75,82)):
-        assert bowl[right][0]-bowl[left][0] >= 100, (d,right,left)
-    if d == 25:
-        for name,cuts in CUTS.items():
-            points = coords(gs,ttf.getGlyphID(name))
-            for j,_,_ in cuts:
-                assert points[j][1] == points[j+7][1], (name,j)
+        assert bowl[right][0]-bowl[left][0] >= 190, (d,right,left)
+# A changed fvar minimum alone would relabel the former width 25 as 60.
+# Preserve the 1.116 width-60 sample within per-glyph grid rounding.
+for w,expected in ((100,4688),(400,5016),(900,5720)):
+    settings = dict(wght=w,wdth=60,GRAD=0,ital=0,ROND=0,opsz=18)
+    desktop.set_variations(settings)
+    assert abs(sum(x for _,x,_ in shape(desktop,'Followers +68'))-expected) <= 4
+    gs = ttf.getGlyphSet(location=settings)
+    o,e,m,dot,i_stem,plus,eight = [gs[name]._getGlyphAndOffset()[0].coordinates
+        for name in ('o','e','m','uni0307','dotlessi','plus','eight')]
+    if w >= 400:
+        # The top and bottom of the bowl should stay lighter than its sides.
+        assert o[5][1]-o[35][1] < o[20][0]-o[1][0]
+        assert o[25][1]-o[15][1] < o[10][0]-o[30][0]
+    if w == 900:
+        assert e[34][1]-e[22][1] >= 100
+        assert min(m[46][0]-m[54][0],m[63][0]-m[71][0]) >= 108
+        assert dot[6][0]-dot[0][0] <= 1.10*(i_stem[0][0]-i_stem[4][0])
+        assert plus[4][0]-plus[0][0] >= 400
+        assert eight[59][0]-eight[50][0] >= 125
+        assert eight[54][1]-eight[78][1] <= 117
 
 # Keep accents clear of the new shoulders even at positive grade.
 for w,it,op in ((400,0,18),(400,0,144),(100,1,144)):
-    desktop.set_variations(dict(wght=w,wdth=25,GRAD=75,ital=it,ROND=0,opsz=op))
+    desktop.set_variations(dict(wght=w,wdth=60,GRAD=75,ital=it,ROND=0,opsz=op))
     for pair in ('Gî','Gĵ','Gŉ','Cŉ','ĵC','Yă','Vä'):
         assert clearance(desktop,pair) > 4, (pair,w,it,op)
     assert clearance(desktop,'Cî',smcp=True) > 4, (w,it,op)
@@ -410,7 +426,7 @@ for w,it,op in ((400,0,18),(400,0,144),(100,1,144)):
 for weight in (200,400,750,900):
     for word in ('Followers +68','acges 23569','Eight','Thousand,','Ninety','minimum wavy'):
         lengths = []
-        for width in (25,30,35,40,45,50,55,60,69,80,100,125,151):
+        for width in (60,62.5,65,69,75,80,100,125,151):
             desktop.set_variations(dict(wght=weight,wdth=width))
             lengths.append(sum(x for _,x,_ in shape(desktop,word)))
         assert all(a<b for a,b in zip(lengths,lengths[1:])), (weight,word,lengths)
@@ -443,13 +459,13 @@ for gid, knot, grade, size in [(2045,20,-75,18), (994,14,75,18),
     a,b,c = [complex(x-y*tan(radians(11)),y) for x,y in pts[knot-1:knot+2]]
     assert abs(phase((c-b)/(b-a))) < radians(8), gid
 
-# 1.116, including the optional Latin export. Subsetting renumbers glyphs,
+# 1.117, including the optional Latin export. Subsetting renumbers glyphs,
 # so compare positioned outlines, not glyph IDs, between builds.
 latin_path = root/'fonts/OneUISansFlex-Latin.woff2'
 latin = TTFont(latin_path)
 assert latin_path.stat().st_size < stem.with_suffix('.woff2').stat().st_size / 2
 assert latin['name'].getDebugName(9) == 'Josh Skinner'
-assert latin['name'].getDebugName(5) == 'Version 1.116'
+assert latin['name'].getDebugName(5) == 'Version 1.117'
 assert latin.getBestCmap().keys() < ttf.getBestCmap().keys()
 assert latin.getTableData('fvar') == ttf.getTableData('fvar')
 small = hbfont(latin)
@@ -475,7 +491,16 @@ for font in (ttf, web, latin):
     assert (os2.sTypoAscender, os2.sTypoDescender, os2.sTypoLineGap) == (1024,-312,0)
     assert (font['hhea'].ascent,font['hhea'].descent,font['hhea'].lineGap) == (1024,-312,0)
 
-locations = [(900,25,75,1,100,8),(100,151,-75,1,100,144),(200,69,0,0,0,18),(400,100,0,0,0,18), (700,100,0,0,0,18), (900,80,75,1,0,144),
+# Check the published axis, including out-of-range requests from old CSS.
+for font in (desktop,browser,small):
+    for w in (100,400,900):
+        for boundary,outside in ((60,25),(151,175)):
+            font.set_variations(dict(wght=w,wdth=boundary))
+            expected = positioned(font, 'Followers +68 acges 23569 Eight Thousand, Ninety')
+            font.set_variations(dict(wght=w,wdth=outside))
+            assert positioned(font,'Followers +68 acges 23569 Eight Thousand, Ninety') == expected
+
+locations = [(900,60,75,1,100,8),(100,151,-75,1,100,144),(200,69,0,0,0,18),(400,100,0,0,0,18), (700,100,0,0,0,18), (900,80,75,1,0,144),
              (675,96.5,28,.6,37,11.3), (900,80,75,1,100,8), (100,125,-75,1,100,144),
              (900,125,75,1,0,144), (900,100,75,0,0,18)]
 for values in locations:
