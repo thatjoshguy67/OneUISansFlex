@@ -24,7 +24,7 @@ def check(font):
         last = {}
         for width in (60,80,100,125,138,151):
             gs = font.getGlyphSet(location=dict(wdth=width,wght=weight,GRAD=grade,
-                                                 ROND=roundness,ital=italic,opsz=size))
+                                                 ROND=roundness,slnt=-11*italic,opsz=size))
             areas = {}
             for c,n,ref in zip(symbols,names,'MMMHHOOO…',strict=True):
                 glyph = gs[n]

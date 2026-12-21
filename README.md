@@ -1,6 +1,6 @@
 # One UI Sans Flex
 
-By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.121** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.122** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
 
 ## Try it
 
@@ -17,6 +17,8 @@ The playground opens on **ffȉ ffǐ ffĭ ffĩ ffī** at regular weight beside 1.
 **Interface preview** shows the same design on a clock, a notification and a settings list. With **Auto** enabled, each element uses the optical size appropriate to its own text size. **Play presets** cycles through the designs. Pause it or move a slider to take over. Transitions respect the system setting for reduced motion.
 
 ## Changes
+
+Version 1.122 exposes Slant (`slnt`) for Figma. Use 0 for upright and −11 for the original full italic. To migrate existing CSS, multiply the old `ital` value by −11. Named italic styles retain their original shapes.
 
 Version 1.121 adds **← → ↔ ✓ ✗ ★ ☆ ♥ ⋯** to both the full font and Latin web font. Select **New symbols** in Glyph review or go back five samples from the opening screen. Go back once more and enable **Fractions** to compare *1/32*, *3/32* and *1/1000*.
 
@@ -69,7 +71,7 @@ Choose **All 186 reviewed** in the playground to inspect any of those glyphs alo
 | Weight | `wght` | 100–900 | 400 |
 | Width | `wdth` | 60–151 | 100 |
 | Grade | `GRAD` | −75 to +75 | 0 |
-| Italic | `ital` | 0–1 | 0 |
+| Slant | `slnt` | −11–0 | 0 |
 | Roundness | `ROND` | 0–100 | 0 |
 | Optical size | `opsz` | 8–144 | 18 |
 
@@ -89,7 +91,7 @@ Grade changes stroke weight while preserving advance widths. Italic keeps straig
 .specimen {
   font-family: "One UI Sans Flex", sans-serif;
   font-weight: 650;
-  font-variation-settings: "wdth" 112, "GRAD" 20, "ital" 0.5, "ROND" 50;
+  font-variation-settings: "wdth" 112, "GRAD" 20, "slnt" -5.5, "ROND" 50;
   font-optical-sizing: auto;
 }
 ```

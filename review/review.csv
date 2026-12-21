@@ -1,187 +1,187 @@
-ID,Glyph,Unicode,Action,Weight,Width,Grade,Italic,Roundness,Optical size,Review
-35,zero,U+0030,Kept,100.0,80.0,-75.0,0.0,0.0,8.0,The condensed zero has straight sides by design. Its inner and outer curves turn together.
-45,glyph00045,,Kept,100.0,80.0,-75.0,0.0,0.0,8.0,The condensed zero has straight sides by design. Its inner and outer curves turn together.
-196,uniFB03,U+FB03,Revised,900.0,80.0,75.0,0.0,0.0,144.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
-197,uniFB04,U+FB04,Revised,900.0,80.0,75.0,0.0,0.0,144.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
-198,uniFB00,U+FB00,Revised,900.0,80.0,75.0,0.0,0.0,144.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
-199,glyph00199,,Revised,900.0,80.0,75.0,0.0,100.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
-201,glyph00201,,Revised,900.0,80.0,0.0,1.0,0.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
-202,glyph00202,,Revised,900.0,80.0,0.0,1.0,0.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
-203,glyph00203,,Revised,900.0,80.0,0.0,1.0,0.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
-204,ordfeminine,U+00AA,Revised,900.0,125.0,0.0,0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-224,ae,U+00E6,Kept,900.0,80.0,75.0,1.0,0.0,8.0,The e opening remains clear. The angle flagged by the scan is at the join between the two letters.
-225,oe,U+0153,Revised,900.0,125.0,0.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-388,dcaron,U+010F,Revised,900.0,80.0,75.0,0.0,0.0,8.0,Moved the caron away from the upright in the heaviest condensed cuts.
-390,lcaron,U+013E,Revised,900.0,80.0,75.0,0.0,0.0,8.0,Moved the caron away from the upright in the heaviest condensed cuts.
-478,uniFB05,U+FB05,Revised,900.0,80.0,0.0,1.0,0.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
-534,uni01BA,U+01BA,Revised,900.0,125.0,75.0,0.0,100.0,144.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-569,uni01DD,U+01DD,Revised,900.0,125.0,0.0,0.0,100.0,144.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-575,uni01E3,U+01E3,Kept,900.0,80.0,75.0,1.0,0.0,8.0,The e opening remains clear. The angle flagged by the scan is at the join between the two letters.
-598,Aringacute,U+01FA,Revised,600.0,80.0,37.5,0.75,25.0,32.0,Adjusted the separation of the ring and the letter at tight or display settings.
-601,aeacute,U+01FD,Kept,900.0,80.0,75.0,1.0,0.0,8.0,The e opening remains clear. The angle flagged by the scan is at the join between the two letters.
-610,uni0206,U+0206,Revised,900.0,125.0,75.0,0.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
-618,uni020E,U+020E,Revised,900.0,125.0,0.0,0.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
-622,uni0212,U+0212,Revised,900.0,125.0,75.0,0.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
-644,uni022C,U+022C,Revised,900.0,80.0,0.0,1.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
-648,uni0230,U+0230,Revised,900.0,80.0,75.0,0.0,0.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
-678,uni024F,U+024F,Revised,200.0,90.0,0.0,1.0,100.0,18.0,Restored the overlap where the thin diagonal joins the descending stroke.
-781,glyph00781,,Revised,900.0,80.0,-75.0,0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-822,glyph00822,,Revised,650.0,80.0,0.0,0.0,0.0,144.0,Adjusted the separation of the ring and the letter at tight or display settings.
-839,uni1D02,U+1D02,Revised,900.0,125.0,0.0,0.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-857,uni1D14,U+1D14,Revised,900.0,125.0,0.0,1.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-904,uni1D43,U+1D43,Revised,900.0,125.0,-75.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-905,uni1D44,U+1D44,Revised,900.0,125.0,-75.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-907,uni1D46,U+1D46,Revised,900.0,125.0,-75.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-910,uni1D49,U+1D49,Revised,900.0,125.0,-75.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-911,uni1D4A,U+1D4A,Revised,900.0,125.0,-75.0,0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-944,uni1D6B,U+1D6B,Revised,900.0,125.0,0.0,0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-946,uni1D6D,U+1D6D,Revised,900.0,125.0,0.0,1.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-947,uni1D6E,U+1D6E,Revised,900.0,125.0,0.0,1.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-950,uni1D71,U+1D71,Revised,900.0,125.0,0.0,1.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-951,uni1D72,U+1D72,Revised,900.0,125.0,75.0,1.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-953,uni1D74,U+1D74,Revised,700.0,125.0,75.0,0.25,75.0,96.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-954,uni1D75,U+1D75,Revised,900.0,125.0,0.0,0.0,100.0,144.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-959,uni1D7A,U+1D7A,Revised,600.0,80.0,0.0,1.0,100.0,18.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-968,uni1D83,U+1D83,Revised,650.0,80.0,0.0,1.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-973,uni1D88,U+1D88,Revised,900.0,100.0,75.0,1.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-976,uni1D8B,U+1D8B,Revised,650.0,80.0,75.0,1.0,0.0,18.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-986,uni1D95,U+1D95,Revised,900.0,125.0,0.0,0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1114,uni02A5,U+02A5,Kept,100.0,100.0,-75.0,0.0,0.0,18.0,The fine z stroke stops short of the stem in the original hairline drawing. The adjoining baseline is intact.
-1125,uni1E00,U+1E00,Kept,100.0,80.0,-75.0,0.0,0.0,18.0,The ring or accent stays separate. At the lightest weights a few pixels changed the component count.
-1151,uni1E1A,U+1E1A,Revised,900.0,125.0,0.0,0.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
-1170,uni1E2F,U+1E2F,Kept,100.0,125.0,-75.0,0.0,0.0,8.0,The ring or accent stays separate. At the lightest weights a few pixels changed the component count.
-1197,uni1E4C,U+1E4C,Revised,900.0,80.0,0.0,1.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
-1198,uni1E4D,U+1E4D,Revised,900.0,125.0,0.0,1.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
-1199,uni1E4E,U+1E4E,Revised,900.0,80.0,0.0,1.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
-1221,uni1E64,U+1E64,Revised,900.0,80.0,75.0,1.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
-1237,uni1E74,U+1E74,Revised,900.0,100.0,75.0,1.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
-1285,uni2C65,U+2C65,Revised,100.0,80.0,-75.0,0.0,0.0,8.0,Reduced the width of the slash at the black condensed extreme and made more room on both sides.
-1306,uni2C7A,U+2C7A,Revised,700.0,125.0,37.5,1.0,75.0,32.0,Aligned the starting points of the low ring in the weight masters so the inner curve no longer twists between them.
-1320,uniA728,U+A728,Revised,900.0,100.0,75.0,0.0,100.0,18.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-1321,uniA729,U+A729,Revised,900.0,80.0,0.0,0.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-1331,uniA733,U+A733,Revised,900.0,125.0,75.0,1.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1333,uniA735,U+A735,Revised,900.0,125.0,75.0,1.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1335,uniA737,U+A737,Revised,800.0,90.0,37.5,1.0,75.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1337,uniA739,U+A739,Revised,900.0,125.0,75.0,1.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1339,uniA73B,U+A73B,Revised,900.0,125.0,75.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1357,uniA74D,U+A74D,Revised,100.0,80.0,-75.0,1.0,0.0,144.0,Extended the connection at the fine join to prevent a break at display sizes.
-1399,uniA777,U+A777,Revised,900.0,80.0,-75.0,1.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-1440,uniA7A0,U+A7A0,Revised,900.0,125.0,0.0,1.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-1449,uniA7A9,U+A7A9,Revised,900.0,125.0,-75.0,0.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-1458,uniA7F9,U+A7F9,Revised,900.0,125.0,-75.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1484,uniAB31,U+AB31,Revised,900.0,125.0,75.0,0.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1485,uniAB32,U+AB32,Revised,100.0,125.0,-75.0,0.0,0.0,144.0,Extended the connection at the fine join to prevent a break at display sizes.
-1487,uniAB34,U+AB34,Revised,900.0,125.0,0.0,0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1500,uniAB41,U+AB41,Revised,900.0,125.0,0.0,1.0,100.0,144.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1501,uniAB42,U+AB42,Revised,900.0,125.0,0.0,0.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1503,uniAB44,U+AB44,Revised,900.0,100.0,75.0,1.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-1528,uniAB5D,U+AB5D,Revised,900.0,80.0,75.0,0.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-1534,glyph01534,,Revised,900.0,125.0,0.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1539,glyph01539,,Revised,900.0,80.0,-75.0,1.0,0.0,18.0,Adjusted the spacing of close side marks and neighbouring components.
-1547,glyph01547,,Revised,900.0,80.0,0.0,0.0,0.0,144.0,Adjusted the separation of the ring and the letter at tight or display settings.
-1560,glyph01560,,Revised,100.0,80.0,75.0,0.0,0.0,144.0,Adjusted the separation of the ring and the letter at tight or display settings.
-1579,glyph01579,,Revised,800.0,80.0,37.5,0.75,25.0,32.0,Adjusted the spacing of close side marks and neighbouring components.
-1581,glyph01581,,Revised,800.0,80.0,37.5,0.75,25.0,32.0,Adjusted the spacing of close side marks and neighbouring components.
-1585,glyph01585,,Revised,400.0,80.0,-75.0,0.0,0.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-1587,glyph01587,,Revised,400.0,80.0,-75.0,0.0,0.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-1607,uni1EB4,U+1EB4,Revised,800.0,125.0,0.0,1.0,100.0,18.0,Repositioned the accent to clear the outline at the optical-size extremes.
-1651,uni1EB1,U+1EB1,Revised,900.0,100.0,75.0,0.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
-1653,uni1EB5,U+1EB5,Revised,650.0,125.0,75.0,0.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
-1702,glyph01702,,Revised,900.0,100.0,75.0,0.0,100.0,18.0,Gave each part of the stacked accent its own vertical space as roundness increases.
-1703,glyph01703,,Revised,650.0,125.0,75.0,0.0,100.0,8.0,Gave each part of the stacked accent its own vertical space as roundness increases.
-1706,glyph01706,,Revised,900.0,100.0,75.0,0.0,100.0,144.0,Gave each part of the stacked accent its own vertical space as roundness increases.
-1709,glyph01709,,Revised,900.0,125.0,-75.0,1.0,100.0,144.0,Gave each part of the stacked accent its own vertical space as roundness increases.
-1844,uni046B,U+046B,Kept,800.0,80.0,37.5,1.0,0.0,12.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
-1846,uni046D,U+046D,Kept,800.0,90.0,75.0,0.75,0.0,18.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
-1872,uni0488,U+0488,Kept,100.0,80.0,-75.0,0.0,0.0,144.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
-1925,uni04BD,U+04BD,Revised,900.0,125.0,0.0,0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1927,uni04BF,U+04BF,Revised,900.0,125.0,0.0,0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-1949,uni04D5,U+04D5,Kept,900.0,80.0,75.0,1.0,0.0,8.0,The e opening remains clear. The angle flagged by the scan is at the join between the two letters.
-1974,uni04EE,U+04EE,Revised,100.0,80.0,-75.0,0.0,0.0,8.0,Restored the overlap where the thin diagonal joins the descending stroke.
-1976,uni04F0,U+04F0,Revised,100.0,80.0,-75.0,0.0,0.0,8.0,Restored the overlap where the thin diagonal joins the descending stroke.
-2017,uni0519,U+0519,Revised,900.0,125.0,0.0,0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-2036,uni052C,U+052C,Revised,100.0,125.0,-75.0,0.0,0.0,144.0,Extended the connection at the fine join to prevent a break at display sizes.
-2070,uni2DFE,U+2DFE,Kept,600.0,80.0,75.0,0.0,0.0,18.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
-2071,uni2DFF,U+2DFF,Kept,600.0,80.0,75.0,0.0,0.0,18.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
-2099,uniA65B,U+A65B,Kept,800.0,80.0,37.5,1.0,0.0,12.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
-2118,uniA66E,U+A66E,Kept,100.0,80.0,75.0,0.0,0.0,8.0,"The circles deliberately overlap. The little spaces between them close with increasing weight, while the seven inner dots remain visible."
-2120,uniA670,U+A670,Kept,100.0,80.0,-75.0,0.0,100.0,8.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
-2122,uniA672,U+A672,Kept,400.0,100.0,-75.0,1.0,100.0,8.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
-2163,uniA69B,U+A69B,Revised,100.0,125.0,-75.0,0.0,0.0,144.0,Extended the connection at the fine join to prevent a break at display sizes.
-2172,glyph02172,,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2244,glyph02244,,Revised,100.0,80.0,-75.0,0.0,0.0,8.0,Restored the overlap where the thin diagonal joins the descending stroke.
-2269,iotadieresistonos,U+0390,Revised,900.0,80.0,0.0,1.0,0.0,144.0,Separated the dots and the accent at tight settings.
-2368,uni1F02,U+1F02,Revised,900.0,80.0,75.0,0.0,0.0,8.0,Added clearance between the breathing mark and the grave accent.
-2372,uni1F06,U+1F06,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2373,uni1F07,U+1F07,Revised,700.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2380,uni1F0E,U+1F0E,Revised,900.0,80.0,0.0,0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2381,uni1F0F,U+1F0F,Revised,800.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2400,uni1F26,U+1F26,Revised,700.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2401,uni1F27,U+1F27,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2408,uni1F2E,U+1F2E,Revised,900.0,80.0,0.0,0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2409,uni1F2F,U+1F2F,Revised,800.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2416,uni1F36,U+1F36,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2417,uni1F37,U+1F37,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2424,uni1F3E,U+1F3E,Revised,900.0,80.0,0.0,0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2425,uni1F3F,U+1F3F,Revised,800.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2444,uni1F56,U+1F56,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2445,uni1F57,U+1F57,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2449,uni1F5F,U+1F5F,Revised,800.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2456,uni1F66,U+1F66,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2457,uni1F67,U+1F67,Revised,700.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2464,uni1F6E,U+1F6E,Revised,800.0,100.0,75.0,0.25,75.0,96.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2465,uni1F6F,U+1F6F,Revised,800.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2486,uni1F86,U+1F86,Revised,700.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2487,uni1F87,U+1F87,Revised,700.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2494,uni1F8E,U+1F8E,Revised,900.0,80.0,0.0,0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2495,uni1F8F,U+1F8F,Revised,800.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2502,uni1F96,U+1F96,Revised,700.0,90.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2503,uni1F97,U+1F97,Revised,700.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2510,uni1F9E,U+1F9E,Revised,800.0,90.0,75.0,0.25,75.0,96.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2511,uni1F9F,U+1F9F,Revised,800.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2518,uni1FA6,U+1FA6,Revised,700.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2519,uni1FA7,U+1FA7,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2526,uni1FAE,U+1FAE,Revised,900.0,80.0,0.0,0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2527,uni1FAF,U+1FAF,Revised,800.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2544,uni1FC1,U+1FC1,Revised,900.0,100.0,0.0,1.0,100.0,18.0,Separated the dots and the accent at tight settings.
-2555,uni1FCD,U+1FCD,Revised,900.0,80.0,0.0,0.0,0.0,144.0,Added clearance between the breathing mark and the grave accent.
-2557,uni1FCF,U+1FCF,Revised,700.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2563,uni1FD7,U+1FD7,Revised,900.0,100.0,75.0,0.0,100.0,8.0,Separated the dots and the accent at tight settings.
-2570,uni1FDF,U+1FDF,Revised,800.0,112.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2578,uni1FE7,U+1FE7,Revised,900.0,100.0,75.0,0.0,100.0,8.0,Separated the dots and the accent at tight settings.
-2605,glyph02605,,Revised,800.0,100.0,75.0,0.25,75.0,96.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2606,glyph02606,,Revised,800.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2610,glyph02610,,Revised,900.0,100.0,0.0,1.0,100.0,18.0,Separated the dots and the accent at tight settings.
-2618,glyph02618,,Revised,700.0,100.0,37.5,0.75,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
-2619,glyph02619,,Revised,900.0,80.0,0.0,0.0,0.0,144.0,Added clearance between the breathing mark and the grave accent.
-2662,uni0310,U+0310,Revised,900.0,100.0,75.0,1.0,100.0,8.0,Gave each part of the stacked accent its own vertical space as roundness increases.
-2717,uni034C,U+034C,Revised,900.0,125.0,75.0,1.0,100.0,144.0,Gave each part of the stacked accent its own vertical space as roundness increases.
-2722,uni0352,U+0352,Revised,900.0,100.0,75.0,1.0,100.0,18.0,Gave each part of the stacked accent its own vertical space as roundness increases.
-2760,uni1AB8,U+1AB8,Revised,650.0,80.0,75.0,0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-2764,uni1ABC,U+1ABC,Revised,900.0,80.0,-75.0,0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-2813,uni1DEC,U+1DEC,Revised,900.0,125.0,-75.0,1.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
-2824,uni1DFD,U+1DFD,Revised,900.0,125.0,0.0,1.0,100.0,144.0,Gave each part of the stacked accent its own vertical space as roundness increases.
-2843,glyph02843,,Revised,800.0,125.0,0.0,1.0,100.0,18.0,Gave each part of the stacked accent its own vertical space as roundness increases.
-2849,glyph02849,,Revised,900.0,80.0,-75.0,0.0,100.0,18.0,Adjusted the spacing of close side marks and neighbouring components.
-2850,glyph02850,,Revised,900.0,80.0,-75.0,0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-2855,glyph02855,,Revised,650.0,80.0,75.0,0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-2862,glyph02862,,Revised,900.0,80.0,-75.0,0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-2953,uni203B,U+203B,Kept,100.0,80.0,-75.0,0.0,0.0,8.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
-2975,uni2052,U+2052,Revised,900.0,80.0,75.0,1.0,0.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-3018,uni2090,U+2090,Revised,900.0,125.0,0.0,1.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-3035,lira,U+20A4,Kept,200.0,125.0,0.0,1.0,100.0,18.0,The currency bars deliberately cross the stem. Their fine ends are continuous in the enlarged rendering.
-3038,peseta,U+20A7,Revised,600.0,80.0,75.0,0.25,75.0,96.0,Preserved the shared P and t crossbar and pulled the t foot away from the s.
-3042,dong,U+20AB,Kept,100.0,80.0,-75.0,1.0,100.0,18.0,The currency bars deliberately cross the stem. Their fine ends are continuous in the enlarged rendering.
-3059,uni2100,U+2100,Revised,900.0,125.0,-75.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-3060,uni2101,U+2101,Revised,900.0,125.0,-75.0,1.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
-3093,oneeighth,U+215B,Kept,100.0,80.0,-75.0,0.0,0.0,18.0,"The numerator, slash and denominator are intact at larger scale. The scan split thin diagonal strokes into separate pixel groups."
-3094,threeeighths,U+215C,Kept,100.0,80.0,75.0,0.0,0.0,8.0,"The numerator, slash and denominator are intact at larger scale. The scan split thin diagonal strokes into separate pixel groups."
-3095,fiveeighths,U+215D,Kept,100.0,80.0,75.0,0.0,0.0,8.0,"The numerator, slash and denominator are intact at larger scale. The scan split thin diagonal strokes into separate pixel groups."
-3096,seveneighths,U+215E,Kept,100.0,80.0,-75.0,0.0,100.0,8.0,"The numerator, slash and denominator are intact at larger scale. The scan split thin diagonal strokes into separate pixel groups."
-3141,Delta,U+2206,Kept,900.0,80.0,37.5,0.25,0.0,18.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
-3182,uni2E07,U+2E07,Kept,100.0,112.0,-75.0,1.0,25.0,144.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
-3189,uni2E0E,U+2E0E,Kept,800.0,125.0,0.0,0.0,0.0,18.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
-3200,uni2E19,U+2E19,Kept,400.0,125.0,-75.0,1.0,100.0,144.0,The branches meet the central stem at an angle. The small spaces at the joins vary with weight. The stem stays continuous.
-3220,uni2E2D,U+2E2D,Revised,900.0,80.0,0.0,0.0,0.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
-3437,uniFFFC,U+FFFC,Kept,100.0,80.0,-75.0,0.0,0.0,18.0,The symbol contains small detached elements. Its outlines remain legible at the flagged setting.
-3438,uniFFFD,U+FFFD,Kept,900.0,100.0,75.0,0.0,0.0,8.0,The symbol contains small detached elements. Its outlines remain legible at the flagged setting.
+ID,Glyph,Unicode,Action,Weight,Width,Grade,Slant,Roundness,Optical size,Review
+35,zero,U+0030,Kept,100.0,80.0,-75.0,-0.0,0.0,8.0,The condensed zero has straight sides by design. Its inner and outer curves turn together.
+45,glyph00045,,Kept,100.0,80.0,-75.0,-0.0,0.0,8.0,The condensed zero has straight sides by design. Its inner and outer curves turn together.
+196,uniFB03,U+FB03,Revised,900.0,80.0,75.0,-0.0,0.0,144.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
+197,uniFB04,U+FB04,Revised,900.0,80.0,75.0,-0.0,0.0,144.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
+198,uniFB00,U+FB00,Revised,900.0,80.0,75.0,-0.0,0.0,144.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
+199,glyph00199,,Revised,900.0,80.0,75.0,-0.0,100.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
+201,glyph00201,,Revised,900.0,80.0,0.0,-11.0,0.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
+202,glyph00202,,Revised,900.0,80.0,0.0,-11.0,0.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
+203,glyph00203,,Revised,900.0,80.0,0.0,-11.0,0.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
+204,ordfeminine,U+00AA,Revised,900.0,125.0,0.0,-0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+224,ae,U+00E6,Kept,900.0,80.0,75.0,-11.0,0.0,8.0,The e opening remains clear. The angle flagged by the scan is at the join between the two letters.
+225,oe,U+0153,Revised,900.0,125.0,0.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+388,dcaron,U+010F,Revised,900.0,80.0,75.0,-0.0,0.0,8.0,Moved the caron away from the upright in the heaviest condensed cuts.
+390,lcaron,U+013E,Revised,900.0,80.0,75.0,-0.0,0.0,8.0,Moved the caron away from the upright in the heaviest condensed cuts.
+478,uniFB05,U+FB05,Revised,900.0,80.0,0.0,-11.0,0.0,18.0,Gave adjacent stems and crossbars more clearance in the black condensed ligature.
+534,uni01BA,U+01BA,Revised,900.0,125.0,75.0,-0.0,100.0,144.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+569,uni01DD,U+01DD,Revised,900.0,125.0,0.0,-0.0,100.0,144.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+575,uni01E3,U+01E3,Kept,900.0,80.0,75.0,-11.0,0.0,8.0,The e opening remains clear. The angle flagged by the scan is at the join between the two letters.
+598,Aringacute,U+01FA,Revised,600.0,80.0,37.5,-8.25,25.0,32.0,Adjusted the separation of the ring and the letter at tight or display settings.
+601,aeacute,U+01FD,Kept,900.0,80.0,75.0,-11.0,0.0,8.0,The e opening remains clear. The angle flagged by the scan is at the join between the two letters.
+610,uni0206,U+0206,Revised,900.0,125.0,75.0,-0.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
+618,uni020E,U+020E,Revised,900.0,125.0,0.0,-0.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
+622,uni0212,U+0212,Revised,900.0,125.0,75.0,-0.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
+644,uni022C,U+022C,Revised,900.0,80.0,0.0,-11.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
+648,uni0230,U+0230,Revised,900.0,80.0,75.0,-0.0,0.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
+678,uni024F,U+024F,Revised,200.0,90.0,0.0,-11.0,100.0,18.0,Restored the overlap where the thin diagonal joins the descending stroke.
+781,glyph00781,,Revised,900.0,80.0,-75.0,-0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+822,glyph00822,,Revised,650.0,80.0,0.0,-0.0,0.0,144.0,Adjusted the separation of the ring and the letter at tight or display settings.
+839,uni1D02,U+1D02,Revised,900.0,125.0,0.0,-0.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+857,uni1D14,U+1D14,Revised,900.0,125.0,0.0,-11.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+904,uni1D43,U+1D43,Revised,900.0,125.0,-75.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+905,uni1D44,U+1D44,Revised,900.0,125.0,-75.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+907,uni1D46,U+1D46,Revised,900.0,125.0,-75.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+910,uni1D49,U+1D49,Revised,900.0,125.0,-75.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+911,uni1D4A,U+1D4A,Revised,900.0,125.0,-75.0,-0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+944,uni1D6B,U+1D6B,Revised,900.0,125.0,0.0,-0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+946,uni1D6D,U+1D6D,Revised,900.0,125.0,0.0,-11.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+947,uni1D6E,U+1D6E,Revised,900.0,125.0,0.0,-11.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+950,uni1D71,U+1D71,Revised,900.0,125.0,0.0,-11.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+951,uni1D72,U+1D72,Revised,900.0,125.0,75.0,-11.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+953,uni1D74,U+1D74,Revised,700.0,125.0,75.0,-2.75,75.0,96.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+954,uni1D75,U+1D75,Revised,900.0,125.0,0.0,-0.0,100.0,144.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+959,uni1D7A,U+1D7A,Revised,600.0,80.0,0.0,-11.0,100.0,18.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+968,uni1D83,U+1D83,Revised,650.0,80.0,0.0,-11.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+973,uni1D88,U+1D88,Revised,900.0,100.0,75.0,-11.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+976,uni1D8B,U+1D8B,Revised,650.0,80.0,75.0,-11.0,0.0,18.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+986,uni1D95,U+1D95,Revised,900.0,125.0,0.0,-0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1114,uni02A5,U+02A5,Kept,100.0,100.0,-75.0,-0.0,0.0,18.0,The fine z stroke stops short of the stem in the original hairline drawing. The adjoining baseline is intact.
+1125,uni1E00,U+1E00,Kept,100.0,80.0,-75.0,-0.0,0.0,18.0,The ring or accent stays separate. At the lightest weights a few pixels changed the component count.
+1151,uni1E1A,U+1E1A,Revised,900.0,125.0,0.0,-0.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
+1170,uni1E2F,U+1E2F,Kept,100.0,125.0,-75.0,-0.0,0.0,8.0,The ring or accent stays separate. At the lightest weights a few pixels changed the component count.
+1197,uni1E4C,U+1E4C,Revised,900.0,80.0,0.0,-11.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
+1198,uni1E4D,U+1E4D,Revised,900.0,125.0,0.0,-11.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
+1199,uni1E4E,U+1E4E,Revised,900.0,80.0,0.0,-11.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
+1221,uni1E64,U+1E64,Revised,900.0,80.0,75.0,-11.0,100.0,144.0,Repositioned the accent to clear the outline at the optical-size extremes.
+1237,uni1E74,U+1E74,Revised,900.0,100.0,75.0,-11.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
+1285,uni2C65,U+2C65,Revised,100.0,80.0,-75.0,-0.0,0.0,8.0,Reduced the width of the slash at the black condensed extreme and made more room on both sides.
+1306,uni2C7A,U+2C7A,Revised,700.0,125.0,37.5,-11.0,75.0,32.0,Aligned the starting points of the low ring in the weight masters so the inner curve no longer twists between them.
+1320,uniA728,U+A728,Revised,900.0,100.0,75.0,-0.0,100.0,18.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+1321,uniA729,U+A729,Revised,900.0,80.0,0.0,-0.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+1331,uniA733,U+A733,Revised,900.0,125.0,75.0,-11.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1333,uniA735,U+A735,Revised,900.0,125.0,75.0,-11.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1335,uniA737,U+A737,Revised,800.0,90.0,37.5,-11.0,75.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1337,uniA739,U+A739,Revised,900.0,125.0,75.0,-11.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1339,uniA73B,U+A73B,Revised,900.0,125.0,75.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1357,uniA74D,U+A74D,Revised,100.0,80.0,-75.0,-11.0,0.0,144.0,Extended the connection at the fine join to prevent a break at display sizes.
+1399,uniA777,U+A777,Revised,900.0,80.0,-75.0,-11.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+1440,uniA7A0,U+A7A0,Revised,900.0,125.0,0.0,-11.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+1449,uniA7A9,U+A7A9,Revised,900.0,125.0,-75.0,-0.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+1458,uniA7F9,U+A7F9,Revised,900.0,125.0,-75.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1484,uniAB31,U+AB31,Revised,900.0,125.0,75.0,-0.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1485,uniAB32,U+AB32,Revised,100.0,125.0,-75.0,-0.0,0.0,144.0,Extended the connection at the fine join to prevent a break at display sizes.
+1487,uniAB34,U+AB34,Revised,900.0,125.0,0.0,-0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1500,uniAB41,U+AB41,Revised,900.0,125.0,0.0,-11.0,100.0,144.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1501,uniAB42,U+AB42,Revised,900.0,125.0,0.0,-0.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1503,uniAB44,U+AB44,Revised,900.0,100.0,75.0,-11.0,100.0,8.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+1528,uniAB5D,U+AB5D,Revised,900.0,80.0,75.0,-0.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+1534,glyph01534,,Revised,900.0,125.0,0.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1539,glyph01539,,Revised,900.0,80.0,-75.0,-11.0,0.0,18.0,Adjusted the spacing of close side marks and neighbouring components.
+1547,glyph01547,,Revised,900.0,80.0,0.0,-0.0,0.0,144.0,Adjusted the separation of the ring and the letter at tight or display settings.
+1560,glyph01560,,Revised,100.0,80.0,75.0,-0.0,0.0,144.0,Adjusted the separation of the ring and the letter at tight or display settings.
+1579,glyph01579,,Revised,800.0,80.0,37.5,-8.25,25.0,32.0,Adjusted the spacing of close side marks and neighbouring components.
+1581,glyph01581,,Revised,800.0,80.0,37.5,-8.25,25.0,32.0,Adjusted the spacing of close side marks and neighbouring components.
+1585,glyph01585,,Revised,400.0,80.0,-75.0,-0.0,0.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+1587,glyph01587,,Revised,400.0,80.0,-75.0,-0.0,0.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+1607,uni1EB4,U+1EB4,Revised,800.0,125.0,0.0,-11.0,100.0,18.0,Repositioned the accent to clear the outline at the optical-size extremes.
+1651,uni1EB1,U+1EB1,Revised,900.0,100.0,75.0,-0.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
+1653,uni1EB5,U+1EB5,Revised,650.0,125.0,75.0,-0.0,100.0,8.0,Repositioned the accent to clear the outline at the optical-size extremes.
+1702,glyph01702,,Revised,900.0,100.0,75.0,-0.0,100.0,18.0,Gave each part of the stacked accent its own vertical space as roundness increases.
+1703,glyph01703,,Revised,650.0,125.0,75.0,-0.0,100.0,8.0,Gave each part of the stacked accent its own vertical space as roundness increases.
+1706,glyph01706,,Revised,900.0,100.0,75.0,-0.0,100.0,144.0,Gave each part of the stacked accent its own vertical space as roundness increases.
+1709,glyph01709,,Revised,900.0,125.0,-75.0,-11.0,100.0,144.0,Gave each part of the stacked accent its own vertical space as roundness increases.
+1844,uni046B,U+046B,Kept,800.0,80.0,37.5,-11.0,0.0,12.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
+1846,uni046D,U+046D,Kept,800.0,90.0,75.0,-8.25,0.0,18.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
+1872,uni0488,U+0488,Kept,100.0,80.0,-75.0,-0.0,0.0,144.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
+1925,uni04BD,U+04BD,Revised,900.0,125.0,0.0,-0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1927,uni04BF,U+04BF,Revised,900.0,125.0,0.0,-0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+1949,uni04D5,U+04D5,Kept,900.0,80.0,75.0,-11.0,0.0,8.0,The e opening remains clear. The angle flagged by the scan is at the join between the two letters.
+1974,uni04EE,U+04EE,Revised,100.0,80.0,-75.0,-0.0,0.0,8.0,Restored the overlap where the thin diagonal joins the descending stroke.
+1976,uni04F0,U+04F0,Revised,100.0,80.0,-75.0,-0.0,0.0,8.0,Restored the overlap where the thin diagonal joins the descending stroke.
+2017,uni0519,U+0519,Revised,900.0,125.0,0.0,-0.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+2036,uni052C,U+052C,Revised,100.0,125.0,-75.0,-0.0,0.0,144.0,Extended the connection at the fine join to prevent a break at display sizes.
+2070,uni2DFE,U+2DFE,Kept,600.0,80.0,75.0,-0.0,0.0,18.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
+2071,uni2DFF,U+2DFF,Kept,600.0,80.0,75.0,-0.0,0.0,18.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
+2099,uniA65B,U+A65B,Kept,800.0,80.0,37.5,-11.0,0.0,12.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
+2118,uniA66E,U+A66E,Kept,100.0,80.0,75.0,-0.0,0.0,8.0,"The circles deliberately overlap. The little spaces between them close with increasing weight, while the seven inner dots remain visible."
+2120,uniA670,U+A670,Kept,100.0,80.0,-75.0,-0.0,100.0,8.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
+2122,uniA672,U+A672,Kept,400.0,100.0,-75.0,-11.0,100.0,8.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
+2163,uniA69B,U+A69B,Revised,100.0,125.0,-75.0,-0.0,0.0,144.0,Extended the connection at the fine join to prevent a break at display sizes.
+2172,glyph02172,,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2244,glyph02244,,Revised,100.0,80.0,-75.0,-0.0,0.0,8.0,Restored the overlap where the thin diagonal joins the descending stroke.
+2269,iotadieresistonos,U+0390,Revised,900.0,80.0,0.0,-11.0,0.0,144.0,Separated the dots and the accent at tight settings.
+2368,uni1F02,U+1F02,Revised,900.0,80.0,75.0,-0.0,0.0,8.0,Added clearance between the breathing mark and the grave accent.
+2372,uni1F06,U+1F06,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2373,uni1F07,U+1F07,Revised,700.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2380,uni1F0E,U+1F0E,Revised,900.0,80.0,0.0,-0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2381,uni1F0F,U+1F0F,Revised,800.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2400,uni1F26,U+1F26,Revised,700.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2401,uni1F27,U+1F27,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2408,uni1F2E,U+1F2E,Revised,900.0,80.0,0.0,-0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2409,uni1F2F,U+1F2F,Revised,800.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2416,uni1F36,U+1F36,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2417,uni1F37,U+1F37,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2424,uni1F3E,U+1F3E,Revised,900.0,80.0,0.0,-0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2425,uni1F3F,U+1F3F,Revised,800.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2444,uni1F56,U+1F56,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2445,uni1F57,U+1F57,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2449,uni1F5F,U+1F5F,Revised,800.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2456,uni1F66,U+1F66,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2457,uni1F67,U+1F67,Revised,700.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2464,uni1F6E,U+1F6E,Revised,800.0,100.0,75.0,-2.75,75.0,96.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2465,uni1F6F,U+1F6F,Revised,800.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2486,uni1F86,U+1F86,Revised,700.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2487,uni1F87,U+1F87,Revised,700.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2494,uni1F8E,U+1F8E,Revised,900.0,80.0,0.0,-0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2495,uni1F8F,U+1F8F,Revised,800.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2502,uni1F96,U+1F96,Revised,700.0,90.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2503,uni1F97,U+1F97,Revised,700.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2510,uni1F9E,U+1F9E,Revised,800.0,90.0,75.0,-2.75,75.0,96.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2511,uni1F9F,U+1F9F,Revised,800.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2518,uni1FA6,U+1FA6,Revised,700.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2519,uni1FA7,U+1FA7,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2526,uni1FAE,U+1FAE,Revised,900.0,80.0,0.0,-0.0,100.0,8.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2527,uni1FAF,U+1FAF,Revised,800.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2544,uni1FC1,U+1FC1,Revised,900.0,100.0,0.0,-11.0,100.0,18.0,Separated the dots and the accent at tight settings.
+2555,uni1FCD,U+1FCD,Revised,900.0,80.0,0.0,-0.0,0.0,144.0,Added clearance between the breathing mark and the grave accent.
+2557,uni1FCF,U+1FCF,Revised,700.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2563,uni1FD7,U+1FD7,Revised,900.0,100.0,75.0,-0.0,100.0,8.0,Separated the dots and the accent at tight settings.
+2570,uni1FDF,U+1FDF,Revised,800.0,112.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2578,uni1FE7,U+1FE7,Revised,900.0,100.0,75.0,-0.0,100.0,8.0,Separated the dots and the accent at tight settings.
+2605,glyph02605,,Revised,800.0,100.0,75.0,-2.75,75.0,96.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2606,glyph02606,,Revised,800.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2610,glyph02610,,Revised,900.0,100.0,0.0,-11.0,100.0,18.0,Separated the dots and the accent at tight settings.
+2618,glyph02618,,Revised,700.0,100.0,37.5,-8.25,25.0,32.0,"Separated the Greek breathing mark and circumflex, including between the medium and black weights."
+2619,glyph02619,,Revised,900.0,80.0,0.0,-0.0,0.0,144.0,Added clearance between the breathing mark and the grave accent.
+2662,uni0310,U+0310,Revised,900.0,100.0,75.0,-11.0,100.0,8.0,Gave each part of the stacked accent its own vertical space as roundness increases.
+2717,uni034C,U+034C,Revised,900.0,125.0,75.0,-11.0,100.0,144.0,Gave each part of the stacked accent its own vertical space as roundness increases.
+2722,uni0352,U+0352,Revised,900.0,100.0,75.0,-11.0,100.0,18.0,Gave each part of the stacked accent its own vertical space as roundness increases.
+2760,uni1AB8,U+1AB8,Revised,650.0,80.0,75.0,-0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+2764,uni1ABC,U+1ABC,Revised,900.0,80.0,-75.0,-0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+2813,uni1DEC,U+1DEC,Revised,900.0,125.0,-75.0,-11.0,100.0,144.0,Adjusted the hook or crossing stroke so rounding leaves room at the join.
+2824,uni1DFD,U+1DFD,Revised,900.0,125.0,0.0,-11.0,100.0,144.0,Gave each part of the stacked accent its own vertical space as roundness increases.
+2843,glyph02843,,Revised,800.0,125.0,0.0,-11.0,100.0,18.0,Gave each part of the stacked accent its own vertical space as roundness increases.
+2849,glyph02849,,Revised,900.0,80.0,-75.0,-0.0,100.0,18.0,Adjusted the spacing of close side marks and neighbouring components.
+2850,glyph02850,,Revised,900.0,80.0,-75.0,-0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+2855,glyph02855,,Revised,650.0,80.0,75.0,-0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+2862,glyph02862,,Revised,900.0,80.0,-75.0,-0.0,100.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+2953,uni203B,U+203B,Kept,100.0,80.0,-75.0,-0.0,0.0,8.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
+2975,uni2052,U+2052,Revised,900.0,80.0,75.0,-11.0,0.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+3018,uni2090,U+2090,Revised,900.0,125.0,0.0,-11.0,100.0,18.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+3035,lira,U+20A4,Kept,200.0,125.0,0.0,-11.0,100.0,18.0,The currency bars deliberately cross the stem. Their fine ends are continuous in the enlarged rendering.
+3038,peseta,U+20A7,Revised,600.0,80.0,75.0,-2.75,75.0,96.0,Preserved the shared P and t crossbar and pulled the t foot away from the s.
+3042,dong,U+20AB,Kept,100.0,80.0,-75.0,-11.0,100.0,18.0,The currency bars deliberately cross the stem. Their fine ends are continuous in the enlarged rendering.
+3059,uni2100,U+2100,Revised,900.0,125.0,-75.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+3060,uni2101,U+2101,Revised,900.0,125.0,-75.0,-11.0,100.0,8.0,Rebalanced the two sides of the rounded terminal to keep the opening clear.
+3093,oneeighth,U+215B,Kept,100.0,80.0,-75.0,-0.0,0.0,18.0,"The numerator, slash and denominator are intact at larger scale. The scan split thin diagonal strokes into separate pixel groups."
+3094,threeeighths,U+215C,Kept,100.0,80.0,75.0,-0.0,0.0,8.0,"The numerator, slash and denominator are intact at larger scale. The scan split thin diagonal strokes into separate pixel groups."
+3095,fiveeighths,U+215D,Kept,100.0,80.0,75.0,-0.0,0.0,8.0,"The numerator, slash and denominator are intact at larger scale. The scan split thin diagonal strokes into separate pixel groups."
+3096,seveneighths,U+215E,Kept,100.0,80.0,-75.0,-0.0,100.0,8.0,"The numerator, slash and denominator are intact at larger scale. The scan split thin diagonal strokes into separate pixel groups."
+3141,Delta,U+2206,Kept,900.0,80.0,37.5,-2.75,0.0,18.0,The triangular counter has a deliberate corner where the diagonals meet. It remains open.
+3182,uni2E07,U+2E07,Kept,100.0,112.0,-75.0,-11.0,25.0,144.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
+3189,uni2E0E,U+2E0E,Kept,800.0,125.0,0.0,-0.0,0.0,18.0,"The small, separate marks are intact at higher resolution. The coarse scan miscounted some of them."
+3200,uni2E19,U+2E19,Kept,400.0,125.0,-75.0,-11.0,100.0,144.0,The branches meet the central stem at an angle. The small spaces at the joins vary with weight. The stem stays continuous.
+3220,uni2E2D,U+2E2D,Revised,900.0,80.0,0.0,-0.0,0.0,8.0,Adjusted the spacing of close side marks and neighbouring components.
+3437,uniFFFC,U+FFFC,Kept,100.0,80.0,-75.0,-0.0,0.0,18.0,The symbol contains small detached elements. Its outlines remain legible at the flagged setting.
+3438,uniFFFD,U+FFFD,Kept,900.0,100.0,75.0,-0.0,0.0,8.0,The symbol contains small detached elements. Its outlines remain legible at the flagged setting.

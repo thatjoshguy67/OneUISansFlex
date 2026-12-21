@@ -29,11 +29,18 @@ archive=stem.parent/'OneUISansFlex-VF-desktop.zip'
 with ZipFile(archive) as package:
     assert package.read(stem.with_suffix('.ttf').name) == stem.with_suffix('.ttf').read_bytes()
 axes={'wght':(100,400,900),'wdth':(60,100,151),'GRAD':(-75,0,75),
-      'ital':(0,0,1),'ROND':(0,0,100),'opsz':(8,18,144)}
+      'slnt':(-11,0,0),'ROND':(0,0,100),'opsz':(8,18,144)}
+def location(values):
+    # Historical proof vectors store the lean as a fraction.
+    loc = dict(zip(axes, values, strict=True))
+    loc['slnt'] *= -11
+    return loc
+
+
 for font in (ttf,web):
     assert font['name'].getDebugName(1)=='One UI Sans Flex'
-    assert font['name'].getDebugName(5)=='Version 1.121'
-    assert round(font['head'].fontRevision, 3) == 1.121
+    assert font['name'].getDebugName(5)=='Version 1.122'
+    assert round(font['head'].fontRevision, 3) == 1.122
     for index in (1, 4, 16):
         assert font['name'].getDebugName(index) == 'One UI Sans Flex'
     assert font['name'].getDebugName(9) == 'Josh Skinner'
@@ -63,7 +70,7 @@ def outline(font,gid):
     return font.get_glyph_h_advance(gid),pen.value
 desktop,browser=map(hbfont,(ttf,web))
 for values in [(900,60,75,1,100,8),(100,151,-75,1,100,144),(400,100,0,0,0,18),(900,114,15,0,58,144),(900,80,75,1,100,8),(100,125,-75,1,100,144),(700,125,37.5,1,75,32)]:
-    for font in (desktop,browser):font.set_variations(dict(zip(axes,values)))
+    for font in (desktop,browser):font.set_variations(location(values))
     for gid in range(len(ttf.getGlyphOrder())):
         assert outline(desktop,gid)==outline(browser,gid),(gid,values)
 # Identify the original knots by removing just the extra coincident
@@ -101,7 +108,7 @@ curves = {37:[14],38:[21,56],40:[55],41:[49],44:[18],
 straight = {36:[8,24],37:[45],38:[4],39:[16,40],40:[18],42:[12,28],
             56:[8,24],57:[44],58:[4],59:[16,40],60:[18],62:[12,28]}
 for w,d,g,it,op in product(axes['wght'],axes['wdth'],axes['GRAD'],(0,1),axes['opsz']):
-    loc=dict(wght=w,wdth=d,GRAD=g,ital=it,opsz=op,ROND=100)
+    loc=dict(wght=w,wdth=d,GRAD=g,slnt=-11*it,opsz=op,ROND=100)
     gs=ttf.getGlyphSet(location=loc)
     for gid in curves.keys() | straight.keys():
         name=ttf.getGlyphName(gid)
@@ -116,7 +123,7 @@ for w,d,g,it,op in product(axes['wght'],axes['wdth'],axes['GRAD'],(0,1),axes['op
 # as the cut closes. Check intermediate values away from master locations.
 for width in (60,62.5,80,114,125,151):
     for r in (58,85):
-        loc=dict(wght=900,wdth=width,GRAD=15,ital=0,opsz=144,ROND=r)
+        loc=dict(wght=900,wdth=width,GRAD=15,slnt=0,opsz=144,ROND=r)
         gs=ttf.getGlyphSet(location=loc)
         for gid in (37,38,40,41,44):
             name=ttf.getGlyphName(gid)
@@ -131,7 +138,7 @@ for width in (60,62.5,80,114,125,151):
 caps = {151:(4,16,24,40), 177:(4,24,32,40), 13:(0,8), 130:(4,14), 131:(6,22), 132:(5,22,54), 133:(28,45,62),
         193:(8,20,28,32,64), 206:(43,62), 207:(36,83)}
 for w,d,g,it,op in product(axes['wght'],axes['wdth'],axes['GRAD'],(0,1),axes['opsz']):
-    loc = dict(wght=w, wdth=d, GRAD=g, ital=it, opsz=op)
+    loc = dict(wght=w, wdth=d, GRAD=g, slnt=-11*it, opsz=op)
     square = ttf.getGlyphSet(location=loc)
     rounded = ttf.getGlyphSet(location=dict(loc, ROND=100))
     for gid, leg in [(151, 32), (177, 16)]:
@@ -167,7 +174,7 @@ def shape(font, text, **features):
 
 marks = '()[]{}-–—«»‹›'
 for font in (desktop,browser):
-    font.set_variations(dict(wght=400,wdth=100,GRAD=0,ital=0,ROND=0,opsz=18))
+    font.set_variations(dict(wght=400,wdth=100,GRAD=0,slnt=0,ROND=0,opsz=18))
     plain = shape(font, marks)
     raised = shape(font, marks, case=True)
     assert [p[:2] for p in plain] == [p[:2] for p in raised]
@@ -176,18 +183,18 @@ for font in (desktop,browser):
         gl = ttf['glyf'][ttf.getGlyphName(gid)]
         assert y > 0 and abs(gl.yMin+gl.yMax+2*y-711) <= 1
     for it in (0, .5, 1):
-        font.set_variations(dict(ital=it))
+        font.set_variations(dict(slnt=-11*it))
         for pair, expected in [('fî',16), ('fï',16), ('fì',16), ('fí',7), ("'î",12),
                                ('f"',10), ('f]',10), ('f)',10), ('VA',6), ('AV',-2)]:
             def kern():
                 return shape(font,pair)[0][1]-shape(font,pair,kern=False)[0][1]
             actual = kern()
-            font.set_variations(dict(ital=0))
+            font.set_variations(dict(slnt=0))
             upright = kern()
-            font.set_variations(dict(ital=it))
+            font.set_variations(dict(slnt=-11*it))
             assert abs(actual-upright-it*expected) <= .5, (it,pair,actual,upright)
     for grade in (-75,0,75):
-        font.set_variations(dict(wght=900,wdth=80,GRAD=grade,ital=1,ROND=100,opsz=8))
+        font.set_variations(dict(wght=900,wdth=80,GRAD=grade,slnt=-11,ROND=100,opsz=8))
         for text,gid in zip(('fi','fl','ffi','ffl','ff'),range(199,204)):
             assert [v[0] for v in shape(font,text)] == [gid]
         line = shape(font, 'Kk fi fl ff ffi ffl @% aegs8BM fì fï l’île VA AV ffï ffì ffî “île” §₩#&ÆŒ')
@@ -235,7 +242,7 @@ def clearance(font, text, **features):
 for values in [(400,100,0,0,0,18),(400,100,0,1,0,18),(850,90,15,0,100,18),
                (900,80,75,1,100,8),(900,80,75,1,0,144),(400,125,75,1,0,144),
                (200,80,75,.5,0,144)]:
-    desktop.set_variations(dict(zip(axes, values)))
+    desktop.set_variations(location(values))
     for text in ['ffï','ffì','ffî','ff”','ff)','ff]','ff}', '“î','‘î','"î','“ï','“ì']:
         assert clearance(desktop,text) > 4, (text,values)
     for text, char in zip(('fi','fl','ffi','ffl','ff'), 'ﬁﬂﬃﬄﬀ'):
@@ -303,7 +310,10 @@ def expanded(font, name):
         row = iup_delta(v.coordinates,points,controls.endPts)
         if font is ttf and name in legacy_indices:
             row = [row[i] for i in legacy_indices[name]] + list(row[-4:])
-        key = frozenset(v.axes.items())
+        support = v.axes.copy()
+        if 'ital' in support:
+            support['slnt'] = tuple(-x for x in reversed(support.pop('ital')))
+        key = frozenset(support.items())
         if key in result:
             row = [(x+u,y+v) for (x,y),(u,v) in zip(result[key],row,strict=True)]
         result[key] = list(row)
@@ -318,7 +328,7 @@ for name in ('at','glyph00081','B','M','a','f','i','l','O','U','n','uniAB44'):
 for values in [(400,100,0,0,0,18),(200,100,75,0,0,60),(200,125,75,1,0,144),
                (700,90,30,.5,60,14),(900,80,75,1,0,144),(900,125,75,1,100,144),
                (900,80,75,1,100,8),(400,80,-75,.25,50,12)]:
-    desktop.set_variations(dict(zip(axes, values)))
+    desktop.set_variations(location(values))
     for text in 'ffȉ ffǐ ffĭ ffĩ ffī ffḯ “ĭ Tȉ QX QA Q/ f» ЕЛ ДЛ ґї ΰλ ΐϋ'.split():
         assert clearance(desktop, text) > 2, (text, values)
         if text.startswith('ff'):
@@ -332,7 +342,7 @@ for values in [(400,100,0,0,0,18),(200,100,75,0,0,60),(200,125,75,1,0,144),
     assert shape(desktop, '1/2', frac=True) != shape(desktop, '1/2')
     assert len(shape(desktop, 'ffi', liga=False)) == 3
     for grade in (-75, 0, 75):
-        desktop.set_variations(dict(zip(axes, values)) | {'GRAD':grade})
+        desktop.set_variations(location(values) | {'GRAD':grade})
         grade_proof = [shape(desktop, 'ffȉ ffḯ QX QA f» ЕЛ ДЛ ΐϋ'),
                  shape(desktop, 'xx kx ax xa її ел', smcp=True)]
         if grade == -75:
@@ -342,7 +352,7 @@ for values in [(400,100,0,0,0,18),(200,100,75,0,0,60),(200,125,75,1,0,144),
 # No design changes to the original default outlines. At caption sizes
 # compare with the 1.111 reference and check the terminal and counters.
 old = hbfont(previous)
-desktop.set_variations(dict(zip(axes, (400,100,0,0,0,18))))
+desktop.set_variations(location((400,100,0,0,0,18)))
 def geometry(font, gid):
     advance, commands = outline(font,gid)
     result = []
@@ -379,7 +389,7 @@ legacy_spaces = [(255,255),(266,266),(256,256),(236,236),(266,275),
                  (276,294),(284,302),(277,295),(226,238),(240,252),(242,248)]
 for (values, expected), spaces in zip(reference_geometry.items(), legacy_spaces, strict=True):
     reference_spaces = dict(zip((ttf.getGlyphID('uni00A0'),ttf.getGlyphID('uni202F')),spaces))
-    desktop.set_variations(dict(zip(axes,values)))
+    desktop.set_variations(location(values))
     digest = sha256()
     for gid in range(3454):
         advance, commands = geometry(desktop,gid)
@@ -403,7 +413,7 @@ for d,side,inside,crown,stem_width in [
         assert abs(actual-expected) < .1, (d,actual,expected)
 
 # Keep kerning and advances of the original wide specimen, too.
-desktop.set_variations(dict(zip(axes,(400,125,0,0,0,18))))
+desktop.set_variations(location((400,125,0,0,0,18)))
 for text, advances in [
     ('Open a new', [953,713,687,677,284,642,284,668,669,995]),
     ('window ·', [987,249,677,712,678,995,284,290]),
@@ -467,7 +477,7 @@ for d in (60,61,62,62.5):
 # A changed fvar minimum alone would relabel the former width 25 as 60.
 # Preserve the 1.116 width-60 sample within per-glyph grid rounding.
 for w,expected in ((100,4688),(400,5016),(900,5720)):
-    settings = dict(wght=w,wdth=60,GRAD=0,ital=0,ROND=0,opsz=18)
+    settings = dict(wght=w,wdth=60,GRAD=0,slnt=0,ROND=0,opsz=18)
     desktop.set_variations(settings)
     assert abs(sum(x for _,x,_ in shape(desktop,'Followers +68'))-expected) <= 4
     gs = ttf.getGlyphSet(location=settings)
@@ -488,7 +498,7 @@ for w,expected in ((100,4688),(400,5016),(900,5720)):
 
 # Keep accents clear of the new shoulders even at positive grade.
 for w,it,op in ((400,0,18),(400,0,144),(100,1,144)):
-    desktop.set_variations(dict(wght=w,wdth=60,GRAD=75,ital=it,ROND=0,opsz=op))
+    desktop.set_variations(dict(wght=w,wdth=60,GRAD=75,slnt=-11*it,ROND=0,opsz=op))
     for pair in ('Gî','Gĵ','Gŉ','Cŉ','ĵC','Yă','Vä'):
         assert clearance(desktop,pair) > 4, (pair,w,it,op)
     assert clearance(desktop,'Cî',smcp=True) > 4, (w,it,op)
@@ -514,7 +524,7 @@ for size in (8, 12, 16, 18, 144):
             return max(xs)-min(xs)
         assert (width(after)>width(before) if size<18 else width(after)==width(before))
 for wdth in (80, 90, 100, 112, 125):
-    loc = dict(wght=900,wdth=wdth,GRAD=75,ital=1,opsz=18,ROND=100)
+    loc = dict(wght=900,wdth=wdth,GRAD=75,slnt=-11,opsz=18,ROND=100)
     gs = ttf.getGlyphSet(location=loc)
     for gid, j in [(2848,51),(1041,20),(3019,41),(1848,27)]:
         p = coords(gs,gid)
@@ -524,7 +534,7 @@ for wdth in (80, 90, 100, 112, 125):
 # Revisit the four most acute italic turns found in the 1.113 sweep.
 for gid, knot, grade, size in [(2045,20,-75,18), (994,14,75,18),
                                (2804,12,0,18), (1277,27,0,144)]:
-    loc = dict(wght=900,GRAD=grade,ital=1,ROND=100,opsz=size)
+    loc = dict(wght=900,GRAD=grade,slnt=-11,ROND=100,opsz=size)
     pts = coords(ttf.getGlyphSet(location=loc),gid)
     a,b,c = [complex(x-y*tan(radians(11)),y) for x,y in pts[knot-1:knot+2]]
     assert abs(phase((c-b)/(b-a))) < radians(8), gid
@@ -538,7 +548,7 @@ assert len(spacing) == 456
 for names, deltas in spacing.items():
     assert len(deltas) == len(spacing_grid)
     w,d,it,r,o = spacing_grid[deltas.index(max(deltas))]
-    desktop.set_variations(dict(wght=w,wdth=d,ital=it,ROND=r,opsz=o,GRAD=75))
+    desktop.set_variations(dict(wght=w,wdth=d,slnt=-11*it,ROND=r,opsz=o,GRAD=75))
     pair = ''.join(chars[name] for name in names.split())
     assert [ttf.getGlyphName(i) for i,_,_ in shape(desktop,pair)] == names.split(), pair
     assert clearance(desktop,pair) > 4, pair
@@ -549,18 +559,18 @@ for values in [(250,125,75,1,50,144),(900,60,75,1,100,8),(900,100,75,1,0,144),
                (700,70,75,.5,50,14),(550,112,75,.5,0,72),(800,138,75,1,50,144),
                (900,151,75,1,0,144)]:
     pairs = 'īŤ îŦ Pï Yè дЛ ъЛ Тё Гё їТ ϊΤ σΎ (¥ 7¥ €3'.split()
-    desktop.set_variations(dict(zip(axes,values)))
+    desktop.set_variations(location(values))
     for pair in pairs:
         assert clearance(desktop,pair) > 3, (pair,values)
     advances = [shape(desktop,pair) for pair in pairs]
     for grade in (-75,0):
-        desktop.set_variations(dict(zip(axes,values),GRAD=grade))
+        desktop.set_variations(location(values) | {'GRAD':grade})
         assert advances == [shape(desktop,pair) for pair in pairs], values
 
 # Keep numerators, slash and denominators separated in dense UI text.
 # Evaluate the component offsets as well as each outline at the same height.
 for width, italic, size in product((60,62.5,80), (0,.5,1), (8,18,144)):
-    loc = dict(wght=900, wdth=width, GRAD=75, ital=italic, opsz=size, ROND=0)
+    loc = dict(wght=900, wdth=width, GRAD=75, slnt=-11*italic, opsz=size, ROND=0)
     desktop.set_variations(loc)
     gs = ttf.getGlyphSet(location=loc)
     for char in '¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞':
@@ -590,7 +600,7 @@ latin_path = root/'fonts/OneUISansFlex-Latin.woff2'
 latin = TTFont(latin_path)
 assert latin_path.stat().st_size < stem.with_suffix('.woff2').stat().st_size / 2
 assert latin['name'].getDebugName(9) == 'Josh Skinner'
-assert latin['name'].getDebugName(5) == 'Version 1.121'
+assert latin['name'].getDebugName(5) == 'Version 1.122'
 assert latin.getBestCmap().keys() < ttf.getBestCmap().keys()
 assert latin.getTableData('fvar') == ttf.getTableData('fvar')
 symbols121.check(latin)
@@ -600,6 +610,10 @@ for font in (ttf, web, latin):
     styles = {font['name'].getDebugName(i.subfamilyNameID):i.coordinates
               for i in font['fvar'].instances}
     stat = font['STAT'].table
+    assert styles['Italic']['slnt'] == styles['Bold Italic']['slnt'] == -11
+    slant = next(i for i,a in enumerate(stat.DesignAxisRecord.Axis) if a.AxisTag=='slnt')
+    assert any(v.AxisIndex == slant and v.Format == 3 and v.Value == 0 and v.LinkedValue == -11
+               for v in stat.AxisValueArray.AxisValue)
     axis = next(i for i,a in enumerate(stat.DesignAxisRecord.Axis) if a.AxisTag=='wdth')
     assert {v.Value:font['name'].getDebugName(v.ValueNameID)
             for v in stat.AxisValueArray.AxisValue if v.AxisIndex==axis} == {
@@ -607,7 +621,7 @@ for font in (ttf, web, latin):
     for width, family in [(60,'Narrow Text'),(80,'Condensed'),(125,'Classic Wide'),(151,'Expanded')]:
         for bold, italic in product((0,1), repeat=2):
             name = family + ' Bold'*bold + ' Italic'*italic
-            assert styles[name] == dict(wght=400+300*bold,wdth=width,ital=italic,GRAD=0,ROND=0,opsz=18)
+            assert styles[name] == dict(wght=400+300*bold,wdth=width,slnt=-11*italic,GRAD=0,ROND=0,opsz=18)
 
 
 
@@ -644,7 +658,7 @@ locations = [(900,60,75,1,100,8),(100,151,-75,1,100,144),(200,69,0,0,0,18),(400,
              (800,138,75,.5,50,12), (675,96.5,28,.6,37,11.3), (900,80,75,1,100,8), (100,125,-75,1,100,144),
              (900,125,75,1,0,144), (900,100,75,0,0,18)]
 for values in locations:
-    loc = dict(zip(axes, values))
+    loc = location(values)
     for font in (desktop, browser, small):
         font.set_variations(loc)
         for text, pasted in [('office','oﬃce'),('file','ﬁle'),('flow','ﬂow'),

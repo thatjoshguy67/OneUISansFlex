@@ -11,7 +11,7 @@ def check(font):
     # Compare actual stem edges after undoing the italic shear. Include the
     # crossbar I and footed l from ss01 as well as the ordinary letters.
     for d,w,r,g,it in product((60,70,80),(400,650,900),(0,65,100),(-75,0,75),(0,1)):
-        loc = dict(wdth=d,wght=w,opsz=8,ROND=r,GRAD=g,ital=it)
+        loc = dict(wdth=d,wght=w,opsz=8,ROND=r,GRAD=g,slnt=-11*it)
         gs = font.getGlyphSet(location=loc)
 
         def stem(name, left=0, right=7):
@@ -29,7 +29,7 @@ def check(font):
     # The unrounded end is not the tightest case. The caps swell into the
     # openings at full roundness, positive grade and the heaviest weight.
     for it in (0,1):
-        gs = font.getGlyphSet(location=dict(wdth=60,wght=900,GRAD=75,ital=it,ROND=100,opsz=8))
+        gs = font.getGlyphSet(location=dict(wdth=60,wght=900,GRAD=75,slnt=-11*it,ROND=100,opsz=8))
         for name,upper,lower,minimum in (
             ('a',(7,15),(30,38),34),
             ('e',(11,23),(47,55),73),

@@ -4,13 +4,17 @@ from base64 import b64encode
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 root=Path(__file__).resolve().parents[2]
 current=json.load(open(p/'metadata.json'))
-review={j:[cases[j],notes[j],j not in kept] for j in ids}
+review = {}
+for j in ids:
+    values = list(cases[j])
+    values[3] *= -11
+    review[j] = [values, notes[j], j not in kept]
 with (root/'review/review.csv').open('w',newline='') as h:
     out=csv.writer(h,lineterminator='\n')
-    out.writerow(['ID','Glyph','Unicode','Action','Weight','Width','Grade','Italic','Roundness','Optical size','Review'])
+    out.writerow(['ID','Glyph','Unicode','Action','Weight','Width','Grade','Slant','Roundness','Optical size','Review'])
     for j in ids:
         row=current[j]
-        out.writerow([j,row[0],('U+%04X'%ord(row[1]) if row[1] else ''),'Kept' if j in kept else 'Revised',*cases[j],notes[j]])
+        out.writerow([j,row[0],('U+%04X'%ord(row[1]) if row[1] else ''),'Kept' if j in kept else 'Revised',*review[j][0],notes[j]])
 html=(root/'src/playground.template.html').read_text()
 for token,values in [('__META__',current),('__CASES__',review)]:
     html=html.replace(token,json.dumps(values).replace('<','\\u003c'))

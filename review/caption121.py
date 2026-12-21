@@ -56,7 +56,7 @@ def check(font):
         ('glyph03282', 50, 44, 143), ('glyph03282', 63, 69, 154),
     )
     for grade, rounding, italic in product((-75, 0, 75), (0, 50, 100), (0, 1)):
-        loc = dict(wght=900, wdth=60, opsz=8, GRAD=grade, ROND=rounding, ital=italic)
+        loc = dict(wght=900, wdth=60, opsz=8, GRAD=grade, ROND=rounding, slnt=-11*italic)
         gs = font.getGlyphSet(location=loc)
         if not italic:
             check_black_bowls(gs, loc)
@@ -89,6 +89,6 @@ def check(font):
         (900, 100, 8, 75, 1, 100, 79),
         (900, 125, 8, 75, 1, 100, 79),
     ):
-        loc = dict(wght=weight, wdth=width, opsz=size, GRAD=grade, ROND=rounding, ital=italic)
+        loc = dict(wght=weight, wdth=width, opsz=size, GRAD=grade, ROND=rounding, slnt=-11*italic)
         p = font.getGlyphSet(location=loc)['e']._getGlyphAndOffset()[0].coordinates
         assert abs(p[34][1] - p[22][1] - expected) < .1, loc

@@ -17,7 +17,7 @@ def verify(font):
             (100, 400, 900), (-75, 75), (0, 1), (0, 100), (8, 144)):
         previous = {}
         for width in (60, 62.5, 80, 95, 100, 125, 151):
-            loc = dict(wght=weight, GRAD=grade, ital=italic, ROND=rounding,
+            loc = dict(wght=weight, GRAD=grade, slnt=-11*italic, ROND=rounding,
                        opsz=size, wdth=width)
             gs = font.getGlyphSet(location=loc)
             for name, turns in arcs.items():

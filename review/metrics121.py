@@ -24,7 +24,7 @@ def check(font, desktop=None):
         for weight, rounding in product((-1, 0, 1), (0, .5, 1)):
             def points(width):
                 gs = font.getGlyphSet(location=dict(wght=weight, wdth=width, ROND=rounding,
-                                                    ital=1, GRAD=1), normalized=True)
+                                                    slnt=-1, GRAD=1), normalized=True)
                 return gs[name]._getGlyphAndOffset()[0].coordinates
             classic, expanded = points(.5), points(1)
             for i in tips:
@@ -46,7 +46,7 @@ def check_pairs(desktop):
         (100, [418, 481, 423, 418, 299, 319, 290]),
     ]:
         for grade in (-75, 0, 75):
-            desktop.set_variations(dict(wght=200, wdth=width, opsz=144, GRAD=grade, ROND=0, ital=0))
+            desktop.set_variations(dict(wght=200, wdth=width, opsz=144, GRAD=grade, ROND=0, slnt=0))
             for pair, advance in zip('Гё Тё Ґё Ѓё ĭì ǐĭ ïï'.split(), expected, strict=True):
                 buf = hb.Buffer()
                 buf.add_str(pair)
