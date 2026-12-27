@@ -5,11 +5,19 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/title-dark.png">
-    <img src="docs/readme/title.png" width="288" alt="One UI Sans Flex">
+    <img src="docs/readme/title.png" width="311" alt="One UI Sans Flex">
   </picture>
 </h1>
 
 An unofficial six-axis variable font based on One UI Sans APP VF, by Josh Skinner.
+
+[![6 variable axes](https://img.shields.io/badge/axes-6-7F52FF)](#axes)
+[![Desktop font](https://img.shields.io/badge/desktop-TTF-blue)](#try-it)
+[![Web font](https://img.shields.io/badge/web-WOFF2-green)](#web-example)
+
+[![Stars](https://img.shields.io/github/stars/thatjoshguy67/OneUISansFlex?style=flat)](https://github.com/thatjoshguy67/OneUISansFlex/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/thatjoshguy67/OneUISansFlex)](https://github.com/thatjoshguy67/OneUISansFlex/commits/)
+[![Contributors](https://img.shields.io/github/contributors/thatjoshguy67/OneUISansFlex)](https://github.com/thatjoshguy67/OneUISansFlex/graphs/contributors)
 
 [Desktop&nbsp;font](fonts/OneUISansFlex-VF-desktop.zip) · [Offline&nbsp;playground](One%20UI%20Sans%20Flex.html) · [Axes](#axes) · [Web&nbsp;example](#web-example) · [Build](#verify-or-rebuild)
 
