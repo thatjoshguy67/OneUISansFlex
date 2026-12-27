@@ -1,8 +1,30 @@
-# One UI Sans Flex
+<div align="center">
 
-By **Josh Skinner**. An unofficial six-axis variation of One UI Sans APP VF. Version **1.122** preserves the original proportions at the default settings and adds width, grade, italic, roundness and optical size alongside weight.
+<img src="docs/readme/icon.png" width="112" alt="One UI Sans Flex icon">
+
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/title-dark.png">
+    <img src="docs/readme/title.png" width="288" alt="One UI Sans Flex">
+  </picture>
+</h1>
+
+An unofficial six-axis variable font based on One UI Sans APP VF, by Josh Skinner.
+
+[Desktop&nbsp;font](fonts/OneUISansFlex-VF-desktop.zip) · [Offline&nbsp;playground](One%20UI%20Sans%20Flex.html) · [Axes](#axes) · [Web&nbsp;example](#web-example) · [Build](#verify-or-rebuild)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/specimen.png">
+    <img src="docs/readme/specimen.webp" width="800" alt="Galaxy 12:45 varying in weight, width and slant, with the current values shown underneath">
+  </picture>
+</p>
+
+</div>
 
 ## Try it
+
+Version **1.122** preserves the original proportions at the default settings. Adjust weight, width, grade, slant, roundness and optical size independently.
 
 Download [One UI Sans Flex.html](One%20UI%20Sans%20Flex.html) and open the file in a browser. The fonts are embedded, so it works offline. Edit the specimen, move the six sliders and use **Save HTML** to keep a copy with your settings.
 
