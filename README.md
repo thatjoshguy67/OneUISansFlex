@@ -21,6 +21,8 @@ An unofficial six-axis variable font based on One UI Sans APP VF, by Josh Skinne
 
 [Desktop&nbsp;font](fonts/OneUISansFlex-VF-desktop.zip) · [Offline&nbsp;playground](One%20UI%20Sans%20Flex.html) · [Axes](#axes) · [Web&nbsp;example](#web-example) · [Build](#verify-or-rebuild)
 
+[Font rights](LICENSE.md#font-rights) · The MIT and CC BY 4.0 licences exclude the fonts, including embedded copies.
+
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/specimen.png">
@@ -162,3 +164,7 @@ The build recreates the earlier Lab versions in `src/` as intermediate files. It
 ## Attribution
 
 One UI Sans Flex is a private type study by Josh Skinner, based on One UI Sans by Dalton Maag for Samsung. The original copyright and vendor information remain in the fonts. This project is independent of Samsung and Dalton Maag.
+
+## Licensing
+
+The original tooling is licensed under [MIT](LICENSES/MIT.txt) and the original documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [licence scope and third-party notices](LICENSE.md) for details.
